@@ -1,0 +1,10 @@
+{
+  "collateral_amount": "9000000000",
+  "collateral_loss_amount": "1000000000",
+  "debt_amount": "7990000000",
+  "impaired": true,
+  "impaired_at": "1792941787",
+  "impairment_reason": {
+    "tag": "CollateralShortfall"
+  }
+}

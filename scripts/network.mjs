@@ -1,0 +1,214 @@
+import { assemble, bump } from "../lib/assemble.mjs";
+import * as S from "@stellar/stellar-sdk";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { setTimeout as delay } from "node:timers/promises";
+export { S };
+export const rpcUrl = "https://soroban-testnet.stellar.org";
+export const networkPassphrase = S.Networks.TESTNET;
+export const server = new S.rpc.Server(rpcUrl);
+export const json = (x) =>
+  JSON.stringify(x, (_, v) => (typeof v === "bigint" ? v.toString() : v), 2);
+export const errorNames = [
+  "",
+  "Unauthorized",
+  "InvalidConfig",
+  "InvalidAmount",
+  "InvalidAddress",
+  "ContractPaused",
+  "PositionImpaired",
+  "InvoiceAlreadyUsed",
+  "InsufficientCollateral",
+  "ExceedsMaxLtv",
+  "InsufficientLiquidity",
+  "InsufficientDebt",
+  "UnauthorizedLiquidator",
+  "PositionHealthy",
+  "NavUnavailable",
+  "NavStale",
+  "NavInvalid",
+  "NavDeviationTooLarge",
+  "ArithmeticOverflow",
+  "BorrowerNotApproved",
+  "SupplierNotApproved",
+  "IssuerUnauthorized",
+  "CollateralShortfall",
+  "NavFuture",
+  "NavNotAccepted",
+  "NavTimestampRegression",
+  "TokenInvocationFailed",
+  "NavPaused",
+];
+export function decodeError(message) {
+  const text = String(message);
+  const match = text.match(/Error\(Contract,\s*#?(\d+)\)/);
+  return match
+    ? `${errorNames[Number(match[1])] ?? "ContractError"} (${match[1]}): ${text}`
+    : text;
+}
+export const evidence = [];
+export async function submit(
+  key,
+  operations,
+  soroban = false,
+  label = "transaction",
+  footprint,
+) {
+  const account = await server.getAccount(key.publicKey());
+  let tx = new S.TransactionBuilder(account, {
+    fee: "10000",
+    networkPassphrase,
+  }).setTimeout(180);
+  if (footprint) tx.setSorobanData(footprint);
+  for (const op of operations) tx.addOperation(op);
+  tx = tx.build();
+  let needsFeeBump = false;
+  if (soroban) {
+    const sim = await server.simulateTransaction(tx);
+    if (S.rpc.Api.isSimulationError(sim))
+      throw new Error(
+        label.startsWith("SAC.")
+          ? `SAC simulation rejected: ${sim.error}`
+          : decodeError(sim.error),
+      );
+    const built = assemble(tx, sim);
+    tx = built.transaction;
+    needsFeeBump = built.feeBump;
+  }
+  tx.sign(key);
+  if (needsFeeBump) {
+    tx = bump(tx, key);
+    tx.sign(key);
+  }
+  const sent = await server.sendTransaction(tx);
+  if (sent.status === "ERROR")
+    throw new Error(`${label}: ${sent.errorResult?.toXDR("base64")}`);
+  for (let n = 0; n < 90; n++) {
+    const result = await server.getTransaction(sent.hash);
+    if (result.status === "SUCCESS") {
+      const entry = {
+        label,
+        hash: sent.hash,
+        ledger: result.ledger,
+        at: new Date().toISOString(),
+      };
+      evidence.push(entry);
+      console.log(`✓ ${label}: ${sent.hash}`);
+      return result;
+    }
+    if (result.status === "FAILED")
+      throw new Error(
+        `${label}: transaction failed ${result.resultXdr?.toXDR("base64")}`,
+      );
+    await delay(1500);
+  }
+  throw new Error(
+    `${label}: confirmation timed out; inspect ${sent.hash} before retrying`,
+  );
+}
+export function spec(kind) {
+  const filename = kind === "credit" ? "rwa_credit_line" : "mock_nav_oracle";
+  return S.contract.Spec.fromWasm(
+    readFileSync(`target/wasm32v1-none/release/${filename}.wasm`),
+  );
+}
+export function operation(id, method, args, kind) {
+  return new S.Contract(id).call(
+    method,
+    ...spec(kind).funcArgsToScVals(method, args),
+  );
+}
+export function unwrap(value) {
+  if (value && typeof value.isOk === "function") {
+    if (value.isOk()) return value.unwrap();
+    throw new Error(json(value));
+  }
+  return value;
+}
+export async function call(key, id, method, args = {}, kind = "credit") {
+  const result = await submit(
+    key,
+    [operation(id, method, args, kind)],
+    true,
+    `${kind}.${method}`,
+  );
+  return result.returnValue
+    ? unwrap(spec(kind).funcResToNative(method, result.returnValue))
+    : undefined;
+}
+export async function view(key, id, method, args = {}, kind = "credit") {
+  const account = await server.getAccount(key.publicKey());
+  const tx = new S.TransactionBuilder(account, {
+    fee: "100",
+    networkPassphrase,
+  })
+    .addOperation(operation(id, method, args, kind))
+    .setTimeout(60)
+    .build();
+  const result = await server.simulateTransaction(tx);
+  if (S.rpc.Api.isSimulationError(result))
+    throw new Error(decodeError(result.error));
+  if (!result.result) throw new Error("No simulated return value");
+  return unwrap(spec(kind).funcResToNative(method, result.result.retval));
+}
+export async function sac(key, id, method, args) {
+  return submit(
+    key,
+    [new S.Contract(id).call(method, ...args)],
+    true,
+    `SAC.${method}`,
+  );
+}
+export async function tokenBalance(key, id, owner) {
+  const account = await server.getAccount(key.publicKey());
+  const tx = new S.TransactionBuilder(account, {
+    fee: "100",
+    networkPassphrase,
+  })
+    .addOperation(
+      new S.Contract(id).call(
+        "balance",
+        S.nativeToScVal(owner, { type: "address" }),
+      ),
+    )
+    .setTimeout(60)
+    .build();
+  const sim = await server.simulateTransaction(tx);
+  if (S.rpc.Api.isSimulationError(sim))
+    throw new Error(`SAC simulation rejected: ${sim.error}`);
+  return S.scValToNative(sim.result.retval);
+}
+export async function deploy(key, kind, args) {
+  const filename = kind === "credit" ? "rwa_credit_line" : "mock_nav_oracle";
+  const wasm = readFileSync(`target/wasm32v1-none/release/${filename}.wasm`);
+  let hash = S.hash(wasm);
+  const codeKey = S.xdr.LedgerKey.contractCode(
+    new S.xdr.LedgerKeyContractCode({ hash }),
+  );
+  const existing = await server.getLedgerEntries(codeKey);
+  if (existing.entries.length === 0) {
+    const uploaded = await submit(
+      key,
+      [S.Operation.uploadContractWasm({ wasm })],
+      true,
+      `upload ${kind}`,
+    );
+    hash = S.scValToNative(uploaded.returnValue);
+  } else console.log(`Using already installed ${kind} WASM`);
+  const result = await submit(
+    key,
+    [
+      S.Operation.createCustomContract({
+        address: new S.Address(key.publicKey()),
+        wasmHash: hash,
+        constructorArgs: spec(kind).funcArgsToScVals("__constructor", args),
+      }),
+    ],
+    true,
+    `deploy ${kind}`,
+  );
+  return S.scValToNative(result.returnValue);
+}
+export function save(path, value) {
+  mkdirSync(path.slice(0, path.lastIndexOf("/")), { recursive: true });
+  writeFileSync(path, json(value) + "\n");
+}

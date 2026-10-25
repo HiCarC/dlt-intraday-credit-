@@ -1,0 +1,24 @@
+{
+  "name": "permissioned-rwa-credit",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.3",
+  "scripts": {
+    "dev": "pnpm --filter permissioned-rwa-frontend dev",
+    "build": "pnpm --filter permissioned-rwa-frontend build",
+    "contracts:build": "stellar contract build --locked",
+    "test": "cargo test --workspace",
+    "deploy": "node scripts/demo.mjs setup",
+    "demo": "node scripts/demo.mjs",
+    "bindings": "node scripts/bindings.mjs",
+    "test:browser": "node scripts/browser-test.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.3.0"
+  },
+  "devDependencies": {
+    "playwright": "1.61.0",
+    "prettier": "3.6.2"
+  }
+}

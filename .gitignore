@@ -1,0 +1,15 @@
+/target/
+/node_modules/
+/frontend/node_modules/
+/frontend/dist/
+/.stellar/
+/.demo-secrets/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+**/test_snapshots/
+/playwright-report/
+/test-results/
+*.tsbuildinfo

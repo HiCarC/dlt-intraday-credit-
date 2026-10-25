@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["contracts/common", "contracts/oracle", "contracts/credit"]
+
+[workspace.dependencies]
+soroban-sdk = "=29.0.1"
+rwa-common = { path = "contracts/common" }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

@@ -1,0 +1,31 @@
+name: checks
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:secrets
+      - run: cargo test --workspace --locked
+      - name: Install pinned Stellar CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/stellar-cli"
+          gh release download v27.0.0 --repo stellar/stellar-cli --pattern stellar-cli-27.0.0-x86_64-unknown-linux-gnu.tar.gz --dir "$RUNNER_TEMP/stellar-cli"
+          tar -xzf "$RUNNER_TEMP/stellar-cli/stellar-cli-27.0.0-x86_64-unknown-linux-gnu.tar.gz" -C "$RUNNER_TEMP/stellar-cli"
+          echo "$RUNNER_TEMP/stellar-cli" >> "$GITHUB_PATH"
+      - run: pnpm contracts:build
+      - run: pnpm bindings
+      - run: pnpm build
