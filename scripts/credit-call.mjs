@@ -1,6 +1,6 @@
-// Explicit signed operator action against a final-2 testnet fixture.
+// Explicit signed operator action against a final-2 deployment.
 import { readFileSync } from "node:fs";
-import { S, call, sac, save, evidence } from "./network.mjs";
+import { configureDeployment, operatorKey } from "../lib/operator.mjs";
 const [fixture = "interactive", role, kind, method, argsText = "{}"] =
   process.argv.slice(2);
 if (!role || !kind || !method)
@@ -8,22 +8,14 @@ if (!role || !kind || !method)
     "Usage: node scripts/credit-call.mjs fixture admin|borrower|liquidator|rwaIssuer|usdIssuer credit|oracle|collateral|debt method JSON-args",
   );
 const d = JSON.parse(
-  readFileSync(`deployments/${fixture}-final2.json`, "utf8"),
+  readFileSync(
+    fixture.endsWith(".json") ? fixture : `deployments/${fixture}-final2.json`,
+    "utf8",
+  ),
 );
-if (
-  d.interfaceVersion !== "final-2" ||
-  d.networkPassphrase !== S.Networks.TESTNET
-)
-  throw Error("Only final-2 testnet fixtures are supported");
-const secrets = JSON.parse(
-  readFileSync(".demo-secrets/final2-keys.json", "utf8"),
-);
-if (!secrets[role]) throw Error("Unknown local signing role");
-const key = S.Keypair.fromSecret(secrets[role]);
-if (key.publicKey() !== d.addresses[role])
-  throw Error(
-    "This fixture requires an external wallet signer; the local role cannot impersonate it",
-  );
+configureDeployment(d);
+const { S, call, sac, save, evidence } = await import("./network.mjs");
+const key = operatorKey(d, role);
 const numeric = new Set([
   "amount",
   "price",
@@ -68,7 +60,7 @@ if (kind === "credit" || kind === "oracle") {
 save(`docs/evidence/operator-${Date.now()}/manifest.json`, {
   completed: true,
   interfaceVersion: "final-2",
-  network: "testnet",
+  network: d.network,
   fixture,
   role,
   kind,

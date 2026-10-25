@@ -1,0 +1,148 @@
+{
+  "verifiedAt": "2026-10-25T20:36:01.214Z",
+  "passed": true,
+  "checks": [
+    {
+      "command": "bash scripts/check-brief-sync.sh",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:28.798Z",
+      "completedAt": "2026-10-25T20:35:28.909Z",
+      "summary": []
+    },
+    {
+      "command": "rustfmt --check --edition 2021 contracts/common/src/lib.rs contracts/oracle/src/lib.rs contracts/credit/src/lib.rs contracts/credit/src/test.rs",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:28.910Z",
+      "completedAt": "2026-10-25T20:35:30.967Z",
+      "summary": []
+    },
+    {
+      "command": "cargo clippy -p rwa-credit-line -p mock-nav-oracle --all-targets --locked",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:30.967Z",
+      "completedAt": "2026-10-25T20:35:34.524Z",
+      "summary": []
+    },
+    {
+      "command": "cargo test --workspace --locked",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:34.525Z",
+      "completedAt": "2026-10-25T20:35:38.447Z",
+      "summary": [
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test test::wasm_archival_restoration_preserves_position_and_invoice ... ignored, requires pnpm contracts:build first; tests real Wasm archival snapshot restoration",
+        "test test::zero_recorded_custody_still_checks_permissions_and_role_order ... ok",
+        "test result: ok. 38 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.61s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    },
+    {
+      "command": "pnpm contracts:build",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:38.447Z",
+      "completedAt": "2026-10-25T20:35:40.684Z",
+      "summary": []
+    },
+    {
+      "command": "pnpm bindings",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:40.686Z",
+      "completedAt": "2026-10-25T20:35:42.220Z",
+      "summary": []
+    },
+    {
+      "command": "pnpm bindings:check",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:42.220Z",
+      "completedAt": "2026-10-25T20:35:43.059Z",
+      "summary": []
+    },
+    {
+      "command": "pnpm test:abi",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:43.059Z",
+      "completedAt": "2026-10-25T20:35:43.860Z",
+      "summary": [
+        "ℹ tests 3",
+        "ℹ pass 3",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "command": "pnpm test:archive",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:43.860Z",
+      "completedAt": "2026-10-25T20:35:45.769Z",
+      "summary": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 38 filtered out; finished in 0.50s"
+      ]
+    },
+    {
+      "command": "pnpm test:ui-logic",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:45.770Z",
+      "completedAt": "2026-10-25T20:35:46.363Z",
+      "summary": [
+        "ℹ tests 5",
+        "ℹ pass 5",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "command": "pnpm test:network",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:46.364Z",
+      "completedAt": "2026-10-25T20:35:47.279Z",
+      "summary": [
+        "✔ invalid RPCs and deployment roles fail closed (0.212667ms)",
+        "ℹ tests 7",
+        "ℹ pass 7",
+        "ℹ fail 0"
+      ]
+    },
+    {
+      "command": "pnpm build",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:47.279Z",
+      "completedAt": "2026-10-25T20:35:59.083Z",
+      "summary": [
+        "✓ built in 4.29s"
+      ]
+    },
+    {
+      "command": "pnpm check:secrets",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:59.084Z",
+      "completedAt": "2026-10-25T20:35:59.771Z",
+      "summary": [
+        "Secret-pattern check passed for 338 nonignored files."
+      ]
+    },
+    {
+      "command": "pnpm test:dev-security",
+      "passed": true,
+      "startedAt": "2026-10-25T20:35:59.771Z",
+      "completedAt": "2026-10-25T20:36:01.208Z",
+      "summary": [
+        "demo keys: HTTP 403",
+        "demo keys as module: HTTP 403",
+        "encoded demo directory: HTTP 403",
+        "private operator database: HTTP 403",
+        "private operator encryption key: HTTP 403",
+        "repository metadata: HTTP 403",
+        "application: HTTP 200",
+        "application source: HTTP 200",
+        "generated ABI: HTTP 200",
+        "shared fee helper: HTTP 200",
+        "standalone final-2 keys: HTTP 403"
+      ]
+    }
+  ],
+  "wasmSha256": {
+    "rwa_credit_line": "f7a7c19e338adb8449add9d3db5cf8436d58b821074468215b3cd231cc5415a4",
+    "mock_nav_oracle": "b1b116fffe2a9e076073e9c0ad7a13533b83347b9af8ab266f80bb24ff59d3bf"
+  }
+}

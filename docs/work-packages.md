@@ -1,6 +1,6 @@
 # Standalone final-2 coordination
 
-Owner: primary implementation agent. Specification: IMPLEMENTATION_PLAN.md (final-2 with section 16 ABI amendment). Existing Blend work remains separate and preserved.
+Owner: primary implementation agent. Specification: IMPLEMENTATION_PLAN.md (final-2 with section 16 ABI amendment). The separate Blend work is preserved in Git history; this branch contains only the standalone product.
 
 | Package | State | Blocker / next command |
 |---|---|---|
@@ -10,7 +10,7 @@ Owner: primary implementation agent. Specification: IMPLEMENTATION_PLAN.md (fina
 | WP3 borrower UI | done | Current-build installed Freighter payment verified; headless regression and desktop/mobile inspection passed |
 | WP4 docs and delivery | done | Current README/pitch, public evidence and validated backup recording complete locally; repository publication is separate |
 
-Source starting revision: 54d3cfd. A pre-existing dirty working tree contains Blend/backend/UI work; no reset, cleanup, migration or overwrite of that work is authorized by this task. New standalone keys use .demo-secrets/final2-keys.json to avoid changing issuer settings for old/Blend fixtures.
+Original implementation started at 54d3cfd. Clean-product starts from 5d2cabf in a separate worktree, under explicit user authorization to remove unnecessary features. Other worktrees remain untouched. Standalone testnet keys use .demo-secrets/final2-keys.json.
 
 Required remaining gates must remain visible. Passing native tests or historical receipts does not establish a current deployment, real-wallet signing, or backup recording. No push/publication is implied.
 
@@ -21,3 +21,7 @@ Local implementation and technical acceptance are complete. All four scenarios p
 Next commands: `DEMO_UI_URL=http://127.0.0.1:5175 pnpm verify:local`, `pnpm verify:final2`, or `bash scripts/demo.sh --scenario all` for fresh network fixtures. Preserve .demo-secrets/final2-keys.json privately. Current local UI is http://127.0.0.1:5175/; the existing-wallet fixture is /?fixture=freighter-final2.
 
 The verification checkpoint predates repository delivery. The user subsequently authorized committing and pushing this implementation; Git history records that delivery. No public hosting or reviewer-access changes were performed. Natural-age testnet archival was not waited out; compiled-Wasm expired snapshots and signed restore/maintenance submissions are the documented acceptance boundary. SDK wire substitutions are recorded in plan section 16 and ADR 001.
+
+## Clean-product handoff
+
+The standalone contracts remain final-2. Blend/Xero and retired recovery entry points are removed. A static submission page links public evidence. Network-specific configuration, code/config verification, operator calls and wallet signing support testnet and explicitly labelled mainnet mock-asset demonstrations. Mainnet funding, assets, deployment and execution have not been supplied or verified; see deployment.md. Clean-product reports distinguish current checks from preserved testnet contract acceptance.

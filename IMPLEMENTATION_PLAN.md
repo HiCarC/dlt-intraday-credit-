@@ -993,3 +993,12 @@ Implementation decisions must follow verified behavior rather than historical re
 ## 16. Implementation amendment: pinned SDK wire compatibility
 
 SDK 29.0.1 compilation with testutils fails for `Option<CreditError>` fields because contract errors do not implement `SorobanArbitrary`. Nested optional custom observations/impairment values retain the repository's explicit wrapper representation, avoiding its documented host conversion limitation. Public diagnostic `issue` fields use `Option<u32>` carrying exactly the §5.4 codes. `NavStatus.latest/accepted` use `ObservationState::{None,Some(OracleObservation)}`; absent impairment uses `ImpairmentReason::None`, which `mark_impaired` rejects. Primitive optional balances, authorization, timestamps, and zero-debt health remain native `Option`. These wire substitutions preserve all required behavior; generated bindings are authoritative. See docs/adr/001-final2-wire.md.
+
+
+## 17. Clean-product network and delivery extension
+
+Added at the user's request after final-2 acceptance. The standalone contracts, risk values, permissions, permanent impairment and ABI remain unchanged. The separate Blend/Xero experiment is removed from this branch and preserved in Git history. Historical pre-final-2 deployments are archived outside active configuration.
+
+The frontend and operator transport support explicit testnet and mainnet network profiles, with matching passphrases, RPC network checks, wallet network checks and network-derived SAC identities. Testnet retains the full scenario/faucet harness. Mainnet is limited to explicitly labelled mock-asset demonstrations with separately funded accounts, existing SACs and independently provisioned operator keys. Mainnet verification/execution remains an acceptance gate; configuration support is not proof of a mainnet deployment or production readiness.
+
+A static submission page links the architecture, walkthrough, testnet evidence and backup recording. Publication verifies code/configuration before copying public fields into browser manifests. The generated frontend bundle contains no backend or signing keys. See docs/clean-product.md and docs/deployment.md for the operational boundary.

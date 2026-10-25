@@ -14,6 +14,9 @@
 /test-results/
 *.tsbuildinfo
 
-/.treasury-data
+/.operator-secrets
 
 !.env.testnet.example
+
+/frontend/public/submission/
+!.env.mainnet.example

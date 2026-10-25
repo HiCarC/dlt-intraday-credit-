@@ -1,3 +1,5 @@
+import { requireTestnet } from "../lib/network-config.mjs";
+requireTestnet();
 // End-to-end test with a local Freighter message-protocol test adapter.
 // Keys stay in this Node process. The browser receives public addresses and
 // signed envelopes only. The signed transactions execute on real testnet.
@@ -5,9 +7,15 @@ import { chromium } from "playwright";
 import { readFileSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { S, view, save, call, evidence, sac } from "./network.mjs";
-const runDir = `docs/evidence/browser-${Date.now()}`;
+const runDir =
+  process.env.CREDIT_BROWSER_EVIDENCE ?? `docs/evidence/browser-${Date.now()}`;
 mkdirSync(runDir, { recursive: true });
-const d = JSON.parse(readFileSync("deployments/browser-final2.json", "utf8"));
+const d = JSON.parse(
+  readFileSync(
+    process.env.CREDIT_BROWSER_MANIFEST ?? "deployments/browser-final2.json",
+    "utf8",
+  ),
+);
 const secrets = JSON.parse(
   readFileSync(".demo-secrets/final2-keys.json", "utf8"),
 );

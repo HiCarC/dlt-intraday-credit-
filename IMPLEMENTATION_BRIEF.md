@@ -1,7 +1,7 @@
 # Implementer brief: PermissionedRWA Credit
 
 Derived from [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), final-2.
-Source SHA-256: `cb10fe454b93f76cbc338d6ac24440a9ebb2faa3345642777057946dcf6e9001`.
+Source SHA-256: `335576ca30ba02cd64bcdf2ff871d490a2513e46181a2236a3ae7f202878b8ef`.
 
 ## 1. Start here
 

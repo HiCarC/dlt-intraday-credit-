@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { save } from "./network.mjs";
 const fixture = JSON.parse(
-  readFileSync("deployments/browser-final2.json", "utf8"),
+  readFileSync(process.env.CREDIT_BROWSER_MANIFEST ?? "deployments/browser-final2.json", "utf8"),
 );
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
@@ -18,7 +18,7 @@ try {
   await page.route("**/deployment.json", (route) =>
     route.fulfill({ json: fixture }),
   );
-  await page.goto(process.env.DEMO_UI_URL ?? "http://127.0.0.1:5173");
+  await page.goto(process.env.DEMO_UI_URL ?? "http://127.0.0.1:5174");
   const stamp = page.getByText(/^Last fully successful refresh:/);
   await page.waitForFunction(() =>
     [...document.querySelectorAll("p")].some((p) =>

@@ -7,16 +7,9 @@ const standalone = process.argv.includes("--standalone");
 for (const [kind, file] of [
   ["credit", "rwa_credit_line"],
   ["oracle", "mock_nav_oracle"],
-  ["treasury", "blend_treasury"],
-  ["blendFixture", "blend_fixture"],
-  ["blendPool", "pool"],
 ].filter(([kind]) => !standalone || ["credit", "oracle"].includes(kind))) {
   const spec = contract.Spec.fromWasm(
-    readFileSync(
-      kind === "blendPool"
-        ? "vendor/blend/pool.wasm"
-        : `target/wasm32v1-none/release/${file}.wasm`,
-    ),
+    readFileSync(`target/wasm32v1-none/release/${file}.wasm`),
   );
   const text =
     JSON.stringify(

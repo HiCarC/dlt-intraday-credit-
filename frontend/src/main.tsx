@@ -19,6 +19,11 @@ import {
   type Deployment,
   type Kind,
 } from "./chain";
+import {
+  validateDeployment,
+  explorerUrl,
+  assertRpcNetwork,
+} from "../../lib/network-config.mjs";
 import "./style.css";
 type Screen =
   | "Treasury"
@@ -55,19 +60,31 @@ function App() {
     fetch(
       new URLSearchParams(location.search).get("fixture") === "freighter-final2"
         ? "/freighter-final2.json"
-        : "/deployment.json",
+        : new URLSearchParams(location.search).get("network") === "mainnet"
+          ? "/deployment-mainnet.json"
+          : "/deployment.json",
     )
       .then((r) => {
-        if (!r.ok)
+        if (
+          !r.ok ||
+          !r.headers.get("content-type")?.includes("application/json")
+        )
           throw new Error(
-            "Run pnpm deploy:testnet to create the interactive testnet deployment.",
+            "Deployment unavailable. Publish a verified manifest for the requested network; testnet is the default.",
           );
         return r.json();
       })
-      .then((x) => {
+      .then(async (x) => {
+        validateDeployment(x);
+        const requestedNetwork = new URLSearchParams(location.search).get(
+          "network",
+        );
+        if (requestedNetwork && requestedNetwork !== x.network)
+          throw new Error("Requested network differs from deployment");
+        await assertRpcNetwork(new S.rpc.Server(x.rpcUrl), x);
         setD(x);
         const savedHash = sessionStorage.getItem(
-          `pending-tx:${x.contracts.credit}`,
+          `pending-tx:${x.network}:${x.contracts.credit}`,
         );
         if (savedHash && /^[a-f0-9]{64}$/.test(savedHash)) {
           setHash(savedHash);
@@ -115,7 +132,7 @@ function App() {
         liquidity = { error: decode(e) };
       }
       setState({ ...Object.fromEntries(entries), liquidity });
-      const results = await readScenarioResults();
+      const results = await readScenarioResults(d);
       setScenarioResults(results);
       if (
         entries.every(
@@ -148,10 +165,12 @@ function App() {
         setHash(r.hash);
         setPending(r.stage === "pending");
         if (d && r.stage !== "pending")
-          sessionStorage.removeItem(`pending-tx:${d.contracts.credit}`);
+          sessionStorage.removeItem(
+            `pending-tx:${d.network}:${d.contracts.credit}`,
+          );
         setResult(
           r.stage === "confirmed"
-            ? "Confirmed on Stellar Testnet."
+            ? `Confirmed on Stellar ${d?.network === "mainnet" ? "Mainnet" : "Testnet"}.`
             : r.stage === "failed"
               ? "Submitted transaction failed."
               : "Confirmation pending / unknown. Recheck status before submitting another transaction.",
@@ -185,7 +204,10 @@ function App() {
         raw,
         (hash) => {
           setHash(hash);
-          sessionStorage.setItem(`pending-tx:${d.contracts.credit}`, hash);
+          sessionStorage.setItem(
+            `pending-tx:${d.network}:${d.contracts.credit}`,
+            hash,
+          );
           setPending(true);
           setResult("Submitted. Waiting for confirmation…");
         },
@@ -240,7 +262,7 @@ function App() {
     return (
       <main>
         <h1>PermissionedRWA Credit</h1>
-        <p>{loadError || "Loading testnet configuration…"}</p>
+        <p>{loadError || "Loading deployment configuration…"}</p>
       </main>
     );
   return (
@@ -263,7 +285,7 @@ function App() {
           ))}
         </nav>
         <div className="sidebar-note">
-          <span className="dot" /> Stellar testnet
+          <span className="dot" /> Stellar {d.network}
           <br />
           <small>Mock assets. Real authorization checks.</small>
         </div>
@@ -273,7 +295,9 @@ function App() {
           <div>
             <p className="eyebrow">HACKMERIDIAN · ARCHITECTURE DEMO</p>
             <h1>{screen}</h1>
-            <a href="/treasury.html">Treasury on Blend · testnet integration →</a>
+            <a href="/submission.html">
+              Architecture, evidence and walkthrough →
+            </a>
           </div>
           <button
             disabled={busy || pending}
@@ -289,8 +313,13 @@ function App() {
           </button>
         </header>
         <div className="notice">
-          <b>TESTNET ONLY</b> Mock RWA + Mock USD - testnet debt asset. No real
-          issuer integration, approval, or guaranteed liquidation liquidity.
+          <b>
+            {d.network === "mainnet"
+              ? "MAINNET · EXPERIMENTAL MOCK-ASSET DEMO"
+              : "TESTNET ONLY"}
+          </b>{" "}
+          Mock RWA + Mock USD. No real issuer integration, approval, or
+          guaranteed liquidation liquidity.
         </div>
         <section className="identity">
           <span>
@@ -299,7 +328,7 @@ function App() {
           <span>
             Vault{" "}
             <a
-              href={`https://stellar.expert/explorer/testnet/contract/${d.contracts.credit}`}
+              href={explorerUrl(d, "contract", d.contracts.credit)}
               target="_blank"
               rel="noreferrer"
             >
@@ -454,10 +483,16 @@ function App() {
             <section className="panel">
               <h2>Liquidation and issuer-incident results</h2>
               <p className="muted">
-                Read-only states from separate testnet scenario vaults,
+                Read-only states from separate scenario vaults on this network,
                 refreshed from RPC. These are independent of the connected
                 borrower's vault.
               </p>
+              {d.network === "mainnet" && (
+                <p>
+                  No mainnet incident scenarios have been published.{" "}
+                  <a href="/submission.html">View recorded testnet evidence</a>.
+                </p>
+              )}
               {scenarioResults.map((r) => (
                 <div key={r.scenario}>
                   <h3>
@@ -467,7 +502,7 @@ function App() {
                   </h3>
                   {r.contract && (
                     <a
-                      href={`https://stellar.expert/explorer/testnet/contract/${r.contract}`}
+                      href={explorerUrl(d, "contract", r.contract)}
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -613,9 +648,11 @@ function App() {
               Intended liquidator
               <select value={liq} onChange={(e) => setLiq(e.target.value)}>
                 <option value="liquidator">Approved liquidator</option>
-                <option value="outsider">
-                  Demo outsider (check approvals below)
-                </option>
+                {d.addresses.outsider && (
+                  <option value="outsider">
+                    Demo outsider (check approvals below)
+                  </option>
+                )}
               </select>
             </label>
             <code className="address">{d.addresses[liq]}</code>
@@ -789,23 +826,31 @@ function App() {
                   disabled={busy || pending}
                   onClick={() =>
                     action("admin", "credit", "set_authorized_liquidator", {
-                      liquidator: d.addresses.outsider,
+                      liquidator:
+                        d.addresses.outsider ?? d.addresses.liquidator,
                       approved: true,
                     })
                   }
                 >
-                  Approve demo outsider
+                  Approve{" "}
+                  {d.addresses.outsider
+                    ? "demo outsider"
+                    : "configured liquidator"}
                 </button>
                 <button
                   disabled={busy || pending}
                   onClick={() =>
                     action("admin", "credit", "set_authorized_liquidator", {
-                      liquidator: d.addresses.outsider,
+                      liquidator:
+                        d.addresses.outsider ?? d.addresses.liquidator,
                       approved: false,
                     })
                   }
                 >
-                  Revoke demo outsider
+                  Revoke{" "}
+                  {d.addresses.outsider
+                    ? "demo outsider"
+                    : "configured liquidator"}
                 </button>
               </div>
               <h3>Mock oracle</h3>
@@ -870,7 +915,7 @@ function App() {
           <b>{busy ? "IN PROGRESS" : "TRANSACTION / RPC RESULT"}</b>
           <pre>
             {result ||
-              "Connect Freighter to execute a signed testnet transaction."}
+              `Connect Freighter to execute a signed ${d.network} transaction.`}
           </pre>
           {pending && (
             <button
@@ -884,7 +929,7 @@ function App() {
             <a
               target="_blank"
               rel="noreferrer"
-              href={`https://stellar.expert/explorer/testnet/tx/${hash}`}
+              href={explorerUrl(d, "tx", hash)}
             >
               {hash} ↗
             </a>
@@ -892,11 +937,13 @@ function App() {
         </section>
         <p className="muted">
           <strong>
-            PermissionedRWA Credit is a testnet demonstration. It uses mock
-            assets and a mock NAV oracle. It does not integrate BENJI, USTBL,
-            Franklin Templeton, Spiko, or any real issuer. It does not claim
-            issuer approval, real liquidity, production-grade liquidation, or
-            regulatory compliance.
+            {d.network === "testnet"
+              ? "PermissionedRWA Credit is a testnet demonstration."
+              : "PermissionedRWA Credit is an experimental mainnet mock-asset demonstration."}{" "}
+            It uses mock assets and a mock NAV oracle. It does not integrate
+            BENJI, USTBL, Franklin Templeton, Spiko, or any real issuer. It does
+            not claim issuer approval, real liquidity, production-grade
+            liquidation, or regulatory compliance.
           </strong>
         </p>
         <footer>

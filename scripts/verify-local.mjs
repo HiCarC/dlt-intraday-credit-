@@ -34,7 +34,7 @@ const commands = [
   ["pnpm", ["test:abi"]],
   ["pnpm", ["test:archive"]],
   ["pnpm", ["test:ui-logic"]],
-  ["pnpm", ["test:treasury"]],
+  ["pnpm", ["test:network"]],
   ["pnpm", ["build"]],
   ["pnpm", ["check:secrets"]],
   ["pnpm", ["test:dev-security"]],
@@ -80,7 +80,7 @@ for (const [command, args] of commands) {
   }
 }
 const wasmSha256 = Object.fromEntries(
-  ["rwa_credit_line", "mock_nav_oracle", "blend_treasury", "blend_fixture"].map(
+  ["rwa_credit_line", "mock_nav_oracle"].map(
     (name) => [
       name,
       createHash("sha256")
@@ -90,7 +90,7 @@ const wasmSha256 = Object.fromEntries(
   ),
 );
 writeFileSync(
-  "docs/evidence/final2-local-checks.json",
+  "docs/evidence/clean-product-local-checks.json",
   JSON.stringify(
     { verifiedAt: new Date().toISOString(), passed, checks, wasmSha256 },
     null,

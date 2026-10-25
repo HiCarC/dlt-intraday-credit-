@@ -34,13 +34,11 @@ jobs:
       - run: pnpm test:abi
       - run: pnpm bindings
       - run: pnpm test:archive
-      - run: pnpm test:treasury
+      - run: pnpm test:network
       - run: pnpm test:ui-logic
       - run: pnpm build
       - name: Verify dev-server file protections
         run: |
-          mkdir -p .treasury-data
-          touch .treasury-data/treasury.sqlite .treasury-data/token-encryption.key
           mkdir -p .demo-secrets
           printf '{"test_fixture":true}\n' > .demo-secrets/keys.json
           pnpm dev > "$RUNNER_TEMP/rwa-vite.log" 2>&1 &
@@ -51,3 +49,15 @@ jobs:
             sleep 1
           done
           pnpm test:dev-security
+
+      - name: Verify built submission and network boundaries
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm --filter permissioned-rwa-frontend exec vite preview --host 127.0.0.1 --port 5178 > "$RUNNER_TEMP/rwa-preview.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:5178/ > /dev/null; then break; fi
+            sleep 1
+          done
+          pnpm test:submission

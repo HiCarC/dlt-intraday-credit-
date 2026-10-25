@@ -16,7 +16,7 @@
   "networkPassphrase": "Test SDF Network ; September 2015",
   "rpcUrl": "https://soroban-testnet.stellar.org",
   "fixture": "browser",
-  "createdAt": "2026-10-25T19:05:28.132Z",
+  "createdAt": "2026-10-25T20:26:47.986Z",
   "protocolVersion": 29,
   "addresses": {
     "admin": "GC44OG6BJMKXZCWNMH7IZZMA2RF4UFPL7FJTBMEGYZ3R74Z5KPK7ESAQ",

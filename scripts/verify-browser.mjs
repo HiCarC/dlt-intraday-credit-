@@ -7,7 +7,12 @@ const dir = process.argv[2];
 if (!dir) throw Error("Provide the completed browser evidence directory");
 const path = `${dir}/manifest.json`,
   manifest = JSON.parse(readFileSync(path, "utf8"));
-const d = JSON.parse(readFileSync("deployments/browser-final2.json", "utf8"));
+const d = JSON.parse(
+  readFileSync(
+    process.env.CREDIT_BROWSER_MANIFEST ?? "deployments/browser-final2.json",
+    "utf8",
+  ),
+);
 assert.equal(manifest.completed, true);
 assert.deepEqual(manifest.contracts, d.contracts);
 assert.deepEqual(manifest.browserErrors, []);

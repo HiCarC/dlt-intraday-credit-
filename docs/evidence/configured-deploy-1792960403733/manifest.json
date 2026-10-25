@@ -1,0 +1,24 @@
+{
+  "network": "testnet",
+  "deployment": "deployments/clean-configured-testnet-final2.json",
+  "actions": [
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "f2671759f68918a32c511ece1af83d6fa92fc194d24ca05593758a140dfefb97",
+      "ledger": 5387362,
+      "at": "2026-10-25T20:33:17.979Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "b415fc73ae0e2a580f5c3a5bcf19e8828bf2f8c247e702537079776048953677",
+      "ledger": 5387363,
+      "at": "2026-10-25T20:33:22.138Z"
+    }
+  ],
+  "wasmSha256": {
+    "rwa_credit_line": "f7a7c19e338adb8449add9d3db5cf8436d58b821074468215b3cd231cc5415a4",
+    "mock_nav_oracle": "b1b116fffe2a9e076073e9c0ad7a13533b83347b9af8ab266f80bb24ff59d3bf"
+  }
+}

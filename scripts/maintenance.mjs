@@ -1,13 +1,11 @@
 // Extend or restore only explicitly identified ledger keys. Never creates business records.
 import { readFileSync } from "node:fs";
-import { S, server, submit, save, evidence } from "./network.mjs";
+import { configureDeployment, operatorKey } from "../lib/operator.mjs";
 const path = process.argv[2] ?? "deployments/interactive-final2.json";
 const d = JSON.parse(readFileSync(path, "utf8"));
-if (d.interfaceVersion !== "final-2") throw Error("Use a final-2 manifest");
-const secrets = JSON.parse(
-  readFileSync(".demo-secrets/final2-keys.json", "utf8"),
-);
-const key = S.Keypair.fromSecret(secrets.admin);
+configureDeployment(d);
+const { S, server, submit, save, evidence } = await import("./network.mjs");
+const key = operatorKey(d, "admin");
 const restore = process.argv.includes("--restore");
 const invoices = [
   ...(d.invoiceRefs ?? []),
@@ -58,7 +56,9 @@ for (const owner of [d.addresses.supplier])
   keys.push(
     persistent("Supplier", S.nativeToScVal(owner, { type: "address" })),
   );
-for (const owner of [d.addresses.liquidator, d.addresses.issuerDenied])
+for (const owner of [d.addresses.liquidator, d.addresses.issuerDenied].filter(
+  Boolean,
+))
   keys.push(
     persistent("Liquidator", S.nativeToScVal(owner, { type: "address" })),
   );
@@ -148,7 +148,7 @@ await submit(
 );
 save(`docs/evidence/maintenance-${Date.now()}/manifest.json`, {
   completed: true,
-  network: "testnet",
+  network: d.network,
   fixture: path,
   target,
   threshold: Math.floor(target / 3),

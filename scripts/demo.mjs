@@ -1,3 +1,5 @@
+import { requireTestnet } from "../lib/network-config.mjs";
+requireTestnet();
 import {
   existsSync,
   readFileSync,

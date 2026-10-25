@@ -19,15 +19,15 @@ assert.ok(
 );
 // A missing file can legitimately fall through to Vite's SPA handler (HTTP 200).
 // Use disposable non-secret files to verify deny rules against existing paths.
-mkdirSync(join(root, ".treasury-data"), { recursive: true });
-const probeDir = mkdtempSync(join(root, ".treasury-data", "dev-security-"));
+mkdirSync(join(root, ".operator-secrets"), { recursive: true });
+const probeDir = mkdtempSync(join(root, ".operator-secrets", "dev-security-"));
 writeFileSync(
-  join(probeDir, "database.sqlite"),
+  join(probeDir, "mainnet-keys.json"),
   "non-secret security test fixture",
   { mode: 0o600 },
 );
 writeFileSync(
-  join(probeDir, "token-encryption.key"),
+  join(probeDir, "signer.key"),
   "non-secret security test fixture",
   { mode: 0o600 },
 );
@@ -41,13 +41,19 @@ const cases = [
     privatePath.replace(".demo-secrets", "%2edemo-secrets"),
     403,
   ],
-  ["private treasury database", `/@fs${probeDir}/database.sqlite`, 403],
+  ["private operator role keys", `/@fs${probeDir}/mainnet-keys.json`, 403],
   [
-    "private treasury encryption key",
-    `/@fs${probeDir}/token-encryption.key`,
+    "private operator signing material",
+    `/@fs${probeDir}/signer.key`,
     403,
   ],
-  ["repository metadata", existsSync(resolve(root,".git/config")) ? `/@fs${root}/.git/config` : `/@fs${root}/.git`, 403],
+  [
+    "repository metadata",
+    existsSync(resolve(root, ".git/config"))
+      ? `/@fs${root}/.git/config`
+      : `/@fs${root}/.git`,
+    403,
+  ],
   ["application", "/", 200],
   ["application source", "/src/main.tsx", 200],
   ["generated ABI", "/src/generated/credit-spec.json", 200],

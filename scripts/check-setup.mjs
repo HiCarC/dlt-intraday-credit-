@@ -1,3 +1,5 @@
+import { requireTestnet } from "../lib/network-config.mjs";
+requireTestnet();
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";

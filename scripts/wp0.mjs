@@ -1,3 +1,5 @@
+import { requireTestnet } from "../lib/network-config.mjs";
+requireTestnet();
 // Signed testnet probes. Public evidence only; private keys never leave this process.
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";

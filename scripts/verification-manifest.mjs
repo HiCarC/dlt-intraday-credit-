@@ -92,7 +92,7 @@ const manifest = {
             "Current-build installed Freighter signing has not been verified",
         },
   releasePolicy: "Permanent impairment; no recovery/release/reset API",
-  historicalEvidence: "deployments/verification.json (old ABI)",
+  historicalEvidence: "docs/archive/deployments/verification.json (old ABI)",
   pendingDelivery: [
     "Reviewer access/publication are separate",
   ],

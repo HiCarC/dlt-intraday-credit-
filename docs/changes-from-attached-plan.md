@@ -2,6 +2,8 @@
 
 # Changes from the attached plan to the final plan
 
+Historical delta supplied with the final-2 planning package. Its source hash identifies that original attachment. The current clean-product extension is separately recorded in IMPLEMENTATION_PLAN.md section 17 and docs/clean-product.md.
+
 This note lists what [IMPLEMENTATION_PLAN.md](../IMPLEMENTATION_PLAN.md) (final-2) changes relative to the original build prompt in [ATTACHED_PLAN.original.md](reference/ATTACHED_PLAN.original.md).
 It is a delta, not a specification. The final plan is authoritative; each `§` below points into it.
 

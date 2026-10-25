@@ -8,7 +8,13 @@ import {
 } from "@stellar/freighter-api";
 import creditSpec from "./generated/credit-spec.json";
 import oracleSpec from "./generated/oracle-spec.json";
+import {
+  validateDeployment,
+  assertRpcNetwork,
+} from "../../lib/network-config.mjs";
 export type Deployment = {
+  interfaceVersion: string;
+  network: "testnet" | "mainnet";
   rpcUrl: string;
   networkPassphrase: string;
   fixture: string;
@@ -103,12 +109,14 @@ function unwrap(v: any) {
   return v;
 }
 export async function connect(d: Deployment) {
+  validateDeployment(d);
+  await assertRpcNetwork(new S.rpc.Server(d.rpcUrl), d);
   const r = await requestAccess();
   if (r.error || !r.address)
     throw new Error(r.error?.message ?? "Freighter connection was declined.");
   const network = await getNetworkDetails();
   if (network.error || network.networkPassphrase !== d.networkPassphrase)
-    throw new Error("Switch Freighter to Stellar Testnet.");
+    throw new Error(`Switch Freighter to Stellar ${d.network}.`);
   return r.address;
 }
 export async function read(
@@ -208,13 +216,15 @@ export async function transact(
   raw?: S.xdr.ScVal[],
   onSubmitted?: (hash: string) => void,
 ): Promise<TxResult> {
+  validateDeployment(d);
+  await assertRpcNetwork(new S.rpc.Server(d.rpcUrl), d);
   if (signer !== expectedSigner)
     throw new Error(
       `Connect the required signer ${expectedSigner}. The role selector does not change the wallet.`,
     );
   const network = await getNetworkDetails();
   if (network.error || network.networkPassphrase !== d.networkPassphrase)
-    throw new Error("Freighter must use Stellar Testnet.");
+    throw new Error(`Freighter must use Stellar ${d.network}.`);
   const server = new S.rpc.Server(d.rpcUrl),
     account = await server.getAccount(signer);
   const scArgs =
@@ -293,7 +303,8 @@ export async function ledgerTimestamp(d: Deployment) {
   return BigInt(latest.closeTime);
 }
 
-export async function readScenarioResults(): Promise<any[]> {
+export async function readScenarioResults(active: Deployment): Promise<any[]> {
+  if (active.network !== "testnet") return [];
   try {
     const response = await fetch("/scenarios-final2.json", {
       cache: "no-store",

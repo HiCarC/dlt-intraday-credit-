@@ -1,0 +1,64 @@
+{
+  "branch": "clean-product",
+  "baseCommit": "5d2cabf599219750cc6deaf1095aa9b6e988f3bb",
+  "verifiedAt": "2026-10-25T20:39:01.804Z",
+  "submissionNetwork": "testnet",
+  "standaloneContractSourceUnchanged": true,
+  "wasmSha256": {
+    "rwa_credit_line": "f7a7c19e338adb8449add9d3db5cf8436d58b821074468215b3cd231cc5415a4",
+    "mock_nav_oracle": "b1b116fffe2a9e076073e9c0ad7a13533b83347b9af8ab266f80bb24ff59d3bf"
+  },
+  "removed": [
+    "Blend controller/pool fixtures/vendor",
+    "Treasury dashboard",
+    "SQLite backend",
+    "Xero connector",
+    "Retired recovery entry points"
+  ],
+  "historicalStandaloneArtifacts": "docs/archive/deployments",
+  "localChecks": {
+    "report": "docs/evidence/clean-product-local-checks.json",
+    "passed": true,
+    "count": 14
+  },
+  "finalNetworkTests": {
+    "passed": 7
+  },
+  "browser": {
+    "report": "docs/evidence/clean-product-browser.json",
+    "confirmedUiTransactions": 10,
+    "verifiedReceipts": 13,
+    "pageErrors": []
+  },
+  "staticBuild": {
+    "report": "docs/evidence/clean-product-submission-checks.json",
+    "checks": 5,
+    "pageErrors": []
+  },
+  "configuredDeployment": {
+    "network": "testnet",
+    "manifest": "deployments/clean-configured-testnet-final2.json",
+    "contracts": {
+      "collateral": "CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ",
+      "debt": "CBN5XUYZPMCTYVZTO3RE4CJ7DRLMCQOTC23VYWIZ6HTLMUYMXSRWTCVU",
+      "oracle": "CAYDV64LZ7VUEIIIUF77MZ32FLOJSS7VNQ5A7RPBTIGO4U66FJLKVNT2",
+      "credit": "CCPQU4A33SXO2TF6R7GLB65UEYKD4XZLR72SI5GUL2XT5RUMK5MDO4VE"
+    },
+    "evidence": [
+      "docs/evidence/configured-deploy-1792960403733/manifest.json"
+    ],
+    "repeatedExecution": "Existing deployment verified; no additional deployment transaction on repeat",
+    "activation": "Deliberately not activated; interactive and Freighter fixtures remain the demo entry points",
+    "input": "docs/evidence/configured-deploy-1792960403733/input.json"
+  },
+  "mainnet": {
+    "executed": false,
+    "productionReady": false,
+    "scope": "Optional configured mock-asset demonstration support and mocked network-boundary tests only"
+  },
+  "publication": {
+    "staticDirectory": "frontend/dist",
+    "externallyHosted": false,
+    "repositoryVisibility": "private; reviewer access must be confirmed"
+  }
+}

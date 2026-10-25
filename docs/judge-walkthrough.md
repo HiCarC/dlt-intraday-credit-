@@ -30,7 +30,7 @@ A rejected transaction rolls back. This demo has no background incident monitor.
 
 Run `pnpm test`, `pnpm contracts:build`, `pnpm bindings`, `pnpm build`, and `pnpm demo all`. The combined demo intentionally uses independent fixtures so impairment does not mask oracle tests. Run `pnpm demo setup browser`, then the browser test with `pnpm dev` running. This uses a wallet-protocol adapter; it is not real extension evidence.
 
-Read `docs/evidence/final2-verification.json` first for the current evidence manifest; `deployments/verification.json` is historical. Historical receipts are not automatically proof of the current deployed build. Fresh deployments replace fixtures; do not redeploy while recording or while a wallet transaction is pending.
+Read `docs/evidence/final2-verification.json` first for the current evidence manifest; `docs/archive/deployments/verification.json` is historical. Historical receipts are not automatically proof of the current deployed build. Fresh deployments replace fixtures; do not redeploy while recording or while a wallet transaction is pending.
 
 ## Private repository access
 

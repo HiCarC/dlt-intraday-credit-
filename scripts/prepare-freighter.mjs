@@ -1,3 +1,5 @@
+import { requireTestnet } from "../lib/network-config.mjs";
+requireTestnet();
 // Prepare a separate test fixture for an existing, explicitly selected public
 // Freighter address. The wallet owner signs its own deposits/draws/repayments.
 // Never import or copy an existing wallet's secrets.

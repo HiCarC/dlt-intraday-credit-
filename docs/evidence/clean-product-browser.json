@@ -1,0 +1,12 @@
+{
+  "completed": true,
+  "checkedAt": "2026-10-25T20:32:26.057Z",
+  "network": "testnet",
+  "manifest": "docs/evidence/browser-clean-1792960055211/manifest.json",
+  "fixture": "deployments/clean-browser-1792960055211-final2.json",
+  "confirmedUiTransactions": 10,
+  "verifiedReceipts": 13,
+  "browserErrors": [],
+  "backupVideo": "docs/evidence/browser-clean-1792960055211/page@a33c5b0bd5c79bf15e904cd4150d1131.webm",
+  "signingMode": "Local Freighter protocol adapter with actual testnet settlement; installed extension proof is separate in final2-freighter.json."
+}

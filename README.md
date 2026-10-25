@@ -4,15 +4,17 @@ One fixed borrower deposits permissioned Mock RWA into a Stellar Soroban vault a
 
 > **PermissionedRWA Credit is a testnet demonstration. It uses mock assets and a mock NAV oracle. It does not integrate BENJI, USTBL, Franklin Templeton, Spiko, or any real issuer. It does not claim issuer approval, real liquidity, production-grade liquidation, or regulatory compliance.**
 
-The authoritative specification is [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), with the documented SDK wire amendment in section 16 and [ADR 001](docs/adr/001-final2-wire.md). [Work packages](docs/work-packages.md) distinguish implementation from acceptance. The separate [Blend treasury experiment](docs/treasury-blend-architecture.md) is preserved; its debt, interest and auction model is not the standalone protocol described here.
+The authoritative specification is [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), with the documented SDK wire amendment in section 16 and [ADR 001](docs/adr/001-final2-wire.md). [Work packages](docs/work-packages.md) distinguish implementation from acceptance. The clean-product network extension is recorded in section 17; contract economics and storage remain unchanged.
 
-Current local acceptance: all four scenarios passed twice from fresh pairs; installed Freighter signed the current-build deposit and supplier payment; independent review, local checks, archival snapshot restoration, signed maintenance and browser regressions passed. See the [verification report](docs/evidence/README.md) and [backup recording](docs/evidence/browser-1792955494911/backup-demo.webm). Publication and repository delivery are separate.
+Current local acceptance: all four scenarios passed twice from fresh pairs; installed Freighter signed the current-build deposit and supplier payment; independent review, local checks, archival snapshot restoration, signed maintenance and browser regressions passed. See the [verification report](docs/evidence/README.md) and [backup recording](docs/evidence/browser-1792955494911/backup-demo.webm). Clean-product transport/UI validation is reported separately from the original contract acceptance.
 
-## Treasury integration on Blend
+## Clean product release
 
-The new testnet integration is available at `/treasury.html`; the standalone demo below remains intact as a regression fixture. It uses the official Blend V2 pool WASM for debt, interest, health and external auctions, with a separate business/payment controller and private workflow API. Both debt assets and the pool's price/backstop dependencies are synthetic test fixtures. **Real USDC and USDT0 production routes remain blocked.**
+The submission uses one standalone protocol. Open `/` for the credit app and `/submission.html` for architecture, walkthrough, linked evidence and the backup recording. The testnet trustline helper is included in the production frontend build at `/freighter-test.html`.
 
-Read [implementation and setup](docs/treasury-implementation.md), [mainnet route matrix](docs/treasury-route-matrix.md), and [treasury evidence index](evidence/treasury-verification.md). No authorized Xero connection, formal Fed eligibility, issuer agreement or live capital route is claimed. The original custom NAV and liquidation implementation is used only by the preserved standalone demo.
+The separate Blend/Xero experiment is removed from this branch and preserved in Git history. Pre-final-2 deployments live under `docs/archive/`; they are not active fixtures. See [scope and architecture](docs/clean-product.md) and [testnet/mainnet deployment instructions](docs/deployment.md).
+
+Testnet is the default and has executed acceptance evidence. Explicitly configured mainnet mock-asset demonstrations are supported by the deployment and wallet plumbing, but no mainnet deployment or production readiness is claimed. The release still uses a mock oracle and permanent impairment.
 
 ## Architecture and permissions
 
@@ -44,7 +46,7 @@ bash scripts/setup.sh 30-authorize
 pnpm dev
 ```
 
-Standalone final-2 keys are generated under ignored `.demo-secrets/final2-keys.json` (700 directory / 600 file). These are faucet-funded testnet identities. Never expose or reuse secrets in a browser bundle, repository, issue, or mainnet account. Existing `.demo-secrets/keys.json` and Blend identities remain separate.
+Standalone final-2 keys are generated under ignored `.demo-secrets/final2-keys.json` (700 directory / 600 file). These are faucet-funded testnet identities. Never expose or reuse secrets in a browser bundle, repository, issue, or mainnet account. Mainnet operator identities, when explicitly provisioned, use a separate `.operator-secrets/` namespace.
 
 The default final-2 deployment is `deployments/interactive-final2.json`; the public browser configuration is `frontend/public/deployment.json`. Staged setup rejects identity/configuration mismatches. New acceptance scenarios always deploy fresh oracle/credit pairs. Existing historical deployments are not upgraded or migrated.
 
@@ -65,7 +67,7 @@ node scripts/demo.mjs setup final2-probe
 node scripts/wp0.mjs
 ```
 
-Public run evidence is written under `docs/evidence/<run-id>/`, including fixtures, exact assertions and confirmed transaction hashes. Simulation rejections have no transaction hash; submitted failures and unknown confirmations are distinct. Historical `deployments/verification.json` and recovery receipts describe the previous ABI, not final-2 acceptance. Consult the current work-package status and findings rather than assuming all gates passed.
+Public run evidence is written under `docs/evidence/<run-id>/`, including fixtures, exact assertions and confirmed transaction hashes. Simulation rejections have no transaction hash; submitted failures and unknown confirmations are distinct. Historical `docs/archive/deployments/verification.json` and recovery receipts describe the previous ABI, not final-2 acceptance. Consult the current work-package status and findings rather than assuming all gates passed.
 
 Payments: deposit 1,000, pay supplier 800 at NAV 1.00, reject withdrawal/replay/healthy liquidation, accept NAV 0.85, prove both liquidation gates, revoke only the borrower, reject minimum payout 60.0000001, then repay 50 for 60 collateral. Remaining debt is 750 and collateral 940; the position is still liquidatable.
 

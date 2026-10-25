@@ -3,14 +3,15 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   build: {
-    rollupOptions: { input: { main: "index.html", treasury: "treasury.html" } },
+    rollupOptions: {
+      input: { main: "index.html", walletSetup: "freighter-test.html" },
+    },
   },
   define: { global: "globalThis" },
   server: {
     host: "127.0.0.1",
     port: 5174,
     strictPort: true,
-    proxy: { "/api/treasury": "http://127.0.0.1:8788" },
     fs: {
       deny: [
         ".env",
@@ -18,7 +19,7 @@ export default defineConfig({
         "**/*.{crt,pem}",
         "**/.git/**",
         "**/.demo-secrets/**",
-        "**/.treasury-data/**",
+        "**/.operator-secrets/**",
         "**/.stellar/**",
       ],
     },

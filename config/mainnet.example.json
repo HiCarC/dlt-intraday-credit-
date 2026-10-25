@@ -1,0 +1,32 @@
+{
+  "interfaceVersion": "final-2",
+  "network": "mainnet",
+  "networkPassphrase": "Public Global Stellar Network ; September 2015",
+  "rpcUrl": "https://REPLACE-WITH-YOUR-PUBLIC-RPC-ENDPOINT",
+  "purpose": "mock-asset-demonstration",
+  "fixture": "hackathon-mainnet",
+  "addresses": {
+    "admin": "REPLACE_WITH_FUNDED_ADMIN_PUBLIC_ADDRESS",
+    "borrower": "REPLACE_WITH_BORROWER_PUBLIC_ADDRESS",
+    "supplier": "REPLACE_WITH_SUPPLIER_PUBLIC_ADDRESS",
+    "liquidator": "REPLACE_WITH_LIQUIDATOR_PUBLIC_ADDRESS",
+    "rwaIssuer": "REPLACE_WITH_MOCKRWA_ISSUER_PUBLIC_ADDRESS",
+    "usdIssuer": "REPLACE_WITH_MOCKUSD_ISSUER_PUBLIC_ADDRESS"
+  },
+  "assets": {
+    "collateral": { "code": "MOCKRWA", "issuer": "REPLACE_WITH_MOCKRWA_ISSUER_PUBLIC_ADDRESS" },
+    "debt": { "code": "MOCKUSD", "issuer": "REPLACE_WITH_MOCKUSD_ISSUER_PUBLIC_ADDRESS" }
+  },
+  "contracts": {
+    "collateral": "REPLACE_WITH_MAINNET_DERIVED_MOCKRWA_SAC",
+    "debt": "REPLACE_WITH_MAINNET_DERIVED_MOCKUSD_SAC"
+  },
+  "risk": {
+    "max_ltv_bps": 8000,
+    "liquidation_threshold_bps": 9000,
+    "liquidation_bonus_bps": 200,
+    "nav_max_age_seconds": "3600",
+    "nav_max_deviation_bps": 2000,
+    "initial_nav_anchor": "10000000"
+  }
+}

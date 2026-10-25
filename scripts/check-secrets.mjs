@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 const files = execFileSync(
   "git",
   ["ls-files", "--cached", "--others", "--exclude-standard", "-z"],
@@ -9,7 +9,7 @@ const files = execFileSync(
   .filter(Boolean);
 const failed = [];
 for (const file of new Set(files)) {
-  if (/\.(png|jpg|woff2?|wasm)$/.test(file)) continue;
+  if (!existsSync(file) || /\.(png|jpg|woff2?|wasm|webm)$/.test(file)) continue;
   const body = readFileSync(file, "utf8");
   if (
     /\bS[A-Z2-7]{55}\b/.test(body) ||

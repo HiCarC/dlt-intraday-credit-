@@ -1,9 +1,0 @@
-{
-  "repository": "https://github.com/blend-capital/blend-contracts-v2",
-  "release": "v2.0.0_pool_cli22.0.1",
-  "commit": "c19abee5b9be4f49e0cda9057e87d343e5dcc095",
-  "source": "https://github.com/blend-capital/blend-contracts-v2/releases/download/v2.0.0_pool_cli22.0.1/pool_v2.0.0.wasm",
-  "sha256": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
-  "license": "MIT",
-  "note": "Official release binary used without patching. Fixture oracle, backstop data and assets are synthetic. No claim of mainnet route eligibility."
-}

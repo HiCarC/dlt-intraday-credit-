@@ -23,7 +23,7 @@
   <h1>Freighter testnet setup check</h1>
   <p><strong>Testnet only. Mock assets. No real issuer integration.</strong></p>
   <p>
-    This development-only test page creates the two mock-asset trustlines in the
+    This testnet setup page creates the two mock-asset trustlines in the
     connected wallet. It never asks for a seed or private key. The main credit
     app remains at <a href="/">/</a>.
   </p>
@@ -34,6 +34,7 @@ Connect Freighter on Stellar Testnet.</pre
   >
   <script type="module">
     import * as S from "@stellar/stellar-sdk";
+    import { assertRpcNetwork } from "../lib/network-config.mjs";
     import {
       requestAccess,
       getNetworkDetails,
@@ -70,6 +71,7 @@ Connect Freighter on Stellar Testnet.</pre
         if (d.networkPassphrase !== S.Networks.TESTNET)
           throw Error("Only testnet configuration is allowed.");
         const server = new S.rpc.Server(d.rpcUrl);
+        await assertRpcNetwork(server, d);
         const tx = new S.TransactionBuilder(await server.getAccount(wallet), {
           fee: "10000",
           networkPassphrase: S.Networks.TESTNET,

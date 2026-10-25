@@ -54,7 +54,7 @@
     ]
   },
   "releasePolicy": "Permanent impairment; no recovery/release/reset API",
-  "historicalEvidence": "deployments/verification.json (old ABI)",
+  "historicalEvidence": "docs/archive/deployments/verification.json (old ABI)",
   "pendingDelivery": [
     "Public hosting and reviewer-access changes remain separate"
   ],

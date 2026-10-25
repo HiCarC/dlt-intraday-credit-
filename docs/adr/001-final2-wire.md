@@ -1,6 +1,6 @@
 # Final-2 ABI and fresh deployment boundary
 
-The original standalone protocol follows IMPLEMENTATION_PLAN.md, including its section 16 wire amendment. Blend remains a separate experiment and is not governed by this specification.
+The original standalone protocol follows IMPLEMENTATION_PLAN.md, including its section 16 wire amendment. The separate Blend experiment is preserved in Git history and removed from the clean-product branch; it is not governed by this specification.
 
 The pinned Soroban SDK 29.0.1 fails testutils compilation for `Option<CreditError>` in contract structs: `CreditError: SorobanArbitrary` is not implemented. A reproduction was performed before interface freeze. Diagnostics therefore expose `issue: Option<u32>` with the exact specified credit codes. Optional observations retain `ObservationState::{None,Some}`; absent impairment retains `ImpairmentReason::None`, rejected as an impairment reason by the admin mutation. These explicit custom-value wrappers preserve the existing SDK host-conversion workaround. Primitive optionals are native. Neither absent authorization nor absent custody balance is converted to false/zero.
 

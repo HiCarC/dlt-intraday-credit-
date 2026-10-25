@@ -1,11 +1,15 @@
 // Publish public fixture references only. The interface always re-reads chain state.
 import { existsSync, readFileSync } from "node:fs";
+import { validateDeployment } from "../lib/network-config.mjs";
 import { save } from "./network.mjs";
 export function publishResults() {
   const fixtures = ["payments", "freeze", "clawback"].flatMap((scenario) => {
     const path = `deployments/${scenario}-final2.json`;
     if (!existsSync(path)) return [];
     const deployment = JSON.parse(readFileSync(path, "utf8"));
+    validateDeployment(deployment);
+    if (deployment.network !== "testnet")
+      throw Error("Scenario results must be testnet fixtures");
     if (deployment.interfaceVersion !== "final-2")
       throw Error("Result fixture ABI mismatch");
     return [{ scenario, deployment }];

@@ -33,14 +33,14 @@ The value to evaluate is auditable coordination of credit and issuer-controlled 
 
 ## Submission completion fields
 
-- Demo video: pending actual recording and accessible upload.
+- Demo video: validated testnet recording bundled at `/submission/backup-demo.webm` after `pnpm build`; hosting remains separate.
 - Pitch deck: Markdown narrative prepared; presentation/export remains pending.
-- Source: private repository feature branch; reviewer access must be arranged.
+- Source: `clean-product` branch; confirm reviewer access to the private repository.
 - Live hosted URL: not deployed or claimed.
-- Current evidence: `deployments/verification.json`; use only completed current-build runs.
+- Current evidence: `docs/evidence/final2-verification.json`; use only completed current-build runs.
 - Team, track registration, customer feedback, and milestones: supply verified facts before submission.
 
 
 > **PermissionedRWA Credit is a testnet demonstration. It uses mock assets and a mock NAV oracle. It does not integrate BENJI, USTBL, Franklin Templeton, Spiko, or any real issuer. It does not claim issuer approval, real liquidity, production-grade liquidation, or regulatory compliance.**
 
-Final-2 demonstration: repay 50 for 60 collateral after borrower revocation, leaving debt 750 and collateral 940. Position remains liquidatable. Historical recovery receipts do not establish final-2 behavior. See docs/work-packages.md for incomplete acceptance gates.
+Final-2 demonstration: repay 50 for 60 collateral after borrower revocation, leaving debt 750 and collateral 940. Position remains liquidatable. Historical recovery receipts do not establish final-2 behavior. See `docs/work-packages.md` and `docs/deployment.md` for remaining delivery and mainnet gates.

@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-10-25T19:47:52.315Z",
+  "verifiedAt": "2026-10-25T20:39:58.987Z",
   "method": "HEAD only; credential bodies were not fetched",
   "passed": true,
   "checks": [
@@ -16,11 +16,11 @@
       "status": 403
     },
     {
-      "name": "private treasury database",
+      "name": "private operator role keys",
       "status": 403
     },
     {
-      "name": "private treasury encryption key",
+      "name": "private operator signing material",
       "status": 403
     },
     {
@@ -42,6 +42,10 @@
     {
       "name": "shared fee helper",
       "status": 200
+    },
+    {
+      "name": "standalone final-2 keys",
+      "status": 403
     }
   ]
 }
