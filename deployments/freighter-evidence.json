@@ -1,0 +1,92 @@
+{
+  "completed": true,
+  "network": "testnet",
+  "provider": "Installed Freighter extension in Brave",
+  "extensionVersion": "5.49.0",
+  "extensionId": "bcacfldlkkdogcmkkibnjlakofdplcbk",
+  "extensionOrigin": "Web Extensions Store (observed in browser extension details)",
+  "wallet": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+  "interaction": "Native browser UI; existing wallet keys were not exported or imported",
+  "trustlineSetup": {
+    "hash": "5cab251fd73efa2d003dbba3cdbe82300890205770b59aba3ea008b789661071",
+    "status": "SUCCESS",
+    "ledger": 5383928
+  },
+  "transactions": [
+    {
+      "method": "deposit_collateral",
+      "amount": "10000000000",
+      "hash": "5dd30a424088d79aa64ad2a99d4c9cbc2a527af8fe31a44ea686fde9eb5fdb48",
+      "status": "SUCCESS",
+      "ledger": 5384083,
+      "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK"
+    },
+    {
+      "method": "draw_to_supplier",
+      "amount": "1000000000",
+      "hash": "d568228152f2d7d59b92148fe56f2fe1f46901ef34fee57aefe96b20d25c699d",
+      "status": "SUCCESS",
+      "ledger": 5384089,
+      "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK"
+    },
+    {
+      "method": "repay",
+      "amount": "1000000000",
+      "hash": "453d5df1290578357ba10442e056918549e3ae4c1e41961b872e022afb64af03",
+      "status": "SUCCESS",
+      "ledger": 5384112,
+      "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK"
+    },
+    {
+      "method": "withdraw_collateral",
+      "amount": "10000000000",
+      "hash": "385348a97ba0f989eec0b360042d0a051498232a0b3bc6cddccafd0263026cf0",
+      "status": "SUCCESS",
+      "ledger": 5384122,
+      "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK"
+    }
+  ],
+  "cancellation": {
+    "result": "Freighter Cancel returned \"The user rejected this request.\" and re-enabled the application controls.",
+    "unsignedRequestSubmitted": false
+  },
+  "supplierPayment": {
+    "borrowerDebtBalanceUnchanged": true,
+    "supplierIncrease": "1000000000",
+    "position": {
+      "collateral_amount": "10000000000",
+      "collateral_loss_amount": "0",
+      "debt_amount": "1000000000",
+      "impaired": false,
+      "impaired_at": null,
+      "impairment_reason": {
+        "tag": "None"
+      }
+    }
+  },
+  "invoiceReplay": {
+    "rejected": true,
+    "error": "InvoiceAlreadyUsed",
+    "stage": "simulation",
+    "additionalSignatureRequested": false
+  },
+  "verifiedAt": "2026-10-25T16:04:23.864Z",
+  "fixture": "freighter",
+  "creditContract": "CAMUV57CCCKM23CTFQMLGWHZIJJE25TR3E3EHEGZGS6POPKSY4YUM4QE",
+  "finalPosition": {
+    "collateral_amount": "0",
+    "collateral_loss_amount": "0",
+    "debt_amount": "0",
+    "impaired": false,
+    "impaired_at": null,
+    "impairment_reason": {
+      "tag": "None"
+    }
+  },
+  "finalBalances": {
+    "walletCollateral": "10000000000",
+    "vaultCollateral": "0",
+    "walletDebt": "29000000000",
+    "supplierDebt": "68000000000"
+  }
+}

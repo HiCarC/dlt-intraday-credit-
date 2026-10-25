@@ -1,0 +1,71 @@
+{
+  "completed": true,
+  "actions": [
+    {
+      "label": "deploy oracle",
+      "hash": "0e30159bfae572f062252f1746bf1fd4473bdbfe330aed698d6aecc2ae5c30d3",
+      "ledger": 5383980,
+      "at": "2026-10-25T15:51:27.976Z"
+    },
+    {
+      "label": "deploy credit",
+      "hash": "4a14dbcd244a6d244d62e90e1061f870929d59e9a15242407463973354937488",
+      "ledger": 5383981,
+      "at": "2026-10-25T15:51:33.554Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "hash": "f81aba83fcd9fb4ec15ba2358c91df4ac253c56a6d58bc3a839f9476c8736249",
+      "ledger": 5383982,
+      "at": "2026-10-25T15:51:37.377Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "hash": "101552f9bea4b9aa4c62bfea109f11c95c5dbb93712c12edd3f1a505216a3a1c",
+      "ledger": 5383983,
+      "at": "2026-10-25T15:51:42.906Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "hash": "843a7d3e792fecf84c767bd09a0896b10fc1e104de975a41ea7319a18e29a91b",
+      "ledger": 5383984,
+      "at": "2026-10-25T15:51:47.290Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "hash": "b3b4e949bf3be7daf021d5f9fce0428e3a5aec63def1ca47542bcc2924ffb2fd",
+      "ledger": 5383985,
+      "at": "2026-10-25T15:51:52.724Z"
+    },
+    {
+      "label": "SAC.mint",
+      "hash": "d99d44ad74ec5708a4bc3229ad7c8b4ed3dce5d5fc841b9ab2924750d3a84515",
+      "ledger": 5383986,
+      "at": "2026-10-25T15:51:58.174Z"
+    },
+    {
+      "label": "credit.set_supplier",
+      "hash": "1eeb1d203728c88cde41e988053809a7c09df235b999e772bd5a5068fb7e30fe",
+      "ledger": 5383987,
+      "at": "2026-10-25T15:52:03.646Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "hash": "1ff44950a5aa7e6569b14b7bf82c2f303a46aed1f986b531fad72b63599a129d",
+      "ledger": 5383988,
+      "at": "2026-10-25T15:52:07.756Z"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "06f9291d17d6466549a3fd71dfe3a2d06f524543edddef5eee411ce3db202a21",
+      "ledger": 5383989,
+      "at": "2026-10-25T15:52:12.262Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "hash": "34a5b4732be2f306e5688ee6c4ea7142f2fd111b681e7a759deae40a8bbbc643",
+      "ledger": 5383990,
+      "at": "2026-10-25T15:52:18.142Z"
+    }
+  ]
+}

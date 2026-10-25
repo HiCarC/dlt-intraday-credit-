@@ -1,0 +1,32 @@
+{
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "fixture": "freighter",
+  "createdAt": "2026-10-25T15:55:03.016Z",
+  "protocolVersion": 29,
+  "addresses": {
+    "admin": "GBDLIMCSQ5TLZVZDTIQAPMQ4E7ALEPRGB3OKSFKETMWZZT3PH5UJSUEN",
+    "borrower": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+    "supplier": "GBTDKNTK4Q2YHZMJFJGCNESEH66WG5OAG4TSC3JTV4MNQAQPH2VHLUEI",
+    "liquidator": "GBDV7DNL4YWUY2BBTTMH5K4G2S7N2JTB2Z32YM6BH5X7IY437BU2CZQD",
+    "outsider": "GAXQSCKJBQUVA3YKTB7NHA4QEGI5EO6BM5MZOHK72DTHCS2KM5YIKUKH",
+    "rwaIssuer": "GD5QQJQ2VXTCS4IA2MXG5MQUF4I3Y5RKP4BYDXEU4WV55RRA3AKU75GY",
+    "usdIssuer": "GAYS4PQK4U2Q2TBFR4ILBQEKCXBLL4PMZASFTLCUI43C6WCPX4CAMATN"
+  },
+  "contracts": {
+    "collateral": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
+    "debt": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
+    "oracle": "CBHZAKDKGLDZ2KSYW7UYMRTWNVS6Y44KSB37J6TG7F3YQFT4TLB3DAUE",
+    "credit": "CAMUV57CCCKM23CTFQMLGWHZIJJE25TR3E3EHEGZGS6POPKSY4YUM4QE"
+  },
+  "risk": {
+    "max_ltv_bps": 8000,
+    "liquidation_threshold_bps": 9000,
+    "liquidation_bonus_bps": 200,
+    "nav_max_age_seconds": "3600",
+    "nav_max_deviation_bps": 2000,
+    "nav_decimals": 7,
+    "initial_nav_anchor": "10000000"
+  }
+}

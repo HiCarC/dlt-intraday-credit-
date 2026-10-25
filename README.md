@@ -93,10 +93,10 @@ This is a fresh, unimpaired fixture with no outstanding debt. Asset issuers and 
 |---|---|
 | Mock RWA SAC | `CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP` |
 | Mock USD SAC | `CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ` |
-| Mock NAV oracle | `CCH7FI7APKPZ6NPYAKJQWXN4ANTIJV4GO5VGS4QFY4WEMU2JG2V7AUX3` |
-| Credit line | `CBQPJYFSVV4TP5GFS5XFS34TC5RWSBOEUNDPC5AB67RTWAVWYUUYW5PH` |
+| Mock NAV oracle | `CA663FDLD7NAPACPWWPE3MMABAYU365LIWD6VP4DMDNZKPXVRWWH4QPX` |
+| Credit line | `CDTJ5ABMFS4U5AUCDDBEEZ2R6T44HDJ3CV7WZZRO6X3GO4VIDGYGSQFU` |
 
-Verified locally: **20 passing Rust tests**, successful frontend production build, real testnet payment/liquidation/freeze/clawback/oracle scenarios, direct SAC authorization rejection, and instance TTL maintenance. [Browser evidence](deployments/browser-evidence.json) records eight confirmed real testnet transactions executed through the UI using a local wallet-protocol test adapter, with no browser errors. Actual Freighter extension signing still requires a manual wallet session.
+Verified locally: **20 passing Rust tests**, successful frontend production build, real testnet payment/liquidation/freeze/clawback/oracle scenarios, direct SAC authorization rejection, and instance TTL maintenance. [Browser evidence](deployments/browser-evidence.json) records eight confirmed real testnet transactions executed through the UI using a local wallet-protocol test adapter, with no browser errors. The actual installed Freighter 5.49.0 extension in Brave also confirmed deposit, supplier payment, repayment, and withdrawal in a separate testnet fixture; see [real-wallet evidence](deployments/freighter-evidence.json).
 
 [Desktop verification screenshot](deployments/browser-treasury.png) · [Mobile verification screenshot](deployments/browser-mobile.png)
 
@@ -167,7 +167,7 @@ pnpm demo setup browser
 node scripts/browser-test.mjs
 ```
 
-The browser test uses a local Freighter message-protocol adapter, with signing keys retained in the Node test process. It exercises the actual UI and real testnet transactions, but does **not** establish compatibility with a particular installed Freighter extension version. It routes only its own browser test's public deployment configuration to the fresh browser fixture; the ordinary frontend keeps the interactive configuration. Screenshots and public transaction evidence are saved under `deployments/`.
+The browser test uses a local Freighter message-protocol adapter, with signing keys retained in the Node test process. It exercises the actual UI and real testnet transactions, and remains distinct from the separately verified real Freighter 5.49.0 session documented below. It routes only its own browser test's public deployment configuration to the fresh browser fixture; the ordinary frontend keeps the interactive configuration. Screenshots and public transaction evidence are saved under `deployments/`.
 
 The host test SDK has a conversion limitation for optional custom types nested in contract structs. The ABI therefore represents absent impairment as `ImpairmentReason::None`, and optional NAV observations as `ObservationState::{None,Some}`. `nav_status.error` is an optional stable numeric error code. Generated frontend specifications preserve these wire shapes.
 
@@ -176,3 +176,20 @@ The saved freeze and clawback result snapshots include a successful 1 Mock USD r
 GitHub Actions is configured in `.github/workflows/check.yml`. The initial hosted run was blocked before any steps by GitHub account billing/spending controls; it did not execute tests. Local verification and testnet evidence are recorded separately.
 
 [Verification summary](deployments/verification.json) · [On-chain code verification](deployments/code-verification.json). Run `node scripts/verify-deployment.mjs` after building to compare the interactive contracts with local WASM. Evidence files include a completion flag; incomplete attempts are retained alongside the later successful verification.
+
+## Real Freighter extension verification
+
+The installed Freighter 5.49.0 extension in Brave signed a classic transaction creating the two mock trustlines, followed by four confirmed Soroban transactions: deposit 1000 Mock RWA, pay a supplier 100 Mock USD, repay 100 Mock USD, and withdraw 1000 Mock RWA. The supplier balance increased exactly 100 while the borrower balance stayed unchanged during the draw. The final position has zero debt and zero collateral. Cancel returned a rejection and re-enabled controls; invoice replay was rejected before another signature. Existing wallet secrets were never exported or imported. Public receipts and checked balances are in [freighter-evidence.json](deployments/freighter-evidence.json).
+
+To repeat using an existing testnet Freighter account distinct from the generated demo roles:
+
+1. Keep `pnpm dev` running. Open `http://127.0.0.1:5173/freighter-test.html`, connect Freighter on **Stellar Testnet**, and create the two mock-asset trustlines. This development-only test page is outside the four-screen product navigation and the default production build.
+2. Run `node scripts/prepare-freighter.mjs YOUR_PUBLIC_G_ADDRESS`. This creates a separate credit/oracle fixture, authorizes and prefunds mock assets, and temporarily selects its public frontend configuration. It requires the local demo issuer/admin keys; it never reads the existing Freighter wallet's secret.
+3. Reload the main app, connect the same wallet, deposit 1000 RWA, pay the approved supplier 100 Mock USD, repay 100, and withdraw 1000. Review each testnet signature in the extension.
+4. Restore the default fixture with `cp deployments/interactive.json frontend/public/deployment.json`.
+
+The latest uninterrupted combined rehearsal completed successfully. Its exact receipt counts and evidence file are recorded in [verification.json](deployments/verification.json). Hosted CI remains separate from these local and testnet checks.
+
+## Development-server file protection
+
+The Vite server binds to loopback and explicitly denies `.demo-secrets`, `.stellar`, `.git`, environment files, and CRT/PEM files. The regression test uses HEAD requests only: raw, module-import, and URL-encoded paths to the ignored demo-key file must return 403, while the app, ABI, and shared fee helper remain available. Run `pnpm test:dev-security` with `pnpm dev` running after local demo setup. CI creates a disposable non-secret fixture for this check; it does not receive wallet keys. Results are in [dev-server-security.json](deployments/dev-server-security.json).

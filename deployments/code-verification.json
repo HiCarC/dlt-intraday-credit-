@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-10-25T15:36:11.481Z",
+  "verifiedAt": "2026-10-25T15:53:40.026Z",
   "network": "testnet",
   "executables": [
     {
@@ -14,14 +14,14 @@
     },
     {
       "component": "oracle",
-      "address": "CCH7FI7APKPZ6NPYAKJQWXN4ANTIJV4GO5VGS4QFY4WEMU2JG2V7AUX3",
+      "address": "CA663FDLD7NAPACPWWPE3MMABAYU365LIWD6VP4DMDNZKPXVRWWH4QPX",
       "type": "contractExecutableWasm",
       "wasmSha256": "308c93428b8bd80a37c8416a64813852dd8f3e70e137bb62ccb97f8f8030c36f",
       "localBuildMatches": true
     },
     {
       "component": "credit",
-      "address": "CBQPJYFSVV4TP5GFS5XFS34TC5RWSBOEUNDPC5AB67RTWAVWYUUYW5PH",
+      "address": "CDTJ5ABMFS4U5AUCDDBEEZ2R6T44HDJ3CV7WZZRO6X3GO4VIDGYGSQFU",
       "type": "contractExecutableWasm",
       "wasmSha256": "187a46833792ceda6325ee356351fe82d33f3b280ea2940ae206b51aeecca426",
       "localBuildMatches": true

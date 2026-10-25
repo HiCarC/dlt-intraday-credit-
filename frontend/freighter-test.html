@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Freighter testnet setup check</title>
+  <style>
+    body {
+      font: 16px system-ui;
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    button {
+      padding: 12px;
+      margin: 8px 8px 8px 0;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    strong {
+      color: #854000;
+    }
+  </style>
+  <h1>Freighter testnet setup check</h1>
+  <p><strong>Testnet only. Mock assets. No real issuer integration.</strong></p>
+  <p>
+    This development-only test page creates the two mock-asset trustlines in the
+    connected wallet. It never asks for a seed or private key. The main credit
+    app remains at <a href="/">/</a>.
+  </p>
+  <button id="connect">Connect actual Freighter</button
+  ><button id="trust" disabled>Create mock-asset trustlines</button>
+  <pre id="result" aria-live="polite">
+Connect Freighter on Stellar Testnet.</pre
+  >
+  <script type="module">
+    import * as S from "@stellar/stellar-sdk";
+    import {
+      requestAccess,
+      getNetworkDetails,
+      signTransaction,
+    } from "@stellar/freighter-api";
+    const output = document.querySelector("#result");
+    let wallet = "";
+    const show = (x) => (output.textContent = x);
+    async function network() {
+      const n = await getNetworkDetails();
+      if (n.error || n.networkPassphrase !== S.Networks.TESTNET)
+        throw Error("Select Stellar Testnet in Freighter.");
+    }
+    document.querySelector("#connect").onclick = async () => {
+      try {
+        const r = await requestAccess();
+        if (r.error || !r.address) throw Error(r.error?.message ?? "No wallet");
+        await network();
+        wallet = r.address;
+        show(`Connected actual Freighter: ${wallet}`);
+        document.querySelector("#trust").disabled = false;
+      } catch (e) {
+        show(String(e));
+      }
+    };
+    document.querySelector("#trust").onclick = async () => {
+      try {
+        await network();
+        const d = await fetch("/deployment.json").then((r) => r.json());
+        if (d.networkPassphrase !== S.Networks.TESTNET)
+          throw Error("Only testnet configuration is allowed.");
+        const server = new S.rpc.Server(d.rpcUrl);
+        const tx = new S.TransactionBuilder(await server.getAccount(wallet), {
+          fee: "10000",
+          networkPassphrase: S.Networks.TESTNET,
+        })
+          .addOperation(
+            S.Operation.changeTrust({
+              asset: new S.Asset("MOCKRWA", d.addresses.rwaIssuer),
+              limit: "1000000",
+            }),
+          )
+          .addOperation(
+            S.Operation.changeTrust({
+              asset: new S.Asset("MOCKUSD", d.addresses.usdIssuer),
+              limit: "1000000",
+            }),
+          )
+          .setTimeout(180)
+          .build();
+        show(
+          `Requesting actual Freighter signature for two testnet trustlines. Source: ${wallet}`,
+        );
+        const signed = await signTransaction(tx.toXDR(), {
+          networkPassphrase: S.Networks.TESTNET,
+          address: wallet,
+        });
+        if (signed.error || !signed.signedTxXdr)
+          throw Error(signed.error?.message ?? "Signature declined");
+        const sent = await server.sendTransaction(
+          S.TransactionBuilder.fromXDR(signed.signedTxXdr, S.Networks.TESTNET),
+        );
+        if (sent.status === "ERROR")
+          throw Error(sent.errorResult?.toXDR("base64") ?? "Submission failed");
+        show(`Submitted testnet trustline setup: ${sent.hash}`);
+        for (let i = 0; i < 80; i++) {
+          const r = await server.getTransaction(sent.hash);
+          if (r.status === "SUCCESS") {
+            show(
+              `Confirmed testnet trustline setup: ${sent.hash}\nWallet: ${wallet}`,
+            );
+            return;
+          }
+          if (r.status === "FAILED")
+            throw Error(`Transaction failed: ${sent.hash}`);
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+        throw Error(
+          `Confirmation pending; inspect ${sent.hash} before retrying.`,
+        );
+      } catch (e) {
+        show(String(e));
+      }
+    };
+  </script>
+</html>

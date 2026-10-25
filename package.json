@@ -12,7 +12,8 @@
     "bindings": "node scripts/bindings.mjs",
     "test:browser": "node scripts/browser-test.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
-    "deploy:testnet": "node scripts/demo.mjs setup"
+    "deploy:testnet": "node scripts/demo.mjs setup",
+    "test:dev-security": "node scripts/test-dev-security.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.3.0"

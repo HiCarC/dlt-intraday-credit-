@@ -1,0 +1,39 @@
+{
+  "verifiedAt": "2026-10-25T16:09:20.923Z",
+  "method": "HEAD only; credential bodies were not fetched",
+  "passed": true,
+  "checks": [
+    {
+      "name": "demo keys",
+      "status": 403
+    },
+    {
+      "name": "demo keys as module",
+      "status": 403
+    },
+    {
+      "name": "encoded demo directory",
+      "status": 403
+    },
+    {
+      "name": "repository config",
+      "status": 403
+    },
+    {
+      "name": "application",
+      "status": 200
+    },
+    {
+      "name": "application source",
+      "status": 200
+    },
+    {
+      "name": "generated ABI",
+      "status": 200
+    },
+    {
+      "name": "shared fee helper",
+      "status": 200
+    }
+  ]
+}
