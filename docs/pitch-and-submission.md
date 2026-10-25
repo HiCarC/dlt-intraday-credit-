@@ -70,11 +70,8 @@ Don't invent interview results or partnerships.
 - **Source:** the `main` branch. The repository is private, so reviewer access still has to be granted and tested.
 - **Live hosted URL:** none. This submission is a localhost demo connected to Stellar testnet.
 - **Evidence:** start with `evidence/blend-product-release.json`. It links each evidence file with its SHA-256 and lists the incomplete gates.
-- **Still to do before submitting:**
-  - the two-account native Freighter run;
-  - public hosting;
-  - unattended upkeep;
-  - reviewer access.
+- **Still to do before submitting:** grant and test reviewer access to the private repository and demo video.
+- **Future work beyond the current localhost submission:** the two-account native Freighter run, public hosting and unattended cloud upkeep. These remain unverified and are not completion gates for the current localhost demonstration.
 - **Team, track registration, customer feedback and milestones:** supply verified facts before submitting.
 
 > **Blend Treasury Credit is a Stellar testnet prototype. It uses synthetic tokens, fixture prices and fixture lending capital on an unmodified official Blend V2 pool. It does not integrate any real issuer, stablecoin or pool, and it does not claim issuer approval, real liquidity, production readiness or regulatory compliance.**
