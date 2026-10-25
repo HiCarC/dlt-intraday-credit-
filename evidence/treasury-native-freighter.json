@@ -1,0 +1,32 @@
+{
+  "at": "2026-10-25T18:29:58.307Z",
+  "scope": "Native installed Freighter, testnet, public wallet only; partial flow while payment verification continues",
+  "wallet": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+  "controller": "CD4PS7U7FFTC4OTAL262WYO4NNVX3XJGSLSHXRRS5OUPRQUWHUDENDXR",
+  "wasm": {
+    "pool": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+    "controller": "761bed11a199120a4b1573a7f26de4f14ccb44358ab5ececff171f8b8e3b6be6",
+    "services": "7267e252a20b2bca1e6de7977385610144884fbd4466319139aa48713b5cd61a"
+  },
+  "receipts": [
+    {
+      "label": "native Freighter synthetic trustlines",
+      "hash": "161a805ae11c914b671569a8b017c948c0703d2882fb7bfdd92fec996945f4d8",
+      "ledger": 5385673,
+      "status": "SUCCESS"
+    },
+    {
+      "label": "native Freighter supply to Blend",
+      "hash": "06df5b02f4f28badf5ab7c9b6a334596a8071077839c787d384a2f1c6c0dd582",
+      "ledger": 5385697,
+      "status": "SUCCESS"
+    }
+  ],
+  "completedFlow": false,
+  "pending": [
+    "native supplier payments in both synthetic debt assets",
+    "native accrued repayments",
+    "native withdrawal",
+    "native approver signature"
+  ]
+}

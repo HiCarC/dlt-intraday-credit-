@@ -28,17 +28,20 @@ jobs:
           echo "$RUNNER_TEMP/stellar-cli" >> "$GITHUB_PATH"
       - run: pnpm contracts:build
       - run: pnpm bindings
+      - run: pnpm test:treasury
       - run: pnpm test:ui-logic
       - run: pnpm build
       - name: Verify dev-server file protections
         run: |
+          mkdir -p .treasury-data
+          touch .treasury-data/treasury.sqlite .treasury-data/token-encryption.key
           mkdir -p .demo-secrets
           printf '{"test_fixture":true}\n' > .demo-secrets/keys.json
           pnpm dev > "$RUNNER_TEMP/rwa-vite.log" 2>&1 &
           dev_server_pid=$!
           trap 'kill "$dev_server_pid" || true' EXIT
           for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:5173/ > /dev/null; then break; fi
+            if curl --fail --silent http://127.0.0.1:5174/ > /dev/null; then break; fi
             sleep 1
           done
           pnpm test:dev-security

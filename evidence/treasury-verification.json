@@ -1,0 +1,356 @@
+{
+  "at": "2026-10-25T18:54:23.793Z",
+  "network": "testnet",
+  "engineeringChecksPassed": true,
+  "productionEnabled": false,
+  "contracts": {
+    "collateral": "CBKRTH63J2L7DLOMUIVPUKRKBH33PQM7MAXPFBC57KAXJZEVUG7YARFJ",
+    "usd": "CDFBUXJB4MK35A7X7JUXLYUR7SCDVGC242DLIOZCE6V4VATVI2TYTRM4",
+    "usdt": "CA4BF5W7DRZQWCT62YJGOUDIE2U62Z253CPVS7K5I2BQO2I77JWL55UM",
+    "services": "CADZKEDXEAFVA33WKDG6M5DCW2VBBHSKLZVEVEIJCSHCAFRGJ3TWYYJV",
+    "pool": "CDEJWJQRJMRZVETVSOS3W23NBSN3YV457L4BF54H6ADS6ROC572ARL6X",
+    "controller": "CD5VLS4PF6RRFXYQRWE7TRWWQRKFPZTSKNQWZHTWGAGNOWNLDRPI4UPU"
+  },
+  "wasm": {
+    "pool": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+    "controller": "761bed11a199120a4b1573a7f26de4f14ccb44358ab5ececff171f8b8e3b6be6",
+    "services": "7267e252a20b2bca1e6de7977385610144884fbd4466319139aa48713b5cd61a"
+  },
+  "identities": [
+    {
+      "address": "CD5VLS4PF6RRFXYQRWE7TRWWQRKFPZTSKNQWZHTWGAGNOWNLDRPI4UPU",
+      "wasmHash": "761bed11a199120a4b1573a7f26de4f14ccb44358ab5ececff171f8b8e3b6be6",
+      "verified": true
+    },
+    {
+      "address": "CDEJWJQRJMRZVETVSOS3W23NBSN3YV457L4BF54H6ADS6ROC572ARL6X",
+      "wasmHash": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+      "verified": true
+    },
+    {
+      "address": "CADZKEDXEAFVA33WKDG6M5DCW2VBBHSKLZVEVEIJCSHCAFRGJ3TWYYJV",
+      "wasmHash": "7267e252a20b2bca1e6de7977385610144884fbd4466319139aa48713b5cd61a",
+      "verified": true
+    },
+    {
+      "address": "CD4PS7U7FFTC4OTAL262WYO4NNVX3XJGSLSHXRRS5OUPRQUWHUDENDXR",
+      "wasmHash": "761bed11a199120a4b1573a7f26de4f14ccb44358ab5ececff171f8b8e3b6be6",
+      "verified": true
+    },
+    {
+      "address": "CC3SDVSZN6CC6UTVZHUH3EHCSCE6WITBOZVDBZ5MENC2AEKQQGBZTGMJ",
+      "wasmHash": "761bed11a199120a4b1573a7f26de4f14ccb44358ab5ececff171f8b8e3b6be6",
+      "verified": true
+    }
+  ],
+  "verifiedReceipts": [
+    {
+      "hash": "3422b4f88a3f05a9dd69d63f591002c4d6afa7e674302f8095b6e9ff607c6053",
+      "ledger": 5385643,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "b0cf04b94ed2c29ffe60f37ebc08ffd9736213c9451d3b066b906799267380a7",
+      "ledger": 5385644,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "a713d259850e11c2bfdc0b90c412128a2fda6cecabb2ccaed281f27287aa45f0",
+      "ledger": 5385645,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "a73d8d5fc0f2292c88b052c944548fc4f1c7617b7356a6718167ff7edb4524b7",
+      "ledger": 5385646,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "0c7e45c7999d26d2258740809655aaaf697c9bf5fc64bd7f3ed11c12351ace76",
+      "ledger": 5385647,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "9de6a11085eb34f02b9e68129489b47567a3a6716f5f805b6cf2e7f39d6b78ef",
+      "ledger": 5385648,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "3c35288324e8a90066f647d8a89a9b5200993a8340385901c623b1ae7df5aa8d",
+      "ledger": 5385649,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "04dfeef986ebd44f3b7aaf38f76fca24e5f1ff7814ac1ff71f945ed9242a94f4",
+      "ledger": 5385651,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "5edcf329fff3b2eb94f4c4545a778eec4f54b497ce5b2776fdb48465e6a801fe",
+      "ledger": 5385652,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "26a42f71ca29807de64d3988f8725160b6937e620bdf20a1809f9a4a6729dca5",
+      "ledger": 5385855,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "d65216817eb34bc2f8c3d21b83847ab24ad36df545b3f716c9e737459a757392",
+      "ledger": 5385862,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "e241762972f0c7b5a43bd321ad98fea4e539e3b4316a00c6b641274105343a1b",
+      "ledger": 5385865,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "9dbf8ea013527f16519938fce405759c4185275f122b13e4f0a50d2584af5db4",
+      "ledger": 5385866,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "5c9078ca3e03eb030381b65be65f6555a09818af5735011f3c5c4f57ac592319",
+      "ledger": 5385870,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "c122d07c55e1dab9d112cde1a0a38b7c58110dec31bf16e5bc8d7add07ae73d8",
+      "ledger": 5385873,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "40127cfbc876575db68b1f368505cfe3f42a8849570750c1054d92bddbd5b4fb",
+      "ledger": 5385874,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "60ba8f3aa69f962a17332059c5aa5b3ad2c760e9770f341c0a79e4cc33734de4",
+      "ledger": 5385875,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "7b4721584f66a8f97ec382540efa9864dfd29b10f51040a6f1f392b037de151f",
+      "ledger": 5385887,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "b1c1b2b9a0f349fb62dcdf56c865cc9db8db203e75d8310273e26bbcfa6c6cb1",
+      "ledger": 5385889,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "857e4021045d5079f73b6a80fea3e5e27d681158918f1be5398859e00868dddc",
+      "ledger": 5385916,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "c063d633eb8106bab43b2ee29439645e24df46527ad7fd1ea1aff9c28c2dde62",
+      "ledger": 5385917,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "04a6afa01f4a8832729a7d68007939d182fbf953788d8c399f8051b5b24d4e6b",
+      "ledger": 5385918,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "06aab57893bf1c33616478e9fcd07c3c774edffd7741ae416e36cce2ec73d634",
+      "ledger": 5385919,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "2ed8f1fa7068521cc6978ec785e4098374eac16dba3b2fe66bc6aed6bf98d1f0",
+      "ledger": 5385920,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "f3ac471d06eaa65b1509282ae2031a8a2145cbee2ba3a7c863f72b55845f76eb",
+      "ledger": 5385921,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "0bb87beac9b1bf8ce84f4781a9cef5ef025dfa48d7bbe265ec449f72fa3d2599",
+      "ledger": 5385922,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "1e4fd612ac25d41c7d987e18edb3a2bb063e4bfec499fad41b41b668eea2c13a",
+      "ledger": 5385923,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "2c29aae9150f76772ffb77c0346617b2c9e9b298b90048e144c5d9f72ba200ac",
+      "ledger": 5385924,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "0bbf796358e6ae3a7d92eb31884d124164b09d25f017827c5e6ded686a2cce12",
+      "ledger": 5385925,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "eae0c526c08fb4ba803a2fd9775c0140d1f6b615d441ecb28e5f66f60026fe98",
+      "ledger": 5385926,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "1ca8dba21b6e08c56924e2922c79a6791265f8f76f6f9d9d647c63a971005f34",
+      "ledger": 5385927,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "5bfe95570906e69df14c1dc4f2bcb0050aed0420f7e4aeaf83c7211e1947cd87",
+      "ledger": 5385928,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "2f76f52d58eaf19328cf3bb83c81ec6d817b79505c1f89a1e6f201de45878845",
+      "ledger": 5385929,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "8b8be96d3e4aa444aa7302b57443ce94e79f1dbe23db9acbaf92d9cbc407941b",
+      "ledger": 5385930,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "6a59262d6bb5ff587ae2b10722751c17f66c2b06b9a230076e0c4fa738d64f34",
+      "ledger": 5385931,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "9b5b5a9fddd25199f3b024ceafe8000388d67bc3e221c81c1834227acff74096",
+      "ledger": 5385932,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "f2277ddf669c6aa47646e7c696ba9b7fbfbdbd2806f049709b2bfba42fc1fb46",
+      "ledger": 5385933,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "161a805ae11c914b671569a8b017c948c0703d2882fb7bfdd92fec996945f4d8",
+      "ledger": 5385673,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "06df5b02f4f28badf5ab7c9b6a334596a8071077839c787d384a2f1c6c0dd582",
+      "ledger": 5385697,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "0f53eb7cb55dcfa0952932c3d93c3b8bf2bfbc4b5b0fd8b72e93a7f53ce58a3f",
+      "ledger": 5385906,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "a675053b3bd09dc748116e3e2bc1a159438fbb6225d3fa66f8c969bd9881b422",
+      "ledger": 5385907,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "3a104f1a9277b8518c4b22787b76a8eb12e02c72740b818d0e36b8abcfcbe3f1",
+      "ledger": 5386082,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "43f2f0f0202d4497f900bf87e2ba3a7876838aadd05ad78bc5e35170a0787b53",
+      "ledger": 5386083,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "3a2ee7057595031ad6a043f1a12b2f7de66dda03fe62cbb20f72faf0fd48b22c",
+      "ledger": 5386084,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "ded9b1df8e7b9f33988798733df3ef05133de4350dfb24507107b613e075f8d4",
+      "ledger": 5386085,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "db504e0a10808eda9fa959058ddb23662d44aa70514794ee6dda52bbbdfb4cd5",
+      "ledger": 5386086,
+      "status": "FAILED"
+    },
+    {
+      "hash": "b7ac6a38e079640d256d9896bad07523c4de644b7917b8d6128b12542281f064",
+      "ledger": 5386087,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "cceb6cfae48a9f85761b9daa5aa6cce7865cb6f357577a78acd97344670e94d3",
+      "ledger": 5386088,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "a0afb9022a1cb961b466ae1040f831e3379d654a389ef1d89e081ad0152c7c9c",
+      "ledger": 5386089,
+      "status": "SUCCESS"
+    },
+    {
+      "hash": "e7cadc065ac4c1e98a8cac6cf08ed4ad7c2a6ebf37bb1a8b69fd2c940892c757",
+      "ledger": 5386090,
+      "status": "SUCCESS"
+    }
+  ],
+  "scenarios": {
+    "cliBothSyntheticDebtRoutes": {
+      "passed": true,
+      "evidence": "treasury-testnet-latest.json"
+    },
+    "executedRecipientTransferRollback": {
+      "passed": true,
+      "evidence": "treasury-rollback.json",
+      "failureStage": "ledger execution, after a valid simulation"
+    },
+    "automatedBrowser": {
+      "passed": true,
+      "evidence": "treasury-browser.json",
+      "signing": "test wallet adapter, not native extension"
+    },
+    "externalBlendAuction": {
+      "passed": true,
+      "evidence": "treasury-auction.json",
+      "commercialLiquidationDemandProven": false
+    },
+    "readonlyWithdrawalQuote": {
+      "passed": true,
+      "evidence": "treasury-readonly.json"
+    },
+    "nativeFreighter": {
+      "completedFlow": false,
+      "evidence": "treasury-native-freighter.json",
+      "verified": [
+        "synthetic trustlines",
+        "collateral supply"
+      ],
+      "pending": [
+        "supplier payment in both synthetic assets",
+        "accrued repayment",
+        "withdrawal",
+        "native approver signature"
+      ],
+      "blocker": "Another session is actively controlling the same Brave/Freighter window; exclusive access requested."
+    }
+  },
+  "localChecks": "../deployments/local-checks.json",
+  "discovery": {
+    "at": "2026-10-25T18:37:21.990Z",
+    "productionRoutes": {
+      "USDC": "blocked",
+      "USDT0": "blocked"
+    },
+    "evidence": "treasury-mainnet-discovery.json"
+  },
+  "externalDependencies": [
+    "formal Fed collateral eligibility and pledge/custody evidence",
+    "issuer and custodian agreements",
+    "active compatible funded real-asset pools",
+    "permission-compatible liquidation exit",
+    "authorized Xero connection and live provider testing",
+    "production security and operational review",
+    "private judge access and customer feedback"
+  ]
+}

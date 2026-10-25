@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-10-25T16:54:28.278Z",
+  "verifiedAt": "2026-10-25T18:54:16.053Z",
   "method": "HEAD only; credential bodies were not fetched",
   "passed": true,
   "checks": [
@@ -16,7 +16,15 @@
       "status": 403
     },
     {
-      "name": "repository config",
+      "name": "private treasury database",
+      "status": 403
+    },
+    {
+      "name": "private treasury encryption key",
+      "status": 403
+    },
+    {
+      "name": "repository metadata",
       "status": 403
     },
     {

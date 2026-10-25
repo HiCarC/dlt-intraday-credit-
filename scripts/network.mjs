@@ -71,7 +71,7 @@ export async function submit(
       throw new Error(
         label.startsWith("SAC.")
           ? `SAC simulation rejected: ${sim.error}`
-          : decodeError(sim.error),
+          : label.startsWith("credit.") || label.startsWith("oracle.") ? decodeError(sim.error) : `Contract simulation rejected: ${sim.error}`,
       );
     const built = assemble(tx, sim);
     tx = built.transaction;
@@ -100,7 +100,7 @@ export async function submit(
     }
     if (result.status === "FAILED")
       throw new Error(
-        `${label}: transaction failed ${result.resultXdr?.toXDR("base64")}`,
+        `${label}: transaction ${sent.hash} failed ${result.resultXdr?.toXDR("base64")}`,
       );
     await delay(1500);
   }
@@ -109,9 +109,9 @@ export async function submit(
   );
 }
 export function spec(kind) {
-  const filename = kind === "credit" ? "rwa_credit_line" : "mock_nav_oracle";
+  const filename = ({credit:"rwa_credit_line",oracle:"mock_nav_oracle",treasury:"blend_treasury",blendFixture:"blend_fixture",blendPool:"pool"})[kind]; if (!filename) throw new Error(`Unknown contract kind ${kind}`);
   return S.contract.Spec.fromWasm(
-    readFileSync(`target/wasm32v1-none/release/${filename}.wasm`),
+    readFileSync(kind === "blendPool" ? "vendor/blend/pool.wasm" : `target/wasm32v1-none/release/${filename}.wasm`),
   );
 }
 export function operation(id, method, args, kind) {
@@ -149,7 +149,7 @@ export async function view(key, id, method, args = {}, kind = "credit") {
     .build();
   const result = await server.simulateTransaction(tx);
   if (S.rpc.Api.isSimulationError(result))
-    throw new Error(decodeError(result.error));
+    throw new Error(kind === "credit" || kind === "oracle" ? decodeError(result.error) : `${kind} read failed: ${result.error}`);
   if (!result.result) throw new Error("No simulated return value");
   return unwrap(spec(kind).funcResToNative(method, result.result.retval));
 }
@@ -181,8 +181,8 @@ export async function tokenBalance(key, id, owner) {
   return S.scValToNative(sim.result.retval);
 }
 export async function deploy(key, kind, args) {
-  const filename = kind === "credit" ? "rwa_credit_line" : "mock_nav_oracle";
-  const wasm = readFileSync(`target/wasm32v1-none/release/${filename}.wasm`);
+  const filename = ({credit:"rwa_credit_line",oracle:"mock_nav_oracle",treasury:"blend_treasury",blendFixture:"blend_fixture",blendPool:"pool"})[kind]; if (!filename) throw new Error(`Unknown contract kind ${kind}`);
+  const wasm = readFileSync(kind === "blendPool" ? "vendor/blend/pool.wasm" : `target/wasm32v1-none/release/${filename}.wasm`);
   let hash = S.hash(wasm);
   const codeKey = S.xdr.LedgerKey.contractCode(
     new S.xdr.LedgerKeyContractCode({ hash }),

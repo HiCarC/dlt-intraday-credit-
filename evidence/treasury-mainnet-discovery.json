@@ -1,0 +1,1106 @@
+{
+  "at": "2026-10-25T18:37:21.990Z",
+  "network": "mainnet",
+  "readOnly": true,
+  "rpc": "https://soroban-rpc.mainnet.stellar.gateway.fm",
+  "ledger": {
+    "sequence": 65133531,
+    "protocolVersion": 29
+  },
+  "discoverySources": [
+    "https://github.com/etherfuse/etherfuse-blend-pool-utils/blob/main/mainnet.contracts.json",
+    "https://developers.stellar.org/launch/usdt0"
+  ],
+  "formalEligibilitySource": "https://www.frbdiscountwindow.org/pages/collateral/collateral_eligibility",
+  "admission": "BLOCKED — no documented formal Fed eligibility, custody acceptance or issuer liquidation agreement",
+  "assets": {
+    "USDC": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+    "USDT0": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+    "USTRY": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+    "CETES": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV"
+  },
+  "pools": [
+    {
+      "name": "FixedV2",
+      "address": "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+      "productionEnabled": false,
+      "config": {
+        "bstop_rate": 2000000,
+        "max_positions": 6,
+        "min_collateral": "50000000",
+        "oracle": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+        "status": 3
+      },
+      "admin": "GAX2VVWVHU5YQY5J3NJBXKHI3FFKZN54BE6GRJCWSIKSBZTQWJJNJMPC",
+      "reserves": [
+        "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+        "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV"
+      ],
+      "details": [
+        {
+          "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "issuerEvidence": null,
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "10084",
+          "identity": "native",
+          "reserve": {
+            "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+            "config": {
+              "c_factor": 7500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 0,
+              "l_factor": 7500000,
+              "max_util": 7000000,
+              "r_base": 100000,
+              "r_one": 300000,
+              "r_three": 50000000,
+              "r_two": 3000000,
+              "reactivity": 50,
+              "supply_cap": "100000000000000000",
+              "util": 4000000
+            },
+            "data": {
+              "b_rate": "1000022449302",
+              "b_supply": "6993705998736936",
+              "backstop_credit": "255428933",
+              "d_rate": "1001710032488",
+              "d_supply": "7806245455159",
+              "ir_mod": "1000000",
+              "last_time": "1792953438"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "6986043670696446"
+        },
+        {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "issuerEvidence": {
+            "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": true,
+              "auth_immutable": false,
+              "auth_clawback_enabled": false
+            },
+            "homeDomain": "circle.com",
+            "source": "https://horizon.stellar.org/accounts/GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "967481",
+          "identity": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "reserve": {
+            "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 1,
+              "l_factor": 9500000,
+              "max_util": 9000000,
+              "r_base": 300000,
+              "r_one": 400000,
+              "r_three": 50000000,
+              "r_two": 1200000,
+              "reactivity": 20,
+              "supply_cap": "10000000000000000",
+              "util": 8000000
+            },
+            "data": {
+              "b_rate": "1155162515526",
+              "b_supply": "460637806065541",
+              "backstop_credit": "1321552746547",
+              "d_rate": "1248271081204",
+              "d_supply": "314918403151511",
+              "ir_mod": "14453357",
+              "last_time": "1792953438"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "140329562724006"
+        },
+        {
+          "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "issuerEvidence": {
+            "issuer": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": true,
+              "auth_immutable": false,
+              "auth_clawback_enabled": false
+            },
+            "homeDomain": "circle.com",
+            "source": "https://horizon.stellar.org/accounts/GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "50157",
+          "identity": "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+          "reserve": {
+            "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 2,
+              "l_factor": 9500000,
+              "max_util": 9000000,
+              "r_base": 300000,
+              "r_one": 400000,
+              "r_three": 50000000,
+              "r_two": 1200000,
+              "reactivity": 20,
+              "supply_cap": "10000000000000000",
+              "util": 8000000
+            },
+            "data": {
+              "b_rate": "1142294583510",
+              "b_supply": "1159161778339",
+              "backstop_credit": "123868859",
+              "d_rate": "1229332705856",
+              "d_supply": "434211584152",
+              "ir_mod": "1000000",
+              "last_time": "1792953438"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "790437591694"
+        }
+      ],
+      "wasmHash": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+      "version": "Blend V2 official pinned release",
+      "requestedDebtRoutes": {
+        "USDC": {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "reserveListed": true,
+          "production": "blocked"
+        },
+        "USDT0": {
+          "asset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+          "reserveListed": false,
+          "production": "blocked"
+        }
+      },
+      "backstop": "CAQQR5SWBXKIGZKPBZDH3KM5GQ5GUTPKB7JAFCINLZBC5WXPJKRG3IM7",
+      "backstopData": {
+        "blnd": "0",
+        "q4w_pct": "660366",
+        "shares": "610821851344448967",
+        "token_spot_price": "0",
+        "tokens": "6767304120701770008",
+        "usdc": "0"
+      },
+      "oraclePolicy": "Pool bytecode matches the pinned V2 release: positive lastprice, max age 24h. Provider identity, future timestamps, feed suitability and TWAP behavior require separate review.",
+      "oracleDecimals": 7,
+      "oraclePrices": [
+        {
+          "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "price": {
+            "price": "1695936",
+            "timestamp": "1792953300"
+          }
+        },
+        {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "price": {
+            "price": "10005581",
+            "timestamp": "1792953300"
+          }
+        },
+        {
+          "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "price": {
+            "price": "11214748",
+            "timestamp": "1792953300"
+          }
+        }
+      ],
+      "collateralRoutes": [
+        {
+          "collateral": "USTRY",
+          "collateralAsset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "debt": "USDC",
+          "debtAsset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "reserveListed": false,
+          "collateralFactor": null,
+          "debtReserveListed": true,
+          "poolStatus": 3,
+          "productionEnabled": false,
+          "blockers": [
+            "collateral reserve absent",
+            "pool not active",
+            "formal Fed eligibility unverified",
+            "legal rights and custody acceptance unverified",
+            "issuer transfer/redemption and liquidation exit unverified"
+          ]
+        },
+        {
+          "collateral": "USTRY",
+          "collateralAsset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "debt": "USDT0",
+          "debtAsset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+          "reserveListed": false,
+          "collateralFactor": null,
+          "debtReserveListed": false,
+          "poolStatus": 3,
+          "productionEnabled": false,
+          "blockers": [
+            "collateral reserve absent",
+            "debt reserve absent",
+            "pool not active",
+            "formal Fed eligibility unverified",
+            "legal rights and custody acceptance unverified",
+            "issuer transfer/redemption and liquidation exit unverified"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "YieldBloxV2",
+      "address": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+      "productionEnabled": false,
+      "config": {
+        "bstop_rate": 0,
+        "max_positions": 6,
+        "min_collateral": "50000000",
+        "oracle": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+        "status": 3
+      },
+      "admin": "CANSYFVMIP7JVYEZQ463Y2I2VLEVNLDJJ4QNZTDBGLOOGKURPTW4A6FQ",
+      "reserves": [
+        "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+        "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+        "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+        "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+        "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+        "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+        "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2"
+      ],
+      "details": [
+        {
+          "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "issuerEvidence": null,
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "16153",
+          "identity": "native",
+          "reserve": {
+            "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+            "config": {
+              "c_factor": 7500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 0,
+              "l_factor": 7500000,
+              "max_util": 7000000,
+              "r_base": 100000,
+              "r_one": 400000,
+              "r_three": 50000000,
+              "r_two": 3000000,
+              "reactivity": 20,
+              "supply_cap": "10000000000000000",
+              "util": 5000000
+            },
+            "data": {
+              "b_rate": "475619094103",
+              "b_supply": "13742689794485",
+              "backstop_credit": "23760943",
+              "d_rate": "1004740062641",
+              "d_supply": "500339966598",
+              "ir_mod": "1000000",
+              "last_time": "1792953443"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "6033597823028"
+        },
+        {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "issuerEvidence": {
+            "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": true,
+              "auth_immutable": false,
+              "auth_clawback_enabled": false
+            },
+            "homeDomain": "circle.com",
+            "source": "https://horizon.stellar.org/accounts/GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "769144",
+          "identity": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "reserve": {
+            "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 1,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 300000,
+              "r_one": 400000,
+              "r_three": 50000000,
+              "r_two": 1200000,
+              "reactivity": 20,
+              "supply_cap": "2000000000000000",
+              "util": 8000000
+            },
+            "data": {
+              "b_rate": "983844923512",
+              "b_supply": "430812339591",
+              "backstop_credit": "498413186",
+              "d_rate": "1219123340873",
+              "d_supply": "280159464706",
+              "ir_mod": "10302454",
+              "last_time": "1792953443"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "82802004351"
+        },
+        {
+          "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "issuerEvidence": {
+            "issuer": "GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": true,
+              "auth_immutable": false,
+              "auth_clawback_enabled": false
+            },
+            "homeDomain": "circle.com",
+            "source": "https://horizon.stellar.org/accounts/GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "61808",
+          "identity": "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2",
+          "reserve": {
+            "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+            "config": {
+              "c_factor": 0,
+              "decimals": 7,
+              "enabled": true,
+              "index": 2,
+              "l_factor": 9000000,
+              "max_util": 9000000,
+              "r_base": 300000,
+              "r_one": 400000,
+              "r_three": 50000000,
+              "r_two": 1200000,
+              "reactivity": 20,
+              "supply_cap": "100000000000000",
+              "util": 7500000
+            },
+            "data": {
+              "b_rate": "1061449597701",
+              "b_supply": "10718628073",
+              "backstop_credit": "2897539",
+              "d_rate": "1158544834099",
+              "d_supply": "5856734622",
+              "ir_mod": "1000000",
+              "last_time": "1792953443"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "4594891371"
+        },
+        {
+          "asset": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+          "issuerEvidence": {
+            "issuer": "GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": false,
+              "auth_immutable": false,
+              "auth_clawback_enabled": false
+            },
+            "homeDomain": "aqua.network",
+            "source": "https://horizon.stellar.org/accounts/GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "13477",
+          "identity": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA",
+          "reserve": {
+            "asset": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+            "config": {
+              "c_factor": 0,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 5000000,
+              "max_util": 7000000,
+              "r_base": 100000,
+              "r_one": 400000,
+              "r_three": 50000000,
+              "r_two": 3000000,
+              "reactivity": 20,
+              "supply_cap": "10000000000000000",
+              "util": 4000000
+            },
+            "data": {
+              "b_rate": "1011467455743",
+              "b_supply": "16840058432260",
+              "backstop_credit": "12554435908",
+              "d_rate": "1033179450487",
+              "d_supply": "573114007168",
+              "ir_mod": "1000000",
+              "last_time": "1792953443"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "16453595970924"
+        },
+        {
+          "asset": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+          "issuerEvidence": {
+            "issuer": "GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": true,
+              "auth_immutable": false,
+              "auth_clawback_enabled": true
+            },
+            "homeDomain": "app.glodollar.org",
+            "source": "https://horizon.stellar.org/accounts/GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "30001",
+          "identity": "USDGLO:GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV",
+          "reserve": {
+            "asset": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+            "config": {
+              "c_factor": 0,
+              "decimals": 7,
+              "enabled": true,
+              "index": 4,
+              "l_factor": 9000000,
+              "max_util": 9000000,
+              "r_base": 300000,
+              "r_one": 400000,
+              "r_three": 50000000,
+              "r_two": 1200000,
+              "reactivity": 20,
+              "supply_cap": "1000000000000",
+              "util": 7500000
+            },
+            "data": {
+              "b_rate": "1214129578441",
+              "b_supply": "5518074932",
+              "backstop_credit": "1158244939",
+              "d_rate": "1314301336920",
+              "d_supply": "71828",
+              "ir_mod": "1000000",
+              "last_time": "1792953443"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "7857808531"
+        },
+        {
+          "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "issuerEvidence": {
+            "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": true,
+              "auth_immutable": false,
+              "auth_clawback_enabled": true
+            },
+            "homeDomain": "etherfuse.com",
+            "source": "https://horizon.stellar.org/accounts/GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "10303",
+          "identity": "USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+          "reserve": {
+            "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+            "config": {
+              "c_factor": 0,
+              "decimals": 7,
+              "enabled": true,
+              "index": 5,
+              "l_factor": 9000000,
+              "max_util": 8000000,
+              "r_base": 100000,
+              "r_one": 200000,
+              "r_three": 50000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "2500000000000",
+              "util": 5000000
+            },
+            "data": {
+              "b_rate": "1026304826411",
+              "b_supply": "357398709",
+              "backstop_credit": "53682837",
+              "d_rate": "1058047861488",
+              "d_supply": "2618491",
+              "ir_mod": "1000000",
+              "last_time": "1792953443"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "417712370"
+        },
+        {
+          "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+          "issuerEvidence": {
+            "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": true,
+              "auth_immutable": false,
+              "auth_clawback_enabled": true
+            },
+            "homeDomain": "etherfuse.com",
+            "source": "https://horizon.stellar.org/accounts/GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "10940",
+          "identity": "CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+          "reserve": {
+            "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+            "config": {
+              "c_factor": 0,
+              "decimals": 7,
+              "enabled": true,
+              "index": 6,
+              "l_factor": 8000000,
+              "max_util": 8000000,
+              "r_base": 100000,
+              "r_one": 300000,
+              "r_three": 50000000,
+              "r_two": 1200000,
+              "reactivity": 20,
+              "supply_cap": "200000000000000",
+              "util": 5000000
+            },
+            "data": {
+              "b_rate": "1163152711250",
+              "b_supply": "272679797822",
+              "backstop_credit": "5729573",
+              "d_rate": "1360344081012",
+              "d_supply": "3650561634",
+              "ir_mod": "1000000",
+              "last_time": "1792953443"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "312207955803"
+        },
+        {
+          "asset": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+          "issuerEvidence": {
+            "issuer": "GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": true,
+              "auth_immutable": false,
+              "auth_clawback_enabled": true
+            },
+            "homeDomain": "token-metadata.paxos.com",
+            "source": "https://horizon.stellar.org/accounts/GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "814312",
+          "identity": "PYUSD:GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5",
+          "reserve": {
+            "asset": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+            "config": {
+              "c_factor": 9000000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 7,
+              "l_factor": 9000000,
+              "max_util": 9000000,
+              "r_base": 300000,
+              "r_one": 400000,
+              "r_three": 50000000,
+              "r_two": 1200000,
+              "reactivity": 20,
+              "supply_cap": "50000000000000",
+              "util": 7500000
+            },
+            "data": {
+              "b_rate": "1072006698047",
+              "b_supply": "11551863751",
+              "backstop_credit": "28650070",
+              "d_rate": "1092432583880",
+              "d_supply": "8334726554",
+              "ir_mod": "11765215",
+              "last_time": "1792953443"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "3307198603"
+        }
+      ],
+      "wasmHash": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+      "version": "Blend V2 official pinned release",
+      "requestedDebtRoutes": {
+        "USDC": {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "reserveListed": true,
+          "production": "blocked"
+        },
+        "USDT0": {
+          "asset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+          "reserveListed": false,
+          "production": "blocked"
+        }
+      },
+      "backstop": "CAQQR5SWBXKIGZKPBZDH3KM5GQ5GUTPKB7JAFCINLZBC5WXPJKRG3IM7",
+      "backstopData": {
+        "blnd": "0",
+        "q4w_pct": "9775422",
+        "shares": "336696032069047447031",
+        "token_spot_price": "0",
+        "tokens": "21333989536758185",
+        "usdc": "0"
+      },
+      "oraclePolicy": "Pool bytecode matches the pinned V2 release: positive lastprice, max age 24h. Provider identity, future timestamps, feed suitability and TWAP behavior require separate review.",
+      "oracleDecimals": 7,
+      "oraclePrices": [
+        {
+          "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "price": {
+            "price": "1696968",
+            "timestamp": "1792953300"
+          }
+        },
+        {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "price": {
+            "price": "10000000",
+            "timestamp": "1792953443"
+          }
+        },
+        {
+          "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "price": {
+            "price": "11107168",
+            "timestamp": "1792953300"
+          }
+        },
+        {
+          "asset": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+          "price": {
+            "price": "2870",
+            "timestamp": "1792953300"
+          }
+        },
+        {
+          "asset": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+          "price": {
+            "price": "10000000",
+            "timestamp": "1792953443"
+          }
+        },
+        {
+          "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "price": {
+            "price": "10757110",
+            "timestamp": "1792953300"
+          }
+        },
+        {
+          "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+          "price": {
+            "price": "636559",
+            "timestamp": "1792953300"
+          }
+        },
+        {
+          "asset": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+          "price": {
+            "price": "10000000",
+            "timestamp": "1792953443"
+          }
+        }
+      ],
+      "collateralRoutes": [
+        {
+          "collateral": "USTRY",
+          "collateralAsset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "debt": "USDC",
+          "debtAsset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "reserveListed": true,
+          "collateralFactor": 0,
+          "debtReserveListed": true,
+          "poolStatus": 3,
+          "productionEnabled": false,
+          "blockers": [
+            "zero collateral factor",
+            "pool not active",
+            "formal Fed eligibility unverified",
+            "legal rights and custody acceptance unverified",
+            "issuer transfer/redemption and liquidation exit unverified"
+          ]
+        },
+        {
+          "collateral": "USTRY",
+          "collateralAsset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "debt": "USDT0",
+          "debtAsset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+          "reserveListed": true,
+          "collateralFactor": 0,
+          "debtReserveListed": false,
+          "poolStatus": 3,
+          "productionEnabled": false,
+          "blockers": [
+            "zero collateral factor",
+            "debt reserve absent",
+            "pool not active",
+            "formal Fed eligibility unverified",
+            "legal rights and custody acceptance unverified",
+            "issuer transfer/redemption and liquidation exit unverified"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Etherfuse",
+      "address": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+      "productionEnabled": false,
+      "config": {
+        "bstop_rate": 2000000,
+        "max_positions": 6,
+        "min_collateral": "500000000000000",
+        "oracle": "CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS",
+        "status": 4
+      },
+      "admin": "GDH3FRHOOWXYXEASH43N2VOVFOPJSVJF3EQFSLBLJYFPHOUAF4N4AETH",
+      "reserves": [
+        "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+        "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+        "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+        "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS"
+      ],
+      "details": [
+        {
+          "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "issuerEvidence": null,
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "42755",
+          "identity": "native",
+          "reserve": {
+            "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+            "config": {
+              "c_factor": 7500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 0,
+              "l_factor": 7500000,
+              "max_util": 7000000,
+              "r_base": 100000,
+              "r_one": 400000,
+              "r_three": 50000000,
+              "r_two": 3000000,
+              "reactivity": 20,
+              "supply_cap": "1900000000000000",
+              "util": 5000000
+            },
+            "data": {
+              "b_rate": "1000577593392",
+              "b_supply": "81361245867",
+              "backstop_credit": "20286191",
+              "d_rate": "1002888019301",
+              "d_supply": "33235568075",
+              "ir_mod": "1000000",
+              "last_time": "1792953443"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "48096972746"
+        },
+        {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "issuerEvidence": {
+            "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": true,
+              "auth_immutable": false,
+              "auth_clawback_enabled": false
+            },
+            "homeDomain": "circle.com",
+            "source": "https://horizon.stellar.org/accounts/GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "37515",
+          "identity": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+          "reserve": {
+            "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+            "config": {
+              "c_factor": 9500000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 1,
+              "l_factor": 9500000,
+              "max_util": 9500000,
+              "r_base": 300000,
+              "r_one": 400000,
+              "r_three": 50000000,
+              "r_two": 1200000,
+              "reactivity": 20,
+              "supply_cap": "100000000000000",
+              "util": 8000000
+            },
+            "data": {
+              "b_rate": "1016776218265",
+              "b_supply": "53851623394",
+              "backstop_credit": "1456818139",
+              "d_rate": "1025353838973",
+              "d_supply": "8025161630",
+              "ir_mod": "1000000",
+              "last_time": "1792953448"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "47983237961"
+        },
+        {
+          "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+          "issuerEvidence": {
+            "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": true,
+              "auth_immutable": false,
+              "auth_clawback_enabled": true
+            },
+            "homeDomain": "etherfuse.com",
+            "source": "https://horizon.stellar.org/accounts/GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "10009",
+          "identity": "CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+          "reserve": {
+            "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+            "config": {
+              "c_factor": 8000000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 2,
+              "l_factor": 8000000,
+              "max_util": 9000000,
+              "r_base": 100000,
+              "r_one": 200000,
+              "r_three": 50000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "1600000000000000",
+              "util": 5000000
+            },
+            "data": {
+              "b_rate": "1002918484815",
+              "b_supply": "1086584993805",
+              "backstop_credit": "60608628",
+              "d_rate": "1005574537364",
+              "d_supply": "233890520",
+              "ir_mod": "1000000",
+              "last_time": "1792953448"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "1089581589896"
+        },
+        {
+          "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "issuerEvidence": {
+            "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": true,
+              "auth_immutable": false,
+              "auth_clawback_enabled": true
+            },
+            "homeDomain": "etherfuse.com",
+            "source": "https://horizon.stellar.org/accounts/GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "10198",
+          "identity": "USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+          "reserve": {
+            "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+            "config": {
+              "c_factor": 9000000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 3,
+              "l_factor": 9000000,
+              "max_util": 9000000,
+              "r_base": 100000,
+              "r_one": 200000,
+              "r_three": 50000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "95000000000000",
+              "util": 5000000
+            },
+            "data": {
+              "b_rate": "1004820415293",
+              "b_supply": "6263750976",
+              "backstop_credit": "475483102",
+              "d_rate": "1010985938732",
+              "d_supply": "30682257",
+              "ir_mod": "1000000",
+              "last_time": "1792953448"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "6738408651"
+        },
+        {
+          "asset": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+          "issuerEvidence": {
+            "issuer": "GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+            "flags": {
+              "auth_required": false,
+              "auth_revocable": true,
+              "auth_immutable": false,
+              "auth_clawback_enabled": true
+            },
+            "homeDomain": "etherfuse.com",
+            "source": "https://horizon.stellar.org/accounts/GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+          },
+          "poolAuthorizedTechnicalOnly": true,
+          "indicativeBorrowAprScaled7": "112509",
+          "identity": "TESOURO:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC",
+          "reserve": {
+            "asset": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+            "config": {
+              "c_factor": 8000000,
+              "decimals": 7,
+              "enabled": true,
+              "index": 4,
+              "l_factor": 8000000,
+              "max_util": 9000000,
+              "r_base": 100000,
+              "r_one": 200000,
+              "r_three": 50000000,
+              "r_two": 1000000,
+              "reactivity": 20,
+              "supply_cap": "239000000000000",
+              "util": 5000000
+            },
+            "data": {
+              "b_rate": "1005175232180",
+              "b_supply": "31410780364",
+              "backstop_credit": "1963477530",
+              "d_rate": "1012033072631",
+              "d_supply": "0",
+              "ir_mod": "11250883",
+              "last_time": "1792953448"
+            },
+            "scalar": "10000000"
+          },
+          "availableUnderlying": "33536816066"
+        }
+      ],
+      "wasmHash": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+      "version": "Blend V2 official pinned release",
+      "requestedDebtRoutes": {
+        "USDC": {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "reserveListed": true,
+          "production": "blocked"
+        },
+        "USDT0": {
+          "asset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+          "reserveListed": false,
+          "production": "blocked"
+        }
+      },
+      "backstop": "CAQQR5SWBXKIGZKPBZDH3KM5GQ5GUTPKB7JAFCINLZBC5WXPJKRG3IM7",
+      "backstopData": {
+        "blnd": "0",
+        "q4w_pct": "9996826",
+        "shares": "2800456537620030",
+        "token_spot_price": "0",
+        "tokens": "2800456537620030",
+        "usdc": "0"
+      },
+      "oraclePolicy": "Pool bytecode matches the pinned V2 release: positive lastprice, max age 24h. Provider identity, future timestamps, feed suitability and TWAP behavior require separate review.",
+      "oracleDecimals": 14,
+      "oraclePrices": [
+        {
+          "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "price": {
+            "price": "16959368613414",
+            "timestamp": "1792953300"
+          }
+        },
+        {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "price": {
+            "price": "100055819764218",
+            "timestamp": "1792953300"
+          }
+        },
+        {
+          "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+          "price": {
+            "price": "6344036708819",
+            "timestamp": "1792953300"
+          }
+        },
+        {
+          "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "price": {
+            "price": "107818235033877",
+            "timestamp": "1792953300"
+          }
+        },
+        {
+          "asset": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+          "price": {
+            "price": "25191994184423",
+            "timestamp": "1792953300"
+          }
+        }
+      ],
+      "collateralRoutes": [
+        {
+          "collateral": "USTRY",
+          "collateralAsset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "debt": "USDC",
+          "debtAsset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "reserveListed": true,
+          "collateralFactor": 9000000,
+          "debtReserveListed": true,
+          "poolStatus": 4,
+          "productionEnabled": false,
+          "blockers": [
+            "pool not active",
+            "formal Fed eligibility unverified",
+            "legal rights and custody acceptance unverified",
+            "issuer transfer/redemption and liquidation exit unverified"
+          ]
+        },
+        {
+          "collateral": "USTRY",
+          "collateralAsset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "debt": "USDT0",
+          "debtAsset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+          "reserveListed": true,
+          "collateralFactor": 9000000,
+          "debtReserveListed": false,
+          "poolStatus": 4,
+          "productionEnabled": false,
+          "blockers": [
+            "debt reserve absent",
+            "pool not active",
+            "formal Fed eligibility unverified",
+            "legal rights and custody acceptance unverified",
+            "issuer transfer/redemption and liquidation exit unverified"
+          ]
+        }
+      ]
+    }
+  ],
+  "rpcErrors": []
+}

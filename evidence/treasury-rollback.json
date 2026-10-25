@@ -1,0 +1,74 @@
+{
+  "at": "2026-10-25T18:47:18.777Z",
+  "passed": true,
+  "scope": "Actual testnet execution failure after a valid simulation, followed by successful retry only after confirmed failure and restored recipient trustline. Synthetic asset, dedicated recipient account.",
+  "controller": "CD5VLS4PF6RRFXYQRWE7TRWWQRKFPZTSKNQWZHTWGAGNOWNLDRPI4UPU",
+  "recipient": "GBMPFQL23YK5MDBNAJ5UVCKAUML4QZ66GLV4XUJYJNUCOG57KPU7PEBX",
+  "failedHash": "db504e0a10808eda9fa959058ddb23662d44aa70514794ee6dda52bbbdfb4cd5",
+  "checks": {
+    "validSimulationBeforeRecipientChange": true,
+    "ledgerExecutionFailed": true,
+    "blendPositionUnchanged": true,
+    "poolCashUnchanged": true,
+    "invoiceNotConsumed": true,
+    "sameApprovalSucceededAfterTrustlineRestored": true,
+    "finalDebt": "0"
+  },
+  "receipts": [
+    {
+      "label": "dedicated rollback recipient trustline",
+      "hash": "3a104f1a9277b8518c4b22787b76a8eb12e02c72740b818d0e36b8abcfcbe3f1",
+      "ledger": 5386082,
+      "at": "2026-10-25T18:46:38.331Z"
+    },
+    {
+      "label": "treasury.supply",
+      "hash": "43f2f0f0202d4497f900bf87e2ba3a7876838aadd05ad78bc5e35170a0787b53",
+      "ledger": 5386083,
+      "at": "2026-10-25T18:46:42.379Z"
+    },
+    {
+      "label": "treasury.approve_payment",
+      "hash": "3a2ee7057595031ad6a043f1a12b2f7de66dda03fe62cbb20f72faf0fd48b22c",
+      "ledger": 5386084,
+      "at": "2026-10-25T18:46:48.177Z"
+    },
+    {
+      "label": "remove empty recipient trustline after quote",
+      "hash": "ded9b1df8e7b9f33988798733df3ef05133de4350dfb24507107b613e075f8d4",
+      "ledger": 5386085,
+      "at": "2026-10-25T18:46:52.549Z"
+    },
+    {
+      "label": "supplier transfer fails at ledger execution after valid quote",
+      "hash": "db504e0a10808eda9fa959058ddb23662d44aa70514794ee6dda52bbbdfb4cd5",
+      "ledger": 5386086,
+      "status": "FAILED",
+      "expectedRollback": true
+    },
+    {
+      "label": "restore dedicated recipient trustline",
+      "hash": "b7ac6a38e079640d256d9896bad07523c4de644b7917b8d6128b12542281f064",
+      "ledger": 5386087,
+      "at": "2026-10-25T18:47:02.379Z"
+    },
+    {
+      "label": "treasury.pay",
+      "hash": "cceb6cfae48a9f85761b9daa5aa6cce7865cb6f357577a78acd97344670e94d3",
+      "ledger": 5386088,
+      "at": "2026-10-25T18:47:08.036Z"
+    },
+    {
+      "label": "treasury.repay",
+      "hash": "a0afb9022a1cb961b466ae1040f831e3379d654a389ef1d89e081ad0152c7c9c",
+      "ledger": 5386089,
+      "at": "2026-10-25T18:47:12.339Z"
+    },
+    {
+      "label": "treasury.withdraw",
+      "hash": "e7cadc065ac4c1e98a8cac6cf08ed4ad7c2a6ebf37bb1a8b69fd2c940892c757",
+      "ledger": 5386090,
+      "at": "2026-10-25T18:47:18.347Z"
+    }
+  ]
+}

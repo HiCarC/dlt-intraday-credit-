@@ -6,6 +6,7 @@ const commands = [
   ["pnpm", ["contracts:build"]],
   ["pnpm", ["bindings"]],
   ["pnpm", ["test:ui-logic"]],
+  ["pnpm", ["test:treasury"]],
   ["pnpm", ["build"]],
   ["pnpm", ["check:secrets"]],
   ["pnpm", ["test:dev-security"]],
@@ -51,7 +52,7 @@ for (const [command, args] of commands) {
   }
 }
 const wasmSha256 = Object.fromEntries(
-  ["rwa_credit_line", "mock_nav_oracle"].map((name) => [
+  ["rwa_credit_line", "mock_nav_oracle", "blend_treasury", "blend_fixture"].map((name) => [
     name,
     createHash("sha256")
       .update(readFileSync(`target/wasm32v1-none/release/${name}.wasm`))

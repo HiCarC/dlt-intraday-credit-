@@ -4,7 +4,13 @@ A Stellar Soroban **testnet demonstration** of credit backed by issuer-controlle
 
 > **PermissionedRWA Credit is a testnet demonstration. It uses mock assets and a mock NAV oracle. It does not integrate BENJI, USTBL, Franklin Templeton, Spiko, or any real issuer. It does not claim issuer approval, real liquidity, production-grade liquidation, or regulatory compliance.**
 
-## Start here for judging
+## Treasury integration on Blend
+
+The new testnet integration is available at `/treasury.html`; the standalone demo below remains intact as a regression fixture. It uses the official Blend V2 pool WASM for debt, interest, health and external auctions, with a separate business/payment controller and private workflow API. Both debt assets and the pool's price/backstop dependencies are synthetic test fixtures. **Real USDC and USDT0 production routes remain blocked.**
+
+Read [implementation and setup](docs/treasury-implementation.md), [mainnet route matrix](docs/treasury-route-matrix.md), and [treasury evidence index](evidence/treasury-verification.md). No authorized Xero connection, formal Fed eligibility, issuer agreement or live capital route is claimed. The original custom NAV and liquidation implementation is used only by the preserved standalone demo.
+
+## Start here for judging — standalone demo
 
 Read the [three-minute walkthrough](docs/judge-walkthrough.md), [pitch/submission draft](docs/pitch-and-submission.md), and [current verification manifest](deployments/verification.json). Native Stellar restrictions and settlement are real; asset backing, NAV, invoices, and liquidator demand are mocked. The repository is private: reviewer access must be arranged. A demo video and exported deck are not claimed complete.
 
@@ -37,7 +43,7 @@ flowchart LR
   A[Protocol admin] -->|Approval / pause / impairment / reconcile| V
 ```
 
-There are **four deployed contract instances per fixture**: two built-in SACs, one custom oracle, and one custom credit vault. `contracts/common` is a shared types library, not a third custom contract. Issuer/admin roles are separate. SAC administrators remain their original issuing accounts in these fixtures; changing SAC admin is outside this demo.
+There are **four deployed contract instances per standalone fixture**: two built-in SACs, one custom oracle, and one custom credit vault. `contracts/common` is a shared types library, not a third custom contract. Issuer/admin roles are separate. SAC administrators remain their original issuing accounts in these fixtures; changing SAC admin is outside this demo.
 
 ## Setup
 
@@ -190,7 +196,7 @@ The installed Freighter 5.49.0 extension in Brave signed a classic transaction c
 
 To repeat using an existing testnet Freighter account distinct from the generated demo roles:
 
-1. Keep `pnpm dev` running. Open `http://127.0.0.1:5173/freighter-test.html`, connect Freighter on **Stellar Testnet**, and create the two mock-asset trustlines. This development-only test page is outside the four-screen product navigation and the default production build.
+1. Keep `pnpm dev` running. Open `http://127.0.0.1:5174/freighter-test.html`, connect Freighter on **Stellar Testnet**, and create the two mock-asset trustlines. This development-only test page is outside the four-screen product navigation and the default production build.
 2. Run `node scripts/prepare-freighter.mjs YOUR_PUBLIC_G_ADDRESS`. This creates a separate credit/oracle fixture, authorizes and prefunds mock assets, and temporarily selects its public frontend configuration. It requires the local demo issuer/admin keys; it never reads the existing Freighter wallet's secret.
 3. Reload the main app, connect the same wallet, deposit 1000 RWA, pay the approved supplier 100 Mock USD, repay 100, and withdraw 1000. Review each testnet signature in the extension.
 4. Restore the default fixture with `cp deployments/interactive.json frontend/public/deployment.json`.

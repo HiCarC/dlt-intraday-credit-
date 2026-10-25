@@ -160,7 +160,7 @@ async function rejected(button, error) {
   assert.equal(await page.locator(".result a").count(), 0);
 }
 try {
-  await page.goto(process.env.DEMO_UI_URL ?? "http://127.0.0.1:5173");
+  await page.goto(process.env.DEMO_UI_URL ?? "http://127.0.0.1:5174");
   await page.getByRole("heading", { name: "Treasury", exact: true }).waitFor();
   failReads = true;
   await page.getByRole("button", { name: "Refresh ↻", exact: true }).click();

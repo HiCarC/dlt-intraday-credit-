@@ -15,7 +15,16 @@
     "deploy:testnet": "node scripts/demo.mjs setup",
     "test:dev-security": "node scripts/test-dev-security.mjs",
     "test:ui-logic": "node --test scripts/test-ui-logic.mjs",
-    "verify:local": "node scripts/verify-local.mjs"
+    "verify:local": "node scripts/verify-local.mjs",
+    "treasury:demo": "node scripts/treasury-demo.mjs",
+    "treasury:refresh": "node scripts/treasury-demo.mjs refresh",
+    "treasury:api": "node backend/server.mjs",
+    "treasury:routes": "node scripts/treasury-routes.mjs",
+    "test:treasury": "node --test scripts/test-treasury-backend.mjs",
+    "test:treasury-browser": "node scripts/treasury-browser-test.mjs",
+    "treasury:evidence": "node scripts/treasury-evidence.mjs",
+    "treasury:auction": "node scripts/treasury-auction.mjs",
+    "treasury:rollback": "node scripts/treasury-rollback.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.3.0"

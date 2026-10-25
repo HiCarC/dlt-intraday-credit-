@@ -1,0 +1,46 @@
+{
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "createdAt": "2026-10-25T18:09:47.128Z",
+  "business": "GCCMRDI6P2WKPLMM5TWPXZSGG6CYKJ6KVWIKJLV67QR4SOPVLE25M4HL",
+  "approver": "GBDLIMCSQ5TLZVZDTIQAPMQ4E7ALEPRGB3OKSFKETMWZZT3PH5UJSUEN",
+  "supplier": "GBTDKNTK4Q2YHZMJFJGCNESEH66WG5OAG4TSC3JTV4MNQAQPH2VHLUEI",
+  "contracts": {
+    "collateral": "CBKRTH63J2L7DLOMUIVPUKRKBH33PQM7MAXPFBC57KAXJZEVUG7YARFJ",
+    "usd": "CDFBUXJB4MK35A7X7JUXLYUR7SCDVGC242DLIOZCE6V4VATVI2TYTRM4",
+    "usdt": "CA4BF5W7DRZQWCT62YJGOUDIE2U62Z253CPVS7K5I2BQO2I77JWL55UM",
+    "services": "CADZKEDXEAFVA33WKDG6M5DCW2VBBHSKLZVEVEIJCSHCAFRGJ3TWYYJV",
+    "pool": "CDEJWJQRJMRZVETVSOS3W23NBSN3YV457L4BF54H6ADS6ROC572ARL6X",
+    "controller": "CD5VLS4PF6RRFXYQRWE7TRWWQRKFPZTSKNQWZHTWGAGNOWNLDRPI4UPU"
+  },
+  "assets": {
+    "collateral": {
+      "label": "SIMRWA — synthetic, no security backing",
+      "code": "SIMRWA",
+      "issuer": "GD5QQJQ2VXTCS4IA2MXG5MQUF4I3Y5RKP4BYDXEU4WV55RRA3AKU75GY"
+    },
+    "usd": {
+      "label": "SIMUSDC — synthetic, not Circle USDC",
+      "code": "SIMUSDC",
+      "issuer": "GAYS4PQK4U2Q2TBFR4ILBQEKCXBLL4PMZASFTLCUI43C6WCPX4CAMATN"
+    },
+    "usdt": {
+      "label": "SIMUSDT0 — synthetic, not USDT0",
+      "code": "SIMUSDT0",
+      "issuer": "GAYS4PQK4U2Q2TBFR4ILBQEKCXBLL4PMZASFTLCUI43C6WCPX4CAMATN"
+    }
+  },
+  "productionEnabled": false,
+  "synthetic": [
+    "all tokens",
+    "oracle prices",
+    "backstop pool_data response",
+    "team-funded lending liquidity"
+  ],
+  "wasm": {
+    "pool": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+    "controller": "761bed11a199120a4b1573a7f26de4f14ccb44358ab5ececff171f8b8e3b6be6",
+    "services": "7267e252a20b2bca1e6de7977385610144884fbd4466319139aa48713b5cd61a"
+  }
+}

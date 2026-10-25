@@ -1,0 +1,32 @@
+{
+  "at": "2026-10-25T18:12:57.735Z",
+  "scope": "CLI preparation for native Freighter test; these receipts do not prove extension signing.",
+  "wallet": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+  "controller": "CD4PS7U7FFTC4OTAL262WYO4NNVX3XJGSLSHXRRS5OUPRQUWHUDENDXR",
+  "receipts": [
+    {
+      "label": "SAC.set_authorized",
+      "hash": "ef5288048f608299fabd143d160e2e2e124690ef2e574eabb74c1a62d5dbb43e",
+      "ledger": 5385675,
+      "at": "2026-10-25T18:12:42.338Z"
+    },
+    {
+      "label": "SAC.mint",
+      "hash": "d649e351c6f89e68bd76b48c2a4647a502ca9a57d026d0ea2c261347301b46e2",
+      "ledger": 5385676,
+      "at": "2026-10-25T18:12:48.534Z"
+    },
+    {
+      "label": "SAC.mint",
+      "hash": "317222d1a7f378625f3db88350f220b317dd56a2b7368c03415b7a64c72038fb",
+      "ledger": 5385677,
+      "at": "2026-10-25T18:12:52.384Z"
+    },
+    {
+      "label": "SAC.mint",
+      "hash": "573c32e53d1b17163a884d33fb41cb6b20bd1149385b5d2e6cc5d805cb2de668",
+      "ledger": 5385678,
+      "at": "2026-10-25T18:12:57.735Z"
+    }
+  ]
+}

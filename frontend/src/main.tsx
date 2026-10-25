@@ -258,6 +258,7 @@ function App() {
           <div>
             <p className="eyebrow">HACKMERIDIAN · ARCHITECTURE DEMO</p>
             <h1>{screen}</h1>
+            <a href="/treasury.html">Treasury on Blend · testnet integration →</a>
           </div>
           <button
             disabled={busy || pending}
