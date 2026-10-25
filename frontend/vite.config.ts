@@ -4,7 +4,11 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      input: { main: "index.html", walletSetup: "freighter-test.html" },
+      input: {
+        main: "index.html",
+        walletSetup: "freighter-test.html",
+        freeAssets: "free-testnet.html",
+      },
     },
   },
   define: { global: "globalThis" },

@@ -25,3 +25,5 @@
 /hosting/.dev.vars*
 
 /evidence/browser-video/
+
+/frontend/public/free-blend-envelope.json

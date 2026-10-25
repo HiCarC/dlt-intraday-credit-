@@ -1,0 +1,1024 @@
+{
+  "at": "2026-10-25T23:03:09.192Z",
+  "scope": "Read-only mainnet pool/oracle observations; no transaction sent and no active demo configuration changed",
+  "rpcUrl": "https://soroban-rpc.mainnet.stellar.gateway.fm",
+  "network": "Public Global Stellar Network ; September 2015",
+  "ledger": {
+    "sequence": 65136719,
+    "closeTime": "1792969378"
+  },
+  "sources": {
+    "blend": "https://raw.githubusercontent.com/blend-capital/blend-utils/main/mainnet.contracts.json",
+    "etherfuse": "https://raw.githubusercontent.com/etherfuse/etherfuse-blend-pool-utils/main/mainnet.contracts.json",
+    "deployments": "https://docs.blend.capital/mainnet-deployments",
+    "usdc": "https://developers.circle.com/stablecoins/usdc-contract-addresses",
+    "usdt0": "https://docs.usdt0.to/technical-documentation/deployments"
+  },
+  "latestBackstop": "CCS4AZ5ORM6VLLPJTJUFRNXWBMHOO3L5WHHRPL2ZMILE35ZDMQFHOQMJ",
+  "rewardZone": [
+    "CBAKAZUEJBAFA2DCGBRS2WKJT3FNIMJBHTFL76AY7XMAVEINQNNIQWAO"
+  ],
+  "assets": {
+    "USDC": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+    "USDT0": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+    "USTRY": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
+  },
+  "pools": [
+    {
+      "label": "FixedV2",
+      "id": "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+      "config": {
+        "bstop_rate": 2000000,
+        "max_positions": 6,
+        "min_collateral": "50000000",
+        "oracle": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+        "status": 3
+      },
+      "reserves": [
+        "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+        "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV"
+      ],
+      "codeHash": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+      "hasUSDC": true,
+      "hasUSDT0": false,
+      "hasUSTRY": false,
+      "borrowingEnabled": false,
+      "oracleDecimals": {
+        "available": true,
+        "value": 7
+      },
+      "assets": [
+        {
+          "id": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "name": {
+            "available": true,
+            "value": "native"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "1687028",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+              "config": {
+                "c_factor": 7500000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 0,
+                "l_factor": 7500000,
+                "max_util": 7000000,
+                "r_base": 100000,
+                "r_one": 300000,
+                "r_three": 50000000,
+                "r_two": 3000000,
+                "reactivity": 50,
+                "supply_cap": "100000000000000000",
+                "util": 4000000
+              },
+              "data": {
+                "b_rate": "1000022449758",
+                "b_supply": "6993706238731548",
+                "backstop_credit": "256226062",
+                "d_rate": "1001710543060",
+                "d_supply": "7806245455159",
+                "ir_mod": "1000000",
+                "last_time": "1792969378"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "name": {
+            "available": true,
+            "value": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "10011270",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+              "config": {
+                "c_factor": 9500000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 1,
+                "l_factor": 9500000,
+                "max_util": 9000000,
+                "r_base": 300000,
+                "r_one": 400000,
+                "r_three": 50000000,
+                "r_two": 1200000,
+                "reactivity": 20,
+                "supply_cap": "10000000000000000",
+                "util": 8000000
+              },
+              "data": {
+                "b_rate": "1155195877221",
+                "b_supply": "460639082869281",
+                "backstop_credit": "1325394883770",
+                "d_rate": "1248332083312",
+                "d_supply": "314918403151511",
+                "ir_mod": "14433894",
+                "last_time": "1792969378"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "name": {
+            "available": true,
+            "value": "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "11224514",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+              "config": {
+                "c_factor": 9500000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 2,
+                "l_factor": 9500000,
+                "max_util": 9000000,
+                "r_base": 300000,
+                "r_one": 400000,
+                "r_three": 50000000,
+                "r_two": 1200000,
+                "reactivity": 20,
+                "supply_cap": "10000000000000000",
+                "util": 8000000
+              },
+              "data": {
+                "b_rate": "1142295517474",
+                "b_supply": "1159161778332",
+                "backstop_credit": "124139513",
+                "d_rate": "1229335822473",
+                "d_supply": "434211584152",
+                "ir_mod": "1000000",
+                "last_time": "1792969378"
+              },
+              "scalar": "10000000"
+            }
+          }
+        }
+      ],
+      "requiredAssetSetPresent": false
+    },
+    {
+      "label": "YieldBloxV2",
+      "id": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+      "config": {
+        "bstop_rate": 0,
+        "max_positions": 6,
+        "min_collateral": "50000000",
+        "oracle": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+        "status": 3
+      },
+      "reserves": [
+        "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+        "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+        "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+        "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+        "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+        "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+        "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2"
+      ],
+      "codeHash": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+      "hasUSDC": true,
+      "hasUSDT0": false,
+      "hasUSTRY": true,
+      "borrowingEnabled": false,
+      "oracleDecimals": {
+        "available": true,
+        "value": 7
+      },
+      "assets": [
+        {
+          "id": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "name": {
+            "available": true,
+            "value": "native"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "1684607",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+              "config": {
+                "c_factor": 7500000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 0,
+                "l_factor": 7500000,
+                "max_util": 7000000,
+                "r_base": 100000,
+                "r_one": 400000,
+                "r_three": 50000000,
+                "r_two": 3000000,
+                "reactivity": 20,
+                "supply_cap": "10000000000000000",
+                "util": 5000000
+              },
+              "data": {
+                "b_rate": "475619123959",
+                "b_supply": "13742689794485",
+                "backstop_credit": "23760943",
+                "d_rate": "1004740882703",
+                "d_supply": "500339966598",
+                "ir_mod": "1000000",
+                "last_time": "1792969378"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "name": {
+            "available": true,
+            "value": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "10000000",
+              "timestamp": "1792969378"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+              "config": {
+                "c_factor": 9500000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 1,
+                "l_factor": 9500000,
+                "max_util": 9500000,
+                "r_base": 300000,
+                "r_one": 400000,
+                "r_three": 50000000,
+                "r_two": 1200000,
+                "reactivity": 20,
+                "supply_cap": "2000000000000000",
+                "util": 8000000
+              },
+              "data": {
+                "b_rate": "983875730412",
+                "b_supply": "430812339591",
+                "backstop_credit": "498413186",
+                "d_rate": "1219170713867",
+                "d_supply": "280159464706",
+                "ir_mod": "10304308",
+                "last_time": "1792969378"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "name": {
+            "available": true,
+            "value": "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "11107420",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+              "config": {
+                "c_factor": 0,
+                "decimals": 7,
+                "enabled": true,
+                "index": 2,
+                "l_factor": 9000000,
+                "max_util": 9000000,
+                "r_base": 300000,
+                "r_one": 400000,
+                "r_three": 50000000,
+                "r_two": 1200000,
+                "reactivity": 20,
+                "supply_cap": "100000000000000",
+                "util": 7500000
+              },
+              "data": {
+                "b_rate": "1061451574540",
+                "b_supply": "10718628073",
+                "backstop_credit": "2897539",
+                "d_rate": "1158548452089",
+                "d_supply": "5856734622",
+                "ir_mod": "1000000",
+                "last_time": "1792969378"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+          "name": {
+            "available": true,
+            "value": "AQUA:GBNZILSTVQZ4R7IKQDGHYGY2QXL5QOFJYQMXPKWRRM5PAV7Y4M67AQUA"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "2857",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+              "config": {
+                "c_factor": 0,
+                "decimals": 7,
+                "enabled": true,
+                "index": 3,
+                "l_factor": 5000000,
+                "max_util": 7000000,
+                "r_base": 100000,
+                "r_one": 400000,
+                "r_three": 50000000,
+                "r_two": 3000000,
+                "reactivity": 20,
+                "supply_cap": "10000000000000000",
+                "util": 4000000
+              },
+              "data": {
+                "b_rate": "1011467479687",
+                "b_supply": "16840058432260",
+                "backstop_credit": "12554435908",
+                "d_rate": "1033180154053",
+                "d_supply": "573114007168",
+                "ir_mod": "1000000",
+                "last_time": "1792969378"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+          "name": {
+            "available": true,
+            "value": "USDGLO:GBBS25EGYQPGEZCGCFBKG4OAGFXU6DSOQBGTHELLJT3HZXZJ34HWS6XV"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "10000000",
+              "timestamp": "1792969378"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+              "config": {
+                "c_factor": 0,
+                "decimals": 7,
+                "enabled": true,
+                "index": 4,
+                "l_factor": 9000000,
+                "max_util": 9000000,
+                "r_base": 300000,
+                "r_one": 400000,
+                "r_three": 50000000,
+                "r_two": 1200000,
+                "reactivity": 20,
+                "supply_cap": "1000000000000",
+                "util": 7500000
+              },
+              "data": {
+                "b_rate": "1214129578441",
+                "b_supply": "5518074932",
+                "backstop_credit": "1158244939",
+                "d_rate": "1314303328621",
+                "d_supply": "71828",
+                "ir_mod": "1000000",
+                "last_time": "1792969378"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "name": {
+            "available": true,
+            "value": "USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "10757106",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+              "config": {
+                "c_factor": 0,
+                "decimals": 7,
+                "enabled": true,
+                "index": 5,
+                "l_factor": 9000000,
+                "max_util": 8000000,
+                "r_base": 100000,
+                "r_one": 200000,
+                "r_three": 50000000,
+                "r_two": 1000000,
+                "reactivity": 20,
+                "supply_cap": "2500000000000",
+                "util": 5000000
+              },
+              "data": {
+                "b_rate": "1026304832007",
+                "b_supply": "357398709",
+                "backstop_credit": "53682837",
+                "d_rate": "1058048412416",
+                "d_supply": "2618491",
+                "ir_mod": "1000000",
+                "last_time": "1792969383"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+          "name": {
+            "available": true,
+            "value": "CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "636575",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+              "config": {
+                "c_factor": 0,
+                "decimals": 7,
+                "enabled": true,
+                "index": 6,
+                "l_factor": 8000000,
+                "max_util": 8000000,
+                "r_base": 100000,
+                "r_one": 300000,
+                "r_three": 50000000,
+                "r_two": 1200000,
+                "reactivity": 20,
+                "supply_cap": "200000000000000",
+                "util": 5000000
+              },
+              "data": {
+                "b_rate": "1163152721317",
+                "b_supply": "272679797822",
+                "backstop_credit": "5729573",
+                "d_rate": "1360344833134",
+                "d_supply": "3650561634",
+                "ir_mod": "1000000",
+                "last_time": "1792969383"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+          "name": {
+            "available": true,
+            "value": "PYUSD:GDQE7IXJ4HUHV6RQHIUPRJSEZE4DRS5WY577O2FY6YQ5LVWZ7JZTU2V5"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "10000000",
+              "timestamp": "1792969383"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+              "config": {
+                "c_factor": 9000000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 7,
+                "l_factor": 9000000,
+                "max_util": 9000000,
+                "r_base": 300000,
+                "r_one": 400000,
+                "r_three": 50000000,
+                "r_two": 1200000,
+                "reactivity": 20,
+                "supply_cap": "50000000000000",
+                "util": 7500000
+              },
+              "data": {
+                "b_rate": "1072039852350",
+                "b_supply": "11551863751",
+                "backstop_credit": "28650070",
+                "d_rate": "1092478535502",
+                "d_supply": "8334726554",
+                "ir_mod": "11760356",
+                "last_time": "1792969383"
+              },
+              "scalar": "10000000"
+            }
+          }
+        }
+      ],
+      "requiredAssetSetPresent": false
+    },
+    {
+      "label": "Etherfuse",
+      "id": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+      "config": {
+        "bstop_rate": 2000000,
+        "max_positions": 6,
+        "min_collateral": "500000000000000",
+        "oracle": "CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS",
+        "status": 4
+      },
+      "reserves": [
+        "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+        "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+        "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+        "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS"
+      ],
+      "codeHash": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+      "hasUSDC": true,
+      "hasUSDT0": false,
+      "hasUSTRY": true,
+      "borrowingEnabled": false,
+      "oracleDecimals": {
+        "available": true,
+        "value": 14
+      },
+      "assets": [
+        {
+          "id": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "name": {
+            "available": true,
+            "value": "native"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "16870289497875",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+              "config": {
+                "c_factor": 7500000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 0,
+                "l_factor": 7500000,
+                "max_util": 7000000,
+                "r_base": 100000,
+                "r_one": 400000,
+                "r_three": 50000000,
+                "r_two": 3000000,
+                "reactivity": 20,
+                "supply_cap": "1900000000000000",
+                "util": 5000000
+              },
+              "data": {
+                "b_rate": "1000578301112",
+                "b_supply": "81361245867",
+                "backstop_credit": "20300586",
+                "d_rate": "1002890184959",
+                "d_supply": "33235568075",
+                "ir_mod": "1000000",
+                "last_time": "1792969383"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "name": {
+            "available": true,
+            "value": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "100112702532600",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+              "config": {
+                "c_factor": 9500000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 1,
+                "l_factor": 9500000,
+                "max_util": 9500000,
+                "r_base": 300000,
+                "r_one": 400000,
+                "r_three": 50000000,
+                "r_two": 1200000,
+                "reactivity": 20,
+                "supply_cap": "100000000000000",
+                "util": 8000000
+              },
+              "data": {
+                "b_rate": "1016776449864",
+                "b_supply": "53851623394",
+                "backstop_credit": "1456821257",
+                "d_rate": "1025355781633",
+                "d_supply": "8025161630",
+                "ir_mod": "1000000",
+                "last_time": "1792969383"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+          "name": {
+            "available": true,
+            "value": "CETES:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "6341182337341",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+              "config": {
+                "c_factor": 8000000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 2,
+                "l_factor": 8000000,
+                "max_util": 9000000,
+                "r_base": 100000,
+                "r_one": 200000,
+                "r_three": 50000000,
+                "r_two": 1000000,
+                "reactivity": 20,
+                "supply_cap": "1600000000000000",
+                "util": 5000000
+              },
+              "data": {
+                "b_rate": "1002918484903",
+                "b_supply": "1086584993805",
+                "backstop_credit": "60608651",
+                "d_rate": "1005575045889",
+                "d_supply": "233890520",
+                "ir_mod": "1000000",
+                "last_time": "1792969383"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "name": {
+            "available": true,
+            "value": "USTRY:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "107820190617494",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+              "config": {
+                "c_factor": 9000000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 3,
+                "l_factor": 9000000,
+                "max_util": 9000000,
+                "r_base": 100000,
+                "r_one": 200000,
+                "r_three": 50000000,
+                "r_two": 1000000,
+                "reactivity": 20,
+                "supply_cap": "95000000000000",
+                "util": 5000000
+              },
+              "data": {
+                "b_rate": "1004820417209",
+                "b_supply": "6263750976",
+                "backstop_credit": "475483106",
+                "d_rate": "1010986459636",
+                "d_supply": "30682257",
+                "ir_mod": "1000000",
+                "last_time": "1792969383"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+          "name": {
+            "available": true,
+            "value": "TESOURO:GCRYUGD5NVARGXT56XEZI5CIFCQETYHAPQQTHO2O3IQZTHDH4LATMYWC"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "25189584641983",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+              "config": {
+                "c_factor": 8000000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 4,
+                "l_factor": 8000000,
+                "max_util": 9000000,
+                "r_base": 100000,
+                "r_one": 200000,
+                "r_three": 50000000,
+                "r_two": 1000000,
+                "reactivity": 20,
+                "supply_cap": "239000000000000",
+                "util": 5000000
+              },
+              "data": {
+                "b_rate": "1005175232180",
+                "b_supply": "31410780364",
+                "backstop_credit": "1963477530",
+                "d_rate": "1012033072631",
+                "d_supply": "0",
+                "ir_mod": "11250883",
+                "last_time": "1792969383"
+              },
+              "scalar": "10000000"
+            }
+          }
+        }
+      ],
+      "requiredAssetSetPresent": false
+    },
+    {
+      "label": "CurrentRewardZone1",
+      "id": "CBAKAZUEJBAFA2DCGBRS2WKJT3FNIMJBHTFL76AY7XMAVEINQNNIQWAO",
+      "config": {
+        "bstop_rate": 2000000,
+        "max_positions": 6,
+        "min_collateral": "50000000",
+        "oracle": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+        "status": 1
+      },
+      "reserves": [
+        "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+        "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+        "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV"
+      ],
+      "codeHash": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+      "hasUSDC": true,
+      "hasUSDT0": false,
+      "hasUSTRY": false,
+      "borrowingEnabled": true,
+      "oracleDecimals": {
+        "available": true,
+        "value": 7
+      },
+      "assets": [
+        {
+          "id": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "name": {
+            "available": true,
+            "value": "native"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "1687028",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+              "config": {
+                "c_factor": 7500000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 0,
+                "l_factor": 7500000,
+                "max_util": 7000000,
+                "r_base": 100000,
+                "r_one": 300000,
+                "r_three": 50000000,
+                "r_two": 3000000,
+                "reactivity": 50,
+                "supply_cap": "100000000000000000",
+                "util": 4000000
+              },
+              "data": {
+                "b_rate": "1000002487978",
+                "b_supply": "2612277823521",
+                "backstop_credit": "753",
+                "d_rate": "1000139927528",
+                "d_supply": "30000615",
+                "ir_mod": "1000000",
+                "last_time": "1792969383"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "name": {
+            "available": true,
+            "value": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "10011270",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+              "config": {
+                "c_factor": 9500000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 1,
+                "l_factor": 9500000,
+                "max_util": 9000000,
+                "r_base": 300000,
+                "r_one": 400000,
+                "r_three": 50000000,
+                "r_two": 1200000,
+                "reactivity": 20,
+                "supply_cap": "10000000000000000",
+                "util": 8000000
+              },
+              "data": {
+                "b_rate": "1002284221443",
+                "b_supply": "747762978060",
+                "backstop_credit": "408137304",
+                "d_rate": "1003545264394",
+                "d_supply": "620717937354",
+                "ir_mod": "1646290",
+                "last_time": "1792969383"
+              },
+              "scalar": "10000000"
+            }
+          }
+        },
+        {
+          "id": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "name": {
+            "available": true,
+            "value": "EURC:GDHU6WRG4IEQXM5NZ4BMPKOXHW76MZM4Y2IEMFDVXBSDP6SJY4ITNPP2"
+          },
+          "price": {
+            "available": true,
+            "value": {
+              "price": "11224514",
+              "timestamp": "1792969200"
+            }
+          },
+          "reserve": {
+            "available": true,
+            "value": {
+              "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+              "config": {
+                "c_factor": 9500000,
+                "decimals": 7,
+                "enabled": true,
+                "index": 2,
+                "l_factor": 9500000,
+                "max_util": 9000000,
+                "r_base": 300000,
+                "r_one": 400000,
+                "r_three": 50000000,
+                "r_two": 1200000,
+                "reactivity": 20,
+                "supply_cap": "10000000000000000",
+                "util": 8000000
+              },
+              "data": {
+                "b_rate": "1000755578848",
+                "b_supply": "578948555279",
+                "backstop_credit": "68958229",
+                "d_rate": "1001716742865",
+                "d_supply": "145194692700",
+                "ir_mod": "1000000",
+                "last_time": "1792969383"
+              },
+              "scalar": "10000000"
+            }
+          }
+        }
+      ],
+      "requiredAssetSetPresent": false
+    }
+  ],
+  "walletState": {
+    "address": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+    "testnet": {
+      "httpStatus": 200,
+      "circleUSDC": [
+        {
+          "balance": "20.0000000",
+          "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+        }
+      ]
+    },
+    "mainnet": {
+      "httpStatus": 404
+    }
+  },
+  "fullyMatchingObservedRoutes": [],
+  "limits": [
+    "Reward-zone and named-pool sample is not an exhaustive list of all permissionlessly created Blend pools",
+    "Pool listing and live oracle reads do not prove issuer permission, custody eligibility or safe pricing",
+    "Official Stellar testnet USDT0 deployment/faucet has not been verified",
+    "Real bond holdings, issuer permissions and funded mainnet Freighter accounts are not established"
+  ]
+}

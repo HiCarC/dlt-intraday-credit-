@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free Stellar testnet assets — native Freighter</title>
+    <style>
+      body {
+        font: 17px system-ui;
+        max-width: 850px;
+        margin: 40px auto;
+        padding: 20px;
+        background: #f4f8fa;
+        color: #163342;
+      }
+      button,
+      a {
+        margin: 8px;
+        padding: 10px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: white;
+        padding: 20px;
+      }
+      p {
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Free Stellar testnet assets</h1>
+    <p>
+      Official faucet and issuer sandbox tokens, no financial value or real
+      backing. All signatures use the actual installed Freighter extension. This
+      helper does not import wallet keys or perform lending.
+    </p>
+    <p>
+      Blend faucet: 1,000 test USDC, 5,000 test BLND, 0.5 test wETH and 0.05
+      test wBTC. Blend test USDC and Circle test USDC have different issuers.
+    </p>
+    <a href="?action=inventory">Show verified testnet balances</a
+    ><a href="?action=blend">Claim prepared Blend test tokens</a
+    ><a href="?action=bonds"
+      >Get Etherfuse sandbox CETES + TESOURO (2 test XLM total)</a
+    ><a href="?action=eurc">Add official Circle EURC testnet trustline</a
+    ><a href="https://faucet.circle.com/" target="_blank" rel="noreferrer"
+      >Circle faucet</a
+    >
+    <p>
+      Opening a claim link requests Freighter approval. The bond action swaps
+      exactly 1 free test XLM into each official sandbox asset, with a 2% quote
+      tolerance; these are not real securities. Reopening an unknown transaction
+      only checks its existing hash.
+    </p>
+    <pre id="result" role="status">
+Ready. Prepare the Blend envelope locally before claiming.</pre
+    >
+    <script type="module" src="/src/free-testnet.ts"></script>
+  </body>
+</html>

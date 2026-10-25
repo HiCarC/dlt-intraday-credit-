@@ -62,3 +62,13 @@ The optional future hosting application is under `hosting/`, using the Sites Wor
 See `docs/blend-product-status.md` for technical verification and the broader public-deployment gates. Hosting, cloud upkeep and two-account native Freighter acceptance remain future work for this localhost submission. A created Sites project is not a deployed app. Mainnet is hard-blocked in this release. The standalone implementation and its evidence are preserved in `clean-product` and Git history; those receipts do not establish Blend acceptance.
 
 For a development UI on a different origin, set `TREASURY_ORIGIN` on the local API process to that exact UI origin; origin checks remain enabled. For example, `TREASURY_ORIGIN=http://127.0.0.1:5183 pnpm treasury:api`. The hosted Worker uses its own HTTPS origin.
+
+## Free testnet assets and native funding proof
+
+The prepared Freighter account now holds official Circle test USDC/EURC, Blend faucet test USDC/BLND/wETH/wBTC, and Etherfuse sandbox CETES/TESOURO. See `evidence/free-testnet-assets.json` for issuer identities, balances and confirmed transactions with the wallet signature verified. These are provider-issued **test tokens with no real financial backing**. Circle and Blend test USDC are different assets.
+
+`/free-testnet.html?action=inventory` displays public balances without signing. The isolated funding helper uses the installed Freighter extension, never wallet seeds. `node scripts/prepare-free-testnet-assets.mjs` prepares the fixed official Blend faucet envelope; its generated JSON is ignored. The bond action spends exactly two free testnet XLM in total via public testnet swap routes, with quote tolerances. It does not buy real securities.
+
+These funding receipts establish native wallet asset acquisition only. They do not complete the distinct business/approver lending test, change the active SIM-asset treasury deployment, or admit the new assets as Blend collateral. No verified official Stellar-testnet USDT0 faucet was found. Sandbox USTRY has no observed supply; no public route was observed for sandbox KTB.
+
+`node scripts/inspect-live-blend.mjs` refreshes a separate, read-only mainnet pool/oracle audit in `evidence/blend-live-routes.json`. The sampled legacy RWA pools could not originate loans at inspection time; the active reward-zone pool lacked USTRY and USDT0. This is not an exhaustive pool catalogue or a mainnet admission approval.

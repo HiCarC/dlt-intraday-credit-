@@ -1,0 +1,260 @@
+{
+  "at": "2026-10-25T23:38:36.820Z",
+  "network": "testnet",
+  "wallet": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+  "scope": "Official faucet and issuer sandbox tokens acquired with the installed Freighter wallet. This proves native asset-funding actions only, not a two-role lending workflow or real financial backing.",
+  "balances": [
+    {
+      "code": "BLND",
+      "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+      "balance": "5000.0000000",
+      "provider": "Blend official test faucet"
+    },
+    {
+      "code": "CETES",
+      "issuer": "GC3CW7EDYRTWQ635VDIGY6S4ZUF5L6TQ7AA4MWS7LEQDBLUSZXV7UPS4",
+      "balance": "14.1141584",
+      "provider": "Etherfuse sandbox"
+    },
+    {
+      "code": "EURC",
+      "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO",
+      "balance": "20.0000000",
+      "provider": "Circle test EURC"
+    },
+    {
+      "code": "TESOURO",
+      "issuer": "GC3CW7EDYRTWQ635VDIGY6S4ZUF5L6TQ7AA4MWS7LEQDBLUSZXV7UPS4",
+      "balance": "3.7116316",
+      "provider": "Etherfuse sandbox"
+    },
+    {
+      "code": "USDC",
+      "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+      "balance": "1000.0000000",
+      "provider": "Blend official test faucet"
+    },
+    {
+      "code": "USDC",
+      "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "balance": "40.0000000",
+      "provider": "Circle test USDC"
+    },
+    {
+      "code": "wBTC",
+      "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+      "balance": "0.0500000",
+      "provider": "Blend official test faucet"
+    },
+    {
+      "code": "wETH",
+      "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+      "balance": "0.5000000",
+      "provider": "Blend official test faucet"
+    },
+    {
+      "code": "XLM",
+      "issuer": null,
+      "balance": "9983.3108882",
+      "provider": "Stellar testnet"
+    }
+  ],
+  "receipts": [
+    {
+      "purpose": "Blend faucet",
+      "hash": "393c5434e574109ed7df828b715c2886cdb8ec597dda5dadc1dc9ac5b746a9c5",
+      "ledger": 5389431,
+      "status": "SUCCESS",
+      "walletSignatureVerified": true,
+      "operations": [
+        {
+          "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+          "type": "changeTrust",
+          "line": {
+            "code": "USDC",
+            "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+          },
+          "limit": "922337203685.4775807"
+        },
+        {
+          "source": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "payment",
+          "destination": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+          "asset": {
+            "code": "USDC",
+            "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+          },
+          "amount": "1000.0000000"
+        },
+        {
+          "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+          "type": "changeTrust",
+          "line": {
+            "code": "BLND",
+            "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+          },
+          "limit": "922337203685.4775807"
+        },
+        {
+          "source": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "payment",
+          "destination": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+          "asset": {
+            "code": "BLND",
+            "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+          },
+          "amount": "5000.0000000"
+        },
+        {
+          "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+          "type": "changeTrust",
+          "line": {
+            "code": "wETH",
+            "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+          },
+          "limit": "922337203685.4775807"
+        },
+        {
+          "source": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "payment",
+          "destination": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+          "asset": {
+            "code": "wETH",
+            "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+          },
+          "amount": "0.5000000"
+        },
+        {
+          "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+          "type": "changeTrust",
+          "line": {
+            "code": "wBTC",
+            "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+          },
+          "limit": "922337203685.4775807"
+        },
+        {
+          "source": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+          "type": "payment",
+          "destination": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+          "asset": {
+            "code": "wBTC",
+            "issuer": "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56"
+          },
+          "amount": "0.0500000"
+        }
+      ]
+    },
+    {
+      "purpose": "Official Circle EURC trustline",
+      "hash": "531bbbaa66c14538535b8e92de0be70ed96d0cbbbcf940f0ce44478ef2b8e0ce",
+      "ledger": 5389447,
+      "status": "SUCCESS",
+      "walletSignatureVerified": true,
+      "operations": [
+        {
+          "type": "changeTrust",
+          "line": {
+            "code": "EURC",
+            "issuer": "GB3Q6QDZYTHWT7E5PVS3W7FUT5GVAFC5KSZFFLPU25GO7VTC3NM2ZTVO"
+          },
+          "limit": "922337203685.4775807"
+        }
+      ]
+    },
+    {
+      "purpose": "Sandbox CETES and TESOURO acquisition",
+      "hash": "dc19edde91ef081cf66e0f1ae4e5ce0f84fd4cb0fd7c1eb9ae36f1ef3b54267d",
+      "ledger": 5389523,
+      "status": "SUCCESS",
+      "walletSignatureVerified": true,
+      "operations": [
+        {
+          "type": "changeTrust",
+          "line": {
+            "code": "CETES",
+            "issuer": "GC3CW7EDYRTWQ635VDIGY6S4ZUF5L6TQ7AA4MWS7LEQDBLUSZXV7UPS4"
+          },
+          "limit": "922337203685.4775807"
+        },
+        {
+          "type": "pathPaymentStrictSend",
+          "sendAsset": {
+            "code": "XLM"
+          },
+          "sendAmount": "1.0000000",
+          "destination": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+          "destAsset": {
+            "code": "CETES",
+            "issuer": "GC3CW7EDYRTWQ635VDIGY6S4ZUF5L6TQ7AA4MWS7LEQDBLUSZXV7UPS4"
+          },
+          "destMin": "13.8318816",
+          "path": [
+            {
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            }
+          ]
+        },
+        {
+          "type": "changeTrust",
+          "line": {
+            "code": "TESOURO",
+            "issuer": "GC3CW7EDYRTWQ635VDIGY6S4ZUF5L6TQ7AA4MWS7LEQDBLUSZXV7UPS4"
+          },
+          "limit": "922337203685.4775807"
+        },
+        {
+          "type": "pathPaymentStrictSend",
+          "sendAsset": {
+            "code": "XLM"
+          },
+          "sendAmount": "1.0000000",
+          "destination": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+          "destAsset": {
+            "code": "TESOURO",
+            "issuer": "GC3CW7EDYRTWQ635VDIGY6S4ZUF5L6TQ7AA4MWS7LEQDBLUSZXV7UPS4"
+          },
+          "destMin": "3.6374006",
+          "path": [
+            {
+              "code": "USDC",
+              "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "circleReceipts": [
+    {
+      "hash": "6602abbe2d9dc9d7d8e783fd7fd2656a2bdbaaeb0a778cd205d2860a4b611243",
+      "code": "EURC",
+      "amount": "20.0000000",
+      "at": "2026-10-25T23:33:07Z"
+    },
+    {
+      "hash": "6a2a861872e88e65e62fa78f111342435c5505cfa9ba19a9f41da69c2c85e927",
+      "code": "USDC",
+      "amount": "20.0000000",
+      "at": "2026-10-25T23:09:37Z"
+    }
+  ],
+  "sources": {
+    "blendFaucet": "https://github.com/blend-capital/blend-ui/blob/main/src/contexts/wallet.tsx",
+    "circle": "https://faucet.circle.com/",
+    "etherfuseSandboxAssets": "https://api.sand.etherfuse.com/lookup/stablebonds",
+    "sandboxRules": "https://docs.etherfuse.com/v2/test-environment"
+  },
+  "notObtained": {
+    "USDT0": "No verified official Stellar-testnet deployment/faucet found",
+    "USTRY": "Etherfuse public sandbox metadata reports zero Stellar supply; no public testnet swap route observed",
+    "KTB": "No public testnet swap route observed from native XLM, Circle test USDC or Blend test USDC"
+  },
+  "limits": [
+    "All tokens have zero real financial value; sandbox bond tokens do not represent real bond holdings",
+    "Blend test USDC and Circle test USDC are different issuers",
+    "The active treasury deployment still uses its existing SIM assets; collecting these tokens does not admit them into a lending pool",
+    "Mainnet activation, two native Freighter role accounts, and real issuer permissions are not established"
+  ]
+}
