@@ -1,0 +1,287 @@
+{
+  "completed": true,
+  "actions": [
+    {
+      "label": "issuer flags before balances",
+      "hash": "23b3ddcb990f493b77a96bb6500fd266569f4972fdfb5459a7a8c3fe3f01b9a9",
+      "ledger": 5383679,
+      "at": "2026-10-25T15:26:23.634Z"
+    },
+    {
+      "label": "borrower trustlines",
+      "hash": "f81a84749f939342d68638b74a72bddd6e94e3b338c9990e91989b96fde67e34",
+      "ledger": 5383680,
+      "at": "2026-10-25T15:26:27.905Z"
+    },
+    {
+      "label": "supplier trustlines",
+      "hash": "6bfecc2db0ecd8ee12cfaf0cfe36bd01766115d40c79a84aee929ad48cf66d84",
+      "ledger": 5383681,
+      "at": "2026-10-25T15:26:32.593Z"
+    },
+    {
+      "label": "liquidator trustlines",
+      "hash": "be640f44d75e7f83ee8a65083509e6016f38c5ff9d1dc6c16d747fc6d1deb780",
+      "ledger": 5383682,
+      "at": "2026-10-25T15:26:37.996Z"
+    },
+    {
+      "label": "outsider trustlines",
+      "hash": "528daab5b95e4f645f315c38be22a823918d4c4798f11c4fbb9c19576be0638b",
+      "ledger": 5383683,
+      "at": "2026-10-25T15:26:43.343Z"
+    },
+    {
+      "label": "deploy oracle",
+      "hash": "d92622bc31d2f6a820062b1a6dfc02a93141a977f081ba05a87ed3f64dfb1805",
+      "ledger": 5383684,
+      "at": "2026-10-25T15:26:47.362Z"
+    },
+    {
+      "label": "deploy credit",
+      "hash": "b4aec9936899f18d0ae76952817bb7deb165ec62ef0c253825d5cbb47d8a7e86",
+      "ledger": 5383685,
+      "at": "2026-10-25T15:26:52.992Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "hash": "c8ea6867ce6ec7f62d02d5745b36444892de1e91f62aeab774c3a90df6f101ba",
+      "ledger": 5383686,
+      "at": "2026-10-25T15:26:58.419Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "hash": "56f56eb17310c0a9d2e09d1311e6cfa07912d55f51573de7976414c87891edba",
+      "ledger": 5383687,
+      "at": "2026-10-25T15:27:02.524Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "hash": "a71bca11fdd70f0112bee9ad85222ffdb845f0bdd1636fcfb99172f998e83698",
+      "ledger": 5383688,
+      "at": "2026-10-25T15:27:08.086Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "hash": "42bc94a3d7d4f7954ef501919b0fd12009f07783ee3fff0eea44463e94775a57",
+      "ledger": 5383689,
+      "at": "2026-10-25T15:27:13.613Z"
+    },
+    {
+      "label": "SAC.mint",
+      "hash": "0e4c1c0ae16faef44911bb7671a4fa159c7f30d141334052e7e3a317f5acc59e",
+      "ledger": 5383690,
+      "at": "2026-10-25T15:27:17.723Z"
+    },
+    {
+      "label": "SAC.mint",
+      "hash": "7a14b92b02ec3ac9e410a3b829ba5da889d8247cc9a3938af94949c0dbeeff96",
+      "ledger": 5383691,
+      "at": "2026-10-25T15:27:23.076Z"
+    },
+    {
+      "label": "SAC.mint",
+      "hash": "14a9e1484391e59422658050efecd451f512df46f087dd81afd758c17a277476",
+      "ledger": 5383692,
+      "at": "2026-10-25T15:27:28.390Z"
+    },
+    {
+      "label": "SAC.mint",
+      "hash": "2912568f652c7f61c9e20cd003caa017bd695071f5c4b8d9f971817475c17a50",
+      "ledger": 5383693,
+      "at": "2026-10-25T15:27:32.281Z"
+    },
+    {
+      "label": "SAC.mint",
+      "hash": "32f6121a5de7de2d59fef1780c9d63cdf3dfb336f4cd91df25ff9fbbd92bae7c",
+      "ledger": 5383694,
+      "at": "2026-10-25T15:27:37.719Z"
+    },
+    {
+      "label": "credit.set_supplier",
+      "hash": "033eb6bd7590fcdf3052634eb01f40d749cc60e633860c36396670f0049c8a13",
+      "ledger": 5383695,
+      "at": "2026-10-25T15:27:43.186Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "hash": "347cfb9243b2f732c013b01743d6597d5ec8ad51a3bbcccfb85d49d92b29ea9e",
+      "ledger": 5383696,
+      "at": "2026-10-25T15:27:48.652Z"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "f55fdeb78b1fe8826a4f964ebc7aa6b88e1c732b44552008eb04d8970c0a67fc",
+      "ledger": 5383697,
+      "at": "2026-10-25T15:27:53.228Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "hash": "24feb8cc5a2432b81532c4f5e8751f4a02912f9560d2bc82a9ee018aa9435db7",
+      "ledger": 5383698,
+      "at": "2026-10-25T15:27:58.785Z"
+    },
+    {
+      "label": "credit.deposit_collateral",
+      "hash": "2e105c0a23fc46152f6037222f40e66c195392ddff4c5f81886d253df245d395",
+      "ledger": 5383699,
+      "at": "2026-10-25T15:28:02.996Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "hash": "33411bdfb33bd1294b284bb8054da6bdf4b94963e01c52970a2f47a9a57452a2",
+      "ledger": 5383700,
+      "at": "2026-10-25T15:28:08.689Z"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "7b756f4d159544b2d682a1eaec7e1298b04d9ab351d80b8cc7353eb660f5794a",
+      "ledger": 5383701,
+      "at": "2026-10-25T15:28:12.539Z"
+    },
+    {
+      "label": "stale",
+      "expectedRejection": "NavStale",
+      "at": "2026-10-25T15:28:12.913Z",
+      "stage": "simulation"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "b4acbe9e809b7e326fa6a605f5528d4c2dd8eb9085a938ba27a7ad1aa0aa5661",
+      "ledger": 5383702,
+      "at": "2026-10-25T15:28:18.376Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "hash": "4cd5b28368435eacfa8aaf97124e557552eced3e1dab80fff51f1976af4861c1",
+      "ledger": 5383703,
+      "at": "2026-10-25T15:28:22.408Z"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "1f3d9e3698afbb7795b2bf1ec2fb77ad4e36c69dc46c034624ed77c267e3d095",
+      "ledger": 5383704,
+      "at": "2026-10-25T15:28:27.790Z"
+    },
+    {
+      "label": "abnormal",
+      "expectedRejection": "NavDeviationTooLarge",
+      "at": "2026-10-25T15:28:28.079Z",
+      "stage": "simulation"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "6a2c2fa267d728a66bf991e23a96ddfae7af258cc8748412c868b6a3b29cff28",
+      "ledger": 5383705,
+      "at": "2026-10-25T15:28:33.711Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "hash": "b0035191cb373c564ac58da58a982fb424a8901416aac0f6432f66779d148e81",
+      "ledger": 5383706,
+      "at": "2026-10-25T15:28:38.132Z"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "f582ed9bc5ad013528fae4fc74190fd9cd8645e0e2740b043d6c92432728bef8",
+      "ledger": 5383707,
+      "at": "2026-10-25T15:28:43.668Z"
+    },
+    {
+      "label": "future",
+      "expectedRejection": "NavFuture",
+      "at": "2026-10-25T15:28:44.159Z",
+      "stage": "simulation"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "d92668edd1166d706e17a7326608fe07188d546e9f4bc8ec2ada9f7e93bffe8d",
+      "ledger": 5383708,
+      "at": "2026-10-25T15:28:47.176Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "hash": "bfe20e690dc5e24f5501881e85e82d7932f32ebbf17d3832ed29ac516066db11",
+      "ledger": 5383709,
+      "at": "2026-10-25T15:28:52.623Z"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "71d65e925bdbff0bf11054a371617d46df8646607e076bd4fec3373ff173d9b4",
+      "ledger": 5383710,
+      "at": "2026-10-25T15:28:58.128Z"
+    },
+    {
+      "label": "zero",
+      "expectedRejection": "NavInvalid",
+      "at": "2026-10-25T15:28:58.486Z",
+      "stage": "simulation"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "6c7ccea97c13b780987e5558df0cde08b9e51dc95aec205954e56ae74d82a43f",
+      "ledger": 5383711,
+      "at": "2026-10-25T15:29:02.257Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "hash": "db7f4d903ce8ef6332ffabc6b80a10871e7101d6945c481903ee64fb97f74ac5",
+      "ledger": 5383712,
+      "at": "2026-10-25T15:29:07.825Z"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "19ab6591a25f645529b06a281abbd6b671d0cc012274fe59aa4addb598be6922",
+      "ledger": 5383713,
+      "at": "2026-10-25T15:29:13.311Z"
+    },
+    {
+      "label": "negative",
+      "expectedRejection": "NavInvalid",
+      "at": "2026-10-25T15:29:13.659Z",
+      "stage": "simulation"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "3ceb011dd83f31a0fa3449d31b030b4fdd93dcfc39fe339199dd5270dea5511b",
+      "ledger": 5383714,
+      "at": "2026-10-25T15:29:17.686Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "hash": "6cb9f792b37de94cb0b63d6db37b54800a66318a8607786e3a3ca778c6ee2151",
+      "ledger": 5383715,
+      "at": "2026-10-25T15:29:23.261Z"
+    },
+    {
+      "label": "oracle.set_paused",
+      "hash": "b919b690f129891130db09e275a48f5eb5545e55dd41a30a708e2519a5408b46",
+      "ledger": 5383716,
+      "at": "2026-10-25T15:29:28.634Z"
+    },
+    {
+      "label": "oracle pause",
+      "expectedRejection": "NavPaused",
+      "at": "2026-10-25T15:29:29.083Z",
+      "stage": "simulation"
+    },
+    {
+      "label": "oracle.set_paused",
+      "hash": "6935fe3155706368927cfb8c181a928b7dd69a55d347c3df3afb29da6e884810",
+      "ledger": 5383717,
+      "at": "2026-10-25T15:29:32.945Z"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "dbf4b970803d5c7afb184049a085f22eac442031ca7f137a02f54bfc882d5aff",
+      "ledger": 5383718,
+      "at": "2026-10-25T15:29:38.599Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "hash": "87f430d6e89233fcbf82b9006999149395f19e34c9ec87fb494b9c24c506edfc",
+      "ledger": 5383719,
+      "at": "2026-10-25T15:29:42.291Z"
+    }
+  ]
+}

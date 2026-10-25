@@ -1,44 +1,47 @@
-[
-  {
-    "label": "issuer flags before balances",
-    "hash": "fff3d4e1a6749b75de8b783cf8ed6e8f861dd3145d3eb9eeb17c2bf9f44bb291",
-    "ledger": 5383532,
-    "at": "2026-10-25T15:14:08.807Z"
-  },
-  {
-    "label": "deploy MOCKRWA SAC",
-    "hash": "a1ccb4817d507e319ffaaf61341f5e3af41cc71be6b30a12240e01f046b2de9a",
-    "ledger": 5383533,
-    "at": "2026-10-25T15:14:12.268Z"
-  },
-  {
-    "label": "deploy MOCKUSD SAC",
-    "hash": "d548c3b561f81b7b8e473c2783d6036be8296a05d62c7038767a8cf82ca48dd2",
-    "ledger": 5383534,
-    "at": "2026-10-25T15:14:18.235Z"
-  },
-  {
-    "label": "borrower trustlines",
-    "hash": "f65d063da1473042cf1a40829f0d39298307da612751554f29d9e30b59ce2746",
-    "ledger": 5383535,
-    "at": "2026-10-25T15:14:23.610Z"
-  },
-  {
-    "label": "supplier trustlines",
-    "hash": "cd63ae89c38bbf11b02fb2fb58b0bc0f011ba7daf458ea1326f8c0625735cb3d",
-    "ledger": 5383536,
-    "at": "2026-10-25T15:14:27.377Z"
-  },
-  {
-    "label": "liquidator trustlines",
-    "hash": "fdc8acb80543d86565a4bb1ad82f1e5582cb395fea76078a2d039d31f366c735",
-    "ledger": 5383537,
-    "at": "2026-10-25T15:14:32.727Z"
-  },
-  {
-    "label": "outsider trustlines",
-    "hash": "f9e77fc20448ea13a1a0845ce08f3dea4f2e93c45e60f586bac5ee974ea277ac",
-    "ledger": 5383538,
-    "at": "2026-10-25T15:14:38.152Z"
-  }
-]
+{
+  "completed": false,
+  "actions": [
+    {
+      "label": "issuer flags before balances",
+      "hash": "fff3d4e1a6749b75de8b783cf8ed6e8f861dd3145d3eb9eeb17c2bf9f44bb291",
+      "ledger": 5383532,
+      "at": "2026-10-25T15:14:08.807Z"
+    },
+    {
+      "label": "deploy MOCKRWA SAC",
+      "hash": "a1ccb4817d507e319ffaaf61341f5e3af41cc71be6b30a12240e01f046b2de9a",
+      "ledger": 5383533,
+      "at": "2026-10-25T15:14:12.268Z"
+    },
+    {
+      "label": "deploy MOCKUSD SAC",
+      "hash": "d548c3b561f81b7b8e473c2783d6036be8296a05d62c7038767a8cf82ca48dd2",
+      "ledger": 5383534,
+      "at": "2026-10-25T15:14:18.235Z"
+    },
+    {
+      "label": "borrower trustlines",
+      "hash": "f65d063da1473042cf1a40829f0d39298307da612751554f29d9e30b59ce2746",
+      "ledger": 5383535,
+      "at": "2026-10-25T15:14:23.610Z"
+    },
+    {
+      "label": "supplier trustlines",
+      "hash": "cd63ae89c38bbf11b02fb2fb58b0bc0f011ba7daf458ea1326f8c0625735cb3d",
+      "ledger": 5383536,
+      "at": "2026-10-25T15:14:27.377Z"
+    },
+    {
+      "label": "liquidator trustlines",
+      "hash": "fdc8acb80543d86565a4bb1ad82f1e5582cb395fea76078a2d039d31f366c735",
+      "ledger": 5383537,
+      "at": "2026-10-25T15:14:32.727Z"
+    },
+    {
+      "label": "outsider trustlines",
+      "hash": "f9e77fc20448ea13a1a0845ce08f3dea4f2e93c45e60f586bac5ee974ea277ac",
+      "ledger": 5383538,
+      "at": "2026-10-25T15:14:38.152Z"
+    }
+  ]
+}

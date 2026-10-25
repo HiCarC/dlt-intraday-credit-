@@ -49,10 +49,17 @@ export const names = [
   "TokenInvocationFailed",
   "NavPaused",
 ];
-export const format = (v: unknown) =>
-  typeof v === "bigint"
-    ? `${v / 10_000_000n}.${(v % 10_000_000n).toString().padStart(7, "0")}`
-    : String(v ?? "—");
+export function format(value: unknown) {
+  if (typeof value !== "bigint") return String(value ?? "—");
+  const magnitude = value < 0n ? -value : value;
+  const whole = magnitude / 10_000_000n;
+  const fraction = (magnitude % 10_000_000n)
+    .toString()
+    .padStart(7, "0")
+    .replace(/0+$/, "");
+  const text = fraction ? `${whole}.${fraction}` : whole.toString();
+  return value < 0n ? `-${text}` : text;
+}
 export const amount = (v: string) => {
   if (!/^\d+(\.\d{1,7})?$/.test(v))
     throw new Error("Enter a positive amount with at most 7 decimals.");
@@ -65,12 +72,53 @@ export const short = (v: string) =>
   v ? `${v.slice(0, 7)}…${v.slice(-5)}` : "Disconnected";
 export const pretty = (v: unknown) =>
   JSON.stringify(v, (_, x) => (typeof x === "bigint" ? x.toString() : x), 2);
+const explanations: Record<string, string> = {
+  ContractPaused: "The credit line is paused. Repayment remains available.",
+  PositionImpaired:
+    "This position is impaired. New borrowing and collateral transfers are blocked.",
+  InvoiceAlreadyUsed:
+    "This invoice reference has already funded a supplier payment.",
+  ExceedsMaxLtv:
+    "The requested action would exceed the maximum loan-to-value ratio.",
+  InsufficientLiquidity:
+    "The vault does not have enough Mock USD for this payment.",
+  InsufficientDebt:
+    "The repayment amount exceeds the outstanding debt, or no debt exists.",
+  UnauthorizedLiquidator: "The protocol has not approved this liquidator.",
+  PositionHealthy: "The position does not meet the liquidation condition.",
+  IssuerUnauthorized:
+    "The collateral issuer has not authorized the required holder or vault.",
+  CollateralShortfall:
+    "Actual vault collateral is below the recorded amount. Admin reconciliation is required.",
+  NavUnavailable: "The oracle observation could not be read.",
+  NavStale: "The latest NAV observation is too old.",
+  NavInvalid: "The latest NAV has an invalid price or decimal precision.",
+  NavDeviationTooLarge: "The latest NAV exceeds the permitted deviation band.",
+  NavFuture: "The latest NAV timestamp is in the future.",
+  NavNotAccepted:
+    "The admin must accept the latest valid NAV before valuation can resume.",
+  NavTimestampRegression: "The latest NAV predates the accepted observation.",
+  NavPaused: "The NAV oracle is paused.",
+  SupplierNotApproved: "The admin has not approved this supplier.",
+  TokenInvocationFailed:
+    "A token transfer failed. No balances or position changes from this operation were committed.",
+  InsufficientCollateral:
+    "There is insufficient recorded collateral for this action.",
+  InvalidAmount: "Enter a positive amount within the supported limits.",
+};
 export function decode(message: unknown) {
-  const text = String(message);
+  const text = message instanceof Error ? message.message : String(message);
+  if (text.includes("SAC:") || text.includes("SAC simulation rejected:")) {
+    const reason = text.match(/data:\s*"([^"]+)"/)?.[1];
+    return `Simulation rejected by collateral SAC — ${reason ?? "Check issuer permissions, holder balance, and clawback eligibility."}`;
+  }
   const match = text.match(/Error\(Contract,\s*#?(\d+)\)/);
-  return match
-    ? `${names[Number(match[1])] ?? "ContractError"}: ${text}`
-    : text;
+  if (!match) return text;
+  const name = names[Number(match[1])] ?? "ContractError";
+  const stage = text.includes("Simulation rejected")
+    ? "Simulation rejected — "
+    : "";
+  return `${stage}${name}: ${explanations[name] ?? "The contract rejected this operation."}`;
 }
 function unwrap(v: any) {
   if (v && typeof v.isOk === "function") {

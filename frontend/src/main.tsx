@@ -46,7 +46,7 @@ function App() {
       .then((r) => {
         if (!r.ok)
           throw new Error(
-            "Run pnpm deploy to create the interactive testnet deployment.",
+            "Run pnpm deploy:testnet to create the interactive testnet deployment.",
           );
         return r.json();
       })

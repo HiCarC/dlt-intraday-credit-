@@ -104,7 +104,9 @@ async function confirmed(button) {
     .getByText("Confirmed on Stellar Testnet.", { exact: true })
     .waitFor({ timeout: 180000 });
   const link = page.locator(".result a");
-  hashes.push(await link.textContent());
+  const hash = (await link.textContent())?.match(/^[a-f0-9]{64}/)?.[0];
+  assert.ok(hash);
+  hashes.push(hash);
 }
 async function rejected(button, error) {
   await button.click();

@@ -31,7 +31,7 @@ flowchart LR
   A[Protocol admin] -->|Approval / pause / impairment / reconcile| V
 ```
 
-There are **four deployed contract instances**: two built-in SACs, one custom oracle, and one custom credit vault. `contracts/common` is a shared types library, not a third custom contract. Issuer/admin roles are separate. SAC administrators remain their original issuing accounts in these fixtures; changing SAC admin is outside this demo.
+There are **four deployed contract instances per fixture**: two built-in SACs, one custom oracle, and one custom credit vault. `contracts/common` is a shared types library, not a third custom contract. Issuer/admin roles are separate. SAC administrators remain their original issuing accounts in these fixtures; changing SAC admin is outside this demo.
 
 ## Setup
 
@@ -44,11 +44,11 @@ pnpm install --frozen-lockfile
 pnpm test
 pnpm contracts:build
 pnpm bindings
-pnpm deploy
+pnpm deploy:testnet
 pnpm dev
 ```
 
-Open Vite's displayed localhost URL. `pnpm deploy` creates a fresh **interactive** fixture and writes public addresses to `frontend/public/deployment.json`. It does not deploy a public website.
+Open Vite's displayed localhost URL. `pnpm deploy:testnet` creates a fresh **interactive** fixture and writes public addresses to `frontend/public/deployment.json`. It does not deploy a public website.
 
 The setup script generates local testnet identities in `.demo-secrets/keys.json` (directory mode 700, file mode 600). The file is gitignored and must never be shared, committed, or placed under `frontend/`. Faucet-funded balances have no real value. Do not reuse these keys for mainnet. Keep local secret storage if you need to operate an existing fixture.
 
@@ -84,6 +84,21 @@ pnpm demo status
 The payment scenario deposits 1000 RWA at NAV 1.00 and pays the supplier 800 Mock USD. Full withdrawal and invoice reuse fail. Healthy liquidation fails. NAV 0.85 is published and accepted, making the position liquidatable. Protocol-unapproved and issuer-unauthorized liquidators fail separately. An approved liquidator repays 50 Mock USD and receives 60 RWA, leaving debt 750 and collateral 940.
 
 Freeze and clawback use fresh vaults so previous impairment cannot mask oracle or authorization errors. **Freeze the vault** to freeze deposited collateral; freezing only the borrower does not freeze tokens already in vault custody. Clawback burns 100 RWA at the vault. Reconciliation records the 100 RWA loss and leaves debt unchanged. Repayment remains available.
+
+## Current interactive testnet deployment
+
+This is a fresh, unimpaired fixture with no outstanding debt. Asset issuers and all role addresses are recorded in [the deployment manifest](deployments/interactive.json). Refresh NAV before using a fixture more than one hour after publication.
+
+| Component | Contract address |
+|---|---|
+| Mock RWA SAC | `CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP` |
+| Mock USD SAC | `CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ` |
+| Mock NAV oracle | `CCH7FI7APKPZ6NPYAKJQWXN4ANTIJV4GO5VGS4QFY4WEMU2JG2V7AUX3` |
+| Credit line | `CBQPJYFSVV4TP5GFS5XFS34TC5RWSBOEUNDPC5AB67RTWAVWYUUYW5PH` |
+
+Verified locally: **20 passing Rust tests**, successful frontend production build, real testnet payment/liquidation/freeze/clawback/oracle scenarios, direct SAC authorization rejection, and instance TTL maintenance. [Browser evidence](deployments/browser-evidence.json) records eight confirmed real testnet transactions executed through the UI using a local wallet-protocol test adapter, with no browser errors. Actual Freighter extension signing still requires a manual wallet session.
+
+[Desktop verification screenshot](deployments/browser-treasury.png) · [Mobile verification screenshot](deployments/browser-mobile.png)
 
 ## Financial rules
 
@@ -155,3 +170,9 @@ node scripts/browser-test.mjs
 The browser test uses a local Freighter message-protocol adapter, with signing keys retained in the Node test process. It exercises the actual UI and real testnet transactions, but does **not** establish compatibility with a particular installed Freighter extension version. It routes only its own browser test's public deployment configuration to the fresh browser fixture; the ordinary frontend keeps the interactive configuration. Screenshots and public transaction evidence are saved under `deployments/`.
 
 The host test SDK has a conversion limitation for optional custom types nested in contract structs. The ABI therefore represents absent impairment as `ImpairmentReason::None`, and optional NAV observations as `ObservationState::{None,Some}`. `nav_status.error` is an optional stable numeric error code. Generated frontend specifications preserve these wire shapes.
+
+The saved freeze and clawback result snapshots include a successful 1 Mock USD repayment after impairment/reconciliation; the reconciliation itself never reduces debt.
+
+GitHub Actions is configured in `.github/workflows/check.yml`. The initial hosted run was blocked before any steps by GitHub account billing/spending controls; it did not execute tests. Local verification and testnet evidence are recorded separately.
+
+[Verification summary](deployments/verification.json) · [On-chain code verification](deployments/code-verification.json). Run `node scripts/verify-deployment.mjs` after building to compare the interactive contracts with local WASM. Evidence files include a completion flag; incomplete attempts are retained alongside the later successful verification.

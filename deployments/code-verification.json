@@ -1,0 +1,30 @@
+{
+  "verifiedAt": "2026-10-25T15:36:11.481Z",
+  "network": "testnet",
+  "executables": [
+    {
+      "component": "collateral",
+      "address": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "component": "debt",
+      "address": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "component": "oracle",
+      "address": "CCH7FI7APKPZ6NPYAKJQWXN4ANTIJV4GO5VGS4QFY4WEMU2JG2V7AUX3",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "308c93428b8bd80a37c8416a64813852dd8f3e70e137bb62ccb97f8f8030c36f",
+      "localBuildMatches": true
+    },
+    {
+      "component": "credit",
+      "address": "CBQPJYFSVV4TP5GFS5XFS34TC5RWSBOEUNDPC5AB67RTWAVWYUUYW5PH",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "187a46833792ceda6325ee356351fe82d33f3b280ea2940ae206b51aeecca426",
+      "localBuildMatches": true
+    }
+  ]
+}

@@ -112,21 +112,45 @@ async function expected(label, error, fn) {
   throw new Error(`${label}: unexpectedly succeeded`);
 }
 const invoice = () => randomBytes(32);
+async function classicAccount(address) {
+  const response = await fetch(
+    `https://horizon-testnet.stellar.org/accounts/${address}`,
+  );
+  if (!response.ok)
+    throw new Error(`Cannot read testnet account: ${response.status}`);
+  return response.json();
+}
+function baseUnits(text) {
+  const [whole, fraction = ""] = text.split(".");
+  return BigInt(whole) * U + BigInt(fraction.padEnd(7, "0"));
+}
 async function setup(name) {
   await ensureFunded();
+  const issuerState = await classicAccount(addresses.rwaIssuer);
+  const accountStates = {};
+  for (const role of ["borrower", "supplier", "liquidator", "outsider"])
+    accountStates[role] = await classicAccount(addresses[role]);
   const rwa = new S.Asset("MOCKRWA", addresses.rwaIssuer),
     usd = new S.Asset("MOCKUSD", addresses.usdIssuer);
-  await submit(
-    keys.rwaIssuer,
-    [
-      S.Operation.setOptions({
-        setFlags:
-          S.AuthRequiredFlag | S.AuthRevocableFlag | S.AuthClawbackEnabledFlag,
-      }),
-    ],
-    false,
-    "issuer flags before balances",
-  );
+  if (
+    !issuerState.flags.auth_required ||
+    !issuerState.flags.auth_revocable ||
+    !issuerState.flags.auth_clawback_enabled
+  ) {
+    await submit(
+      keys.rwaIssuer,
+      [
+        S.Operation.setOptions({
+          setFlags:
+            S.AuthRequiredFlag |
+            S.AuthRevocableFlag |
+            S.AuthClawbackEnabledFlag,
+        }),
+      ],
+      false,
+      "issuer flags before balances",
+    );
+  }
   const collateral = rwa.contractId(networkPassphrase),
     debt = usd.contractId(networkPassphrase);
   for (const asset of [rwa, usd]) {
@@ -145,15 +169,19 @@ async function setup(name) {
     }
   }
   for (const role of ["borrower", "supplier", "liquidator", "outsider"]) {
-    await submit(
-      keys[role],
-      [
-        S.Operation.changeTrust({ asset: rwa, limit: "1000000" }),
-        S.Operation.changeTrust({ asset: usd, limit: "1000000" }),
-      ],
-      false,
-      `${role} trustlines`,
-    );
+    const ops = [];
+    for (const asset of [rwa, usd]) {
+      const line = accountStates[role].balances.find(
+        (x) => x.asset_code === asset.code && x.asset_issuer === asset.issuer,
+      );
+      if (asset.code === "MOCKRWA" && line && !line.is_clawback_enabled)
+        throw new Error(
+          `${role}: existing collateral trustline is not clawback-enabled; use fresh demo identities`,
+        );
+      if (!line || baseUnits(line.limit) < 1_000_000n * U)
+        ops.push(S.Operation.changeTrust({ asset, limit: "1000000" }));
+    }
+    if (ops.length) await submit(keys[role], ops, false, `${role} trustlines`);
   }
   const oracle = await deploy(keys.admin, "oracle", { admin: addresses.admin });
   const credit = await deploy(keys.admin, "credit", {
@@ -173,17 +201,29 @@ async function setup(name) {
     addr(addresses.outsider),
     S.nativeToScVal(false),
   ]);
-  await sac(keys.rwaIssuer, collateral, "mint", [
-    addr(addresses.borrower),
-    amount(2000n * U),
-  ]);
-  for (const a of [
-    credit,
-    addresses.borrower,
-    addresses.liquidator,
-    addresses.outsider,
-  ])
-    await sac(keys.usdIssuer, debt, "mint", [addr(a), amount(3000n * U)]);
+  const currentRwa = accountStates.borrower.balances.find(
+    (x) => x.asset_code === "MOCKRWA" && x.asset_issuer === addresses.rwaIssuer,
+  );
+  const collateralNeeded =
+    2000n * U - (currentRwa ? baseUnits(currentRwa.balance) : 0n);
+  if (collateralNeeded > 0n)
+    await sac(keys.rwaIssuer, collateral, "mint", [
+      addr(addresses.borrower),
+      amount(collateralNeeded),
+    ]);
+  await sac(keys.usdIssuer, debt, "mint", [addr(credit), amount(3000n * U)]);
+  for (const role of ["borrower", "liquidator", "outsider"]) {
+    const line = accountStates[role].balances.find(
+      (x) =>
+        x.asset_code === "MOCKUSD" && x.asset_issuer === addresses.usdIssuer,
+    );
+    const needed = 3000n * U - (line ? baseUnits(line.balance) : 0n);
+    if (needed > 0n)
+      await sac(keys.usdIssuer, debt, "mint", [
+        addr(addresses[role]),
+        amount(needed),
+      ]);
+  }
   await call(keys.admin, credit, "set_supplier", {
     supplier: addresses.supplier,
     approved: true,
@@ -444,6 +484,7 @@ async function oracle() {
     await view(keys.admin, c, "position", { borrower: addresses.borrower }),
   );
 }
+let completed = false;
 try {
   if (mode === "setup") await setup(fixture);
   if (mode === "payments") await payments();
@@ -481,7 +522,7 @@ try {
           new S.xdr.LedgerKeyContractData({
             contract: new S.Address(id).toScAddress(),
             key: S.xdr.ScVal.scvLedgerKeyContractInstance(),
-            durability: S.xdr.ContractDataDurability.persistent(),
+            durability: S.xdr.ContractDataDurability.persistent,
           }),
         );
         await submit(
@@ -494,6 +535,10 @@ try {
       }
     }
   }
+  completed = true;
 } finally {
-  save(`deployments/evidence-${mode}-${Date.now()}.json`, evidence);
+  save(`deployments/evidence-${mode}-${Date.now()}.json`, {
+    completed,
+    actions: evidence,
+  });
 }
