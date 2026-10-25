@@ -1,4 +1,4 @@
-> Historical standalone design. Superseded for the active product by [Blend specification](docs/blend-product-spec.md).
+> Historical standalone design. Superseded for the active product by [Blend specification](docs/blend-product-spec.md). The standalone files it names are on the `clean-product` branch.
 
 # Final implementation plan: PermissionedRWA Credit
 

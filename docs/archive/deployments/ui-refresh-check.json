@@ -1,8 +1,0 @@
-{
-  "checkedAt": "2026-10-25T16:52:48.799Z",
-  "fixture": "CDNXXXRLQ4GPUUTC4HVACD765WSBJJLN65QGZFQIBMX2OJIPINFSZV22",
-  "passed": true,
-  "lastRefresh": "Last fully successful refresh: 2026-10-25T16:52:46.387Z. Refreshes every 15 seconds while visible.",
-  "pageErrors": [],
-  "mode": "Read-only testnet UI; no wallet adapter or transactions"
-}

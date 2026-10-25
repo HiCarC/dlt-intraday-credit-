@@ -1,9 +1,9 @@
-> Historical standalone design. Superseded for the active product by [Blend specification](docs/blend-product-spec.md).
+> Historical standalone design. Superseded for the active product by [Blend specification](docs/blend-product-spec.md). The standalone files it names are on the `clean-product` branch.
 
 # Implementer brief: PermissionedRWA Credit
 
 Derived from [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), final-2.
-Source SHA-256: `335576ca30ba02cd64bcdf2ff871d490a2513e46181a2236a3ae7f202878b8ef`.
+Source SHA-256: `dcf03ea8746aaed169010ff0ad5d08fe6a0dd6acdd1c84e35239f785cbd7d055`.
 
 ## 1. Start here
 
