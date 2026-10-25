@@ -1,0 +1,409 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #142e2d;
+  background: #f4f5ef;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  border: 1px solid #c9d3c9;
+  background: #fff;
+  color: #163f39;
+  border-radius: 6px;
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+button:hover {
+  background: #ecf3e8;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.5;
+}
+a {
+  color: #217358;
+}
+code,
+pre {
+  font-family: ui-monospace, monospace;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.6;
+}
+main {
+  max-width: 1400px;
+  padding: 36px 44px;
+  width: 100%;
+}
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+aside {
+  width: 238px;
+  flex-shrink: 0;
+  background: #102f2d;
+  color: #eaf0e7;
+  padding: 38px 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.brand {
+  font:
+    700 32px "Space Grotesk",
+    sans-serif;
+  letter-spacing: -2px;
+}
+.brand span {
+  color: #bdde82;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  color: #6b8178;
+  margin: 8px 0 14px;
+}
+aside .eyebrow {
+  color: #9cb1a5;
+}
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 48px;
+}
+nav button {
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: #bbcfc2;
+  padding: 16px 12px;
+}
+nav button:hover,
+nav button.selected {
+  background: #294a40;
+  color: #d8ef9e;
+}
+nav small {
+  margin-right: 16px;
+  opacity: 0.5;
+}
+.sidebar-note {
+  margin-top: auto;
+  font-size: 13px;
+  line-height: 2;
+}
+.sidebar-note small {
+  color: #a2b6a9;
+  font-size: 11px;
+}
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #bddc7a;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  margin: 0 0 18px;
+}
+h3 {
+  font-size: 13px;
+  margin-top: 26px;
+}
+.notice {
+  padding: 14px 18px;
+  background: #e9eddb;
+  border: 1px solid #dce2c8;
+  border-radius: 7px;
+  font-size: 12px;
+  color: #516145;
+}
+.notice b {
+  font-size: 10px;
+  margin-right: 16px;
+  letter-spacing: 1px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 12px;
+  color: #687b73;
+  margin: 22px 0;
+}
+.identity code {
+  margin-left: 8px;
+}
+.identity .text {
+  margin-left: auto;
+}
+.text {
+  border: 0;
+  background: none;
+  padding: 6px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.metric {
+  background: #fff;
+  border: 1px solid #e1e5dc;
+  border-radius: 8px;
+  padding: 23px;
+  min-width: 0;
+}
+.metric span {
+  display: block;
+  font-size: 11px;
+  color: #75847c;
+  margin-bottom: 12px;
+}
+.metric strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 28px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.metric strong.small {
+  font-size: 13px;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.panel {
+  background: #fff;
+  border: 1px solid #e1e5dc;
+  border-radius: 8px;
+  padding: 28px;
+  margin-bottom: 22px;
+}
+.panel .metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.panel .metric {
+  border: 0;
+  background: #f7f8f3;
+  padding: 16px;
+}
+.panel .metric strong {
+  font-size: 23px;
+}
+.panel .metric strong.small {
+  font-size: 12px;
+}
+.form {
+  max-width: 820px;
+  padding: 38px;
+}
+.form h2 {
+  font-size: 26px;
+}
+label {
+  font-size: 12px;
+  color: #536d62;
+  display: block;
+  margin: 18px 0;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid #d1dbd0;
+  border-radius: 5px;
+  background: #fcfdf9;
+  padding: 12px;
+  color: #183d35;
+  font-size: 13px;
+}
+input:focus,
+select:focus {
+  outline: 2px solid #8bb88a;
+  outline-offset: 1px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.primary {
+  background: #173f37;
+  color: #dcf0b7;
+  padding: 14px 24px;
+}
+.primary:hover {
+  background: #295747;
+}
+.destructive {
+  color: #9b433a;
+  border-color: #dec6c0;
+}
+.muted {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #7b8980;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  font-size: 12px;
+}
+dt {
+  color: #7c8b80;
+}
+dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.danger {
+  color: #b44b39;
+}
+.address {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.result {
+  background: #eaf0e6;
+  border-left: 3px solid #6f9673;
+  padding: 18px 22px;
+  margin: 6px 0 24px;
+}
+.result b {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+.result a {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+footer {
+  font-size: 10px;
+  color: #8b988c;
+  padding: 12px 0 20px;
+  border-top: 1px solid #dde4d7;
+}
+@media (max-width: 1050px) {
+  aside {
+    width: 190px;
+    padding: 30px 16px;
+  }
+  main {
+    padding: 28px 24px;
+  }
+  .two {
+    grid-template-columns: 1fr;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .shell {
+    display: block;
+  }
+  aside {
+    position: static;
+    height: auto;
+    width: 100%;
+    padding: 18px;
+  }
+  .brand {
+    font-size: 24px;
+  }
+  nav {
+    margin-top: 16px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  nav button {
+    padding: 8px;
+    font-size: 11px;
+  }
+  nav small,
+  .sidebar-note,
+  aside > .eyebrow {
+    display: none;
+  }
+  main {
+    padding: 22px 14px;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  .identity {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .metrics,
+  .panel .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .metric {
+    padding: 16px;
+  }
+  .metric strong {
+    font-size: 23px;
+  }
+  .form,
+  .panel {
+    padding: 20px;
+  }
+  .notice {
+    line-height: 1.7;
+  }
+  header button {
+    font-size: 11px;
+    padding: 10px;
+  }
+  .panel .metrics > .metric:last-child {
+    grid-column: 1/-1;
+  }
+}

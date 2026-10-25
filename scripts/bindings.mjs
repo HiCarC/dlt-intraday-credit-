@@ -5,11 +5,12 @@ mkdirSync(output, { recursive: true });
 const check = process.argv.includes("--check");
 const standalone = process.argv.includes("--standalone");
 for (const [kind, file] of [
-  ["credit", "rwa_credit_line"],
-  ["oracle", "mock_nav_oracle"],
-].filter(([kind]) => !standalone || ["credit", "oracle"].includes(kind))) {
+  ["treasury", "blend_treasury"],
+  ["blendFixture", "blend_fixture"],
+  ["blendPool", "pool"],
+]) {
   const spec = contract.Spec.fromWasm(
-    readFileSync(`target/wasm32v1-none/release/${file}.wasm`),
+    readFileSync(kind === "blendPool" ? "vendor/blend/pool.wasm" : `target/wasm32v1-none/release/${file}.wasm`),
   );
   const text =
     JSON.stringify(

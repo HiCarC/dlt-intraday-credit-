@@ -17,7 +17,7 @@
     "test:ui-logic": "node --test scripts/test-ui-logic.mjs",
     "verify:local": "node scripts/verify-local.mjs",
     "check:brief": "bash scripts/check-brief-sync.sh",
-    "bindings:check": "node scripts/bindings.mjs --check --standalone",
+    "bindings:check": "node scripts/bindings.mjs --check",
     "test:archive": "cargo test -p rwa-credit-line --locked wasm_archival_restoration -- --ignored",
     "maintain:credit": "node scripts/maintenance.mjs",
     "verify:final2": "node scripts/verification-manifest.mjs",
@@ -28,7 +28,12 @@
     "deployment:verify": "node scripts/verify-deployment.mjs",
     "deployment:publish": "node scripts/publish-deployment.mjs",
     "submission:assets": "node scripts/submission-assets.mjs",
-    "test:submission": "node scripts/test-submission-browser.mjs"
+    "test:submission": "node scripts/test-submission-browser.mjs",
+    "test:treasury": "node --test scripts/test-treasury-backend.mjs",
+    "treasury:demo": "node scripts/treasury-demo.mjs",
+    "treasury:auction": "node scripts/treasury-auction.mjs",
+    "treasury:rollback": "node scripts/treasury-rollback.mjs",
+    "treasury:api": "node backend/server.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.3.0"

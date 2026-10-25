@@ -1,0 +1,51 @@
+{
+  "interfaceVersion": "blend-product-v1",
+  "agent": "GCT7NXFOOYGLYK2POZQTGKGRHM4GT5UOC5AMHTJPW4FTSAOAG2UBBITR",
+  "guardian": "GDO734EKEPIFDOUVWCBEQFKIEE7M6NLK64YYLKJI6LIUWKYW7USNUIKO",
+  "oraclePublisher": "GANDNCOWAQQQSDSLA4EDVBVCB4HUQ2WG7HGHYP53K3H77NBNLWFIC4HA",
+  "monitorStartLedger": 5388470,
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "createdAt": "2026-10-25T22:05:39.059Z",
+  "business": "GD742ZAT7EWWNWPMSNC2X3STPPF465JBLQDQTFRGXPY4FAHFR7DEBBM2",
+  "approver": "GD3PQAJCEQJEIHVTODL4VPHJDG6N4EPS72AHMN4FXWK27RS7KWLBYSR4",
+  "supplier": "GC2GSSQ4AKFZSQ5WHIVEI6DQQMFCEZW5GIRL3JR3Z53AYBRU3JVRVLTA",
+  "contracts": {
+    "collateral": "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
+    "usd": "CCGSA2BYXOFV6XGZA5DBLJUXFO2WOB22WHW736NXRRTQFHGZDGAXR62A",
+    "usdt": "CDBB3EXMCZP2QMV7XRYHAZ6SO2NSXKLM42PCJ43SX6X2HV2AQIAPQE6A",
+    "services": "CCUBZRXBQWOWKPH77J3KYVN3RUCI2YYKXL76EZ5BQEBPSJCKMOC7ZFWO",
+    "pool": "CCDVY23TKV2KTSJBQ7JIS4XQOFKBBO7GBBCYXCYZRDYYCLR2SG2NZB6C",
+    "controller": "CAGDG2EVWH5XZRW23S24H3JRUBOJY3XS5B2R7QAVLULLXVRK54XDYM4V"
+  },
+  "assets": {
+    "collateral": {
+      "label": "SIMRWA — synthetic, no security backing",
+      "code": "SIMRWA",
+      "issuer": "GCFTQKUIXAKZSPUPHEEWUBOYZXWX2IW5WGMP4D5KNXX7BWPR67GEVF2M"
+    },
+    "usd": {
+      "label": "SIMUSDC — synthetic, not Circle USDC",
+      "code": "SIMUSDC",
+      "issuer": "GDCZFO23PUGC2H6TY5Q4EMTCTLRY7QX7TRPR4NLFGLDFJF7GKLDDAMS2"
+    },
+    "usdt": {
+      "label": "SIMUSDT0 — synthetic, not USDT0",
+      "code": "SIMUSDT0",
+      "issuer": "GDCZFO23PUGC2H6TY5Q4EMTCTLRY7QX7TRPR4NLFGLDFJF7GKLDDAMS2"
+    }
+  },
+  "productionEnabled": false,
+  "synthetic": [
+    "all tokens",
+    "oracle prices",
+    "backstop pool_data response",
+    "team-funded lending liquidity"
+  ],
+  "wasm": {
+    "pool": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+    "controller": "d12772e9de897971734a062a466ef9527f1f1b7d0a8f25d7e1aeb2fc9d2b0585",
+    "services": "7267e252a20b2bca1e6de7977385610144884fbd4466319139aa48713b5cd61a"
+  }
+}

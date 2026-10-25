@@ -1,0 +1,246 @@
+{
+  "at": "2026-10-25T22:06:28.271Z",
+  "manifest": "deployments/blend-incidents-testnet.json",
+  "receipts": [
+    {
+      "label": "configure collateral issuer",
+      "stage": "confirmed",
+      "hash": "ec1cb68fce72082c94a42468d90774fdbaffb7f81ab753c4cac72b0f34c60ad6",
+      "ledger": 5388446,
+      "at": "2026-10-25T22:03:37.973Z"
+    },
+    {
+      "label": "deploy blendFixture",
+      "stage": "confirmed",
+      "hash": "9b88f0fedf749671d2e0246be79949c0f5dc230574510e44e55ab124a0ec091a",
+      "ledger": 5388447,
+      "at": "2026-10-25T22:03:42.740Z"
+    },
+    {
+      "label": "blendFixture.set_prices",
+      "stage": "confirmed",
+      "hash": "1d55a8d11951969dacb4681e0cba6a21a972830a7dc85bd89a416b7cc253a681",
+      "ledger": 5388448,
+      "at": "2026-10-25T22:03:47.173Z"
+    },
+    {
+      "label": "deploy blendPool",
+      "stage": "confirmed",
+      "hash": "d248793c2e3e3af1bb06f76d6bbb0c383c26a7388abf2c706d4d0cdbff3b6e64",
+      "ledger": 5388449,
+      "at": "2026-10-25T22:03:52.849Z"
+    },
+    {
+      "label": "blendPool.queue_set_reserve",
+      "stage": "confirmed",
+      "hash": "b44b795a9fe8b1efc5fbaf08225d11cf4dc6e87c9b4d898390d756c84ee38eaf",
+      "ledger": 5388450,
+      "at": "2026-10-25T22:03:58.324Z"
+    },
+    {
+      "label": "blendPool.set_reserve",
+      "stage": "confirmed",
+      "hash": "df9e76b35fcfe44624f5b3ae215a86b8e6bf170b6b7025bf3d1544915a15448e",
+      "ledger": 5388451,
+      "at": "2026-10-25T22:04:02.406Z"
+    },
+    {
+      "label": "blendPool.queue_set_reserve",
+      "stage": "confirmed",
+      "hash": "9e89ac68925e3297cae52ebc533f1dd5bd2584f01c508ac2c73f5c011fcbfe86",
+      "ledger": 5388452,
+      "at": "2026-10-25T22:04:07.182Z"
+    },
+    {
+      "label": "blendPool.set_reserve",
+      "stage": "confirmed",
+      "hash": "f795da93332c6de5f1a17c906c6a645fabbf1038a5738ff19d74857c9b8c20ea",
+      "ledger": 5388453,
+      "at": "2026-10-25T22:04:12.853Z"
+    },
+    {
+      "label": "blendPool.queue_set_reserve",
+      "stage": "confirmed",
+      "hash": "457b0ddeac1a2130bc7b07b7c9037919d50d8b8c8687b7cf74f6ead2835b1b11",
+      "ledger": 5388454,
+      "at": "2026-10-25T22:04:18.482Z"
+    },
+    {
+      "label": "blendPool.set_reserve",
+      "stage": "confirmed",
+      "hash": "ae21ca0e7dba17c88e431bf12e5a50f7241ba77c35f55e30a28ab3c09c77b10a",
+      "ledger": 5388455,
+      "at": "2026-10-25T22:04:22.472Z"
+    },
+    {
+      "label": "blendPool.set_status",
+      "stage": "confirmed",
+      "hash": "5a5aa48d8428ba504dfdd24b14cae7a66a4d29848779fc0018cb66971147872d",
+      "ledger": 5388456,
+      "at": "2026-10-25T22:04:28.010Z"
+    },
+    {
+      "label": "deploy treasury",
+      "stage": "confirmed",
+      "hash": "58670a197e1bd7afaf361eeb98cd1255a165a04ee1d530c3c03cc87900c03a30",
+      "ledger": 5388457,
+      "at": "2026-10-25T22:04:33.671Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "2ee8edf5aedf7e91f7bfaa69e62063408076bffddc08662754f9b4475c5ceb5a",
+      "ledger": 5388458,
+      "at": "2026-10-25T22:04:38.052Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "f8608a64e83f25d8d74e2e28205275ecad0402667954f73439840dbb0ae2cf7b",
+      "ledger": 5388459,
+      "at": "2026-10-25T22:04:43.510Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "5b858ad9048c0142ea5b3bf6e3d68d2e79c59a4bec6d8b9c361b4a80283c6977",
+      "ledger": 5388460,
+      "at": "2026-10-25T22:04:47.467Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "dfc4e1f611a67d40f52232f74b3099926289dde24aba60228d5554a09bb15810",
+      "ledger": 5388461,
+      "at": "2026-10-25T22:04:53.027Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "6364966ebbaafaf2e60bf53dbd24d873b8337ba2d078a5d36d1def1f50986549",
+      "ledger": 5388462,
+      "at": "2026-10-25T22:04:57.277Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "7925ea325f8656c3361d9bd9659bbef44a6ce787b44804af1c5c96f2e39394c4",
+      "ledger": 5388463,
+      "at": "2026-10-25T22:05:02.923Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "8534d2ef89541566d76bdca6b2bc4e480292138eb9927dfe9953a3706626ba26",
+      "ledger": 5388464,
+      "at": "2026-10-25T22:05:07.559Z"
+    },
+    {
+      "label": "blendPool.submit",
+      "stage": "confirmed",
+      "hash": "d8d0c522858456b0cd0dd556129fed986224445be9cd20f2c504bb5339dfef17",
+      "ledger": 5388466,
+      "at": "2026-10-25T22:05:19.228Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "bae9abe457d97568d24494ae2512745e53548294d1cec185b9f5955fd949275d",
+      "ledger": 5388467,
+      "at": "2026-10-25T22:05:23.354Z"
+    },
+    {
+      "label": "blendPool.submit",
+      "stage": "confirmed",
+      "hash": "47252226faebfe17a168cbd652a329a920f9d1aec1e210410aeea308055dbd2d",
+      "ledger": 5388469,
+      "at": "2026-10-25T22:05:32.219Z"
+    },
+    {
+      "label": "treasury.approve_route",
+      "stage": "confirmed",
+      "hash": "659647b761622cbfff4ebc38404ebcc15c107f18c09652b374c501ace8c8d114",
+      "ledger": 5388470,
+      "at": "2026-10-25T22:05:38.707Z"
+    },
+    {
+      "label": "blendFixture.set_prices",
+      "stage": "confirmed",
+      "hash": "f09967b34bcaceb1dc877ec710ae0dd3ee9945c991ae6ad50c81640d4cb17ee1",
+      "ledger": 5388471,
+      "at": "2026-10-25T22:05:42.240Z"
+    },
+    {
+      "label": "treasury.supply",
+      "stage": "confirmed",
+      "hash": "cad339d5eb7da725ab2368625b6eb75a40de49b86af8aeb1579089b86467b394",
+      "ledger": 5388472,
+      "at": "2026-10-25T22:05:47.618Z"
+    },
+    {
+      "label": "treasury.approve_payment",
+      "stage": "confirmed",
+      "hash": "21b827871636ed25b19c00ce9fd1bcc38fe4eb0db0c478b5911f0f18579a16cf",
+      "ledger": 5388473,
+      "at": "2026-10-25T22:05:52.073Z"
+    },
+    {
+      "label": "treasury.pay",
+      "stage": "confirmed",
+      "hash": "06707e49a8c54b2c08074d1fe18106dafd5f9bd875fee056f567ce64354f1d4c",
+      "ledger": 5388474,
+      "at": "2026-10-25T22:05:58.561Z"
+    },
+    {
+      "label": "treasury.repay",
+      "stage": "confirmed",
+      "hash": "1288dd78099789812fa8b7c4939b0b136119720b62159b80b366c2a1dd3e20df",
+      "ledger": 5388475,
+      "at": "2026-10-25T22:06:02.430Z"
+    },
+    {
+      "label": "treasury.approve_payment",
+      "stage": "confirmed",
+      "hash": "dd8679d2601cf5b8229c222c8acdb4091e0c53ce9d12541a698862663a3057be",
+      "ledger": 5388476,
+      "at": "2026-10-25T22:06:07.869Z"
+    },
+    {
+      "label": "treasury.pay",
+      "stage": "confirmed",
+      "hash": "f1c441030276af06d12c5ce1ab70e320f1516e7234c4b98e5b3b2e93d8c9c155",
+      "ledger": 5388477,
+      "at": "2026-10-25T22:06:12.502Z"
+    },
+    {
+      "label": "treasury.repay",
+      "stage": "confirmed",
+      "hash": "8eb95ab58b305c8835b034228354dba9d18039884d13b1a5d8fd18122e0c8db3",
+      "ledger": 5388479,
+      "at": "2026-10-25T22:06:23.017Z"
+    },
+    {
+      "label": "treasury.withdraw",
+      "stage": "confirmed",
+      "hash": "b2613ea5835573c8088cc44a27bbedc6ad8b21a455939fefd1fd09282ca4b9e3",
+      "ledger": 5388480,
+      "at": "2026-10-25T22:06:27.330Z"
+    }
+  ],
+  "passed": true,
+  "scenarioExecuted": true,
+  "scope": "Actual Blend pool WASM, synthetic tokens and fixture services. CLI signers, not Freighter.",
+  "contracts": {
+    "collateral": "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
+    "usd": "CCGSA2BYXOFV6XGZA5DBLJUXFO2WOB22WHW736NXRRTQFHGZDGAXR62A",
+    "usdt": "CDBB3EXMCZP2QMV7XRYHAZ6SO2NSXKLM42PCJ43SX6X2HV2AQIAPQE6A",
+    "services": "CCUBZRXBQWOWKPH77J3KYVN3RUCI2YYKXL76EZ5BQEBPSJCKMOC7ZFWO",
+    "pool": "CCDVY23TKV2KTSJBQ7JIS4XQOFKBBO7GBBCYXCYZRDYYCLR2SG2NZB6C",
+    "controller": "CAGDG2EVWH5XZRW23S24H3JRUBOJY3XS5B2R7QAVLULLXVRK54XDYM4V"
+  },
+  "wasm": {
+    "pool": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+    "controller": "d12772e9de897971734a062a466ef9527f1f1b7d0a8f25d7e1aeb2fc9d2b0585",
+    "services": "7267e252a20b2bca1e6de7977385610144884fbd4466319139aa48713b5cd61a"
+  }
+}
