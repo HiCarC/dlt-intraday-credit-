@@ -40,7 +40,27 @@ for (let i = 0; i < hashes.length; i += 4) {
     hashes.slice(i, i + 4).map(async ({ hash, expected }) => {
       const r = await server.getTransaction(hash);
       assert.equal(r.status, expected, `Receipt not confirmed: ${hash}`);
-      return { hash, ledger: r.ledger, status: r.status };
+      return {
+        hash,
+        ledger: r.ledger,
+        status: r.status,
+        ...(expected === "FAILED"
+          ? {
+              resultXdr: r.resultXdr.toXDR("base64"),
+              diagnostics: (r.diagnosticEventsXdr ?? [])
+                .map((x) =>
+                  JSON.parse(
+                    JSON.stringify(x, (_, v) =>
+                      typeof v === "bigint" ? v.toString() : v,
+                    ),
+                  ),
+                )
+                .filter((x) =>
+                  x.event?.body?.v0?.topics?.some((t) => t.symbol === "error"),
+                ),
+            }
+          : {}),
+      };
     }),
   );
   for (const r of results) {

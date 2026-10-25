@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-25T18:59:25.358Z",
+  "headSha": "c59d6098de48cd2fa4c5039ffcb6b3380454b8f9",
+  "checkRunId": 121260456236,
+  "url": "https://github.com/Ynyesto/hack-meridian-2026/actions/runs/40223676257/job/121260456236",
+  "status": "completed",
+  "conclusion": "failure",
+  "billingBlocked": true,
+  "jobStarted": false,
+  "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+  "localEquivalent": "../deployments/local-checks.json"
+}

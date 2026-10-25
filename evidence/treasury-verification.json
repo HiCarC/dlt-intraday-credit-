@@ -1,5 +1,5 @@
 {
-  "at": "2026-10-25T18:54:23.793Z",
+  "at": "2026-10-25T18:59:37.675Z",
   "network": "testnet",
   "engineeringChecksPassed": true,
   "productionEnabled": false,
@@ -272,7 +272,112 @@
     {
       "hash": "db504e0a10808eda9fa959058ddb23662d44aa70514794ee6dda52bbbdfb4cd5",
       "ledger": 5386086,
-      "status": "FAILED"
+      "status": "FAILED",
+      "resultXdr": "AAAAAAAAU6H/////AAAAAQAAAAAAAAAY/////gAAAAA=",
+      "diagnostics": [
+        {
+          "in_successful_contract_call": false,
+          "event": {
+            "ext": "v0",
+            "contract_id": "CDFBUXJB4MK35A7X7JUXLYUR7SCDVGC242DLIOZCE6V4VATVI2TYTRM4",
+            "type": "diagnostic",
+            "body": {
+              "v0": {
+                "topics": [
+                  {
+                    "symbol": "error"
+                  },
+                  {
+                    "error": {
+                      "contract": 13
+                    }
+                  }
+                ],
+                "data": {
+                  "vec": [
+                    {
+                      "string": "trustline entry is missing for account"
+                    },
+                    {
+                      "address": "GBMPFQL23YK5MDBNAJ5UVCKAUML4QZ66GLV4XUJYJNUCOG57KPU7PEBX"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "in_successful_contract_call": false,
+          "event": {
+            "ext": "v0",
+            "contract_id": "CD5VLS4PF6RRFXYQRWE7TRWWQRKFPZTSKNQWZHTWGAGNOWNLDRPI4UPU",
+            "type": "diagnostic",
+            "body": {
+              "v0": {
+                "topics": [
+                  {
+                    "symbol": "error"
+                  },
+                  {
+                    "error": {
+                      "contract": 13
+                    }
+                  }
+                ],
+                "data": {
+                  "vec": [
+                    {
+                      "string": "contract try_call failed"
+                    },
+                    {
+                      "symbol": "transfer"
+                    },
+                    {
+                      "vec": [
+                        {
+                          "address": "CD5VLS4PF6RRFXYQRWE7TRWWQRKFPZTSKNQWZHTWGAGNOWNLDRPI4UPU"
+                        },
+                        {
+                          "address": "GBMPFQL23YK5MDBNAJ5UVCKAUML4QZ66GLV4XUJYJNUCOG57KPU7PEBX"
+                        },
+                        {
+                          "i128": "1000000000"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "in_successful_contract_call": false,
+          "event": {
+            "ext": "v0",
+            "contract_id": "CD5VLS4PF6RRFXYQRWE7TRWWQRKFPZTSKNQWZHTWGAGNOWNLDRPI4UPU",
+            "type": "diagnostic",
+            "body": {
+              "v0": {
+                "topics": [
+                  {
+                    "symbol": "error"
+                  },
+                  {
+                    "error": {
+                      "contract": 11
+                    }
+                  }
+                ],
+                "data": {
+                  "string": "escalating Ok(ScErrorType::Contract) frame-exit to Err"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     {
       "hash": "b7ac6a38e079640d256d9896bad07523c4de644b7917b8d6128b12542281f064",

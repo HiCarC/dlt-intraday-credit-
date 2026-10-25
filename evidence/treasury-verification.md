@@ -20,3 +20,5 @@ The original standalone contracts and historical [recovery verification](../depl
 ## External completion items
 
 Authorized Xero account access and live provider testing; legal instrument/custody/pledge evidence; active compatible funded real-asset pools and permitted liquidation exit; production security/operations; private reviewer access, recording and customer feedback. None is fabricated. The local API/SQLite service is not publicly hosted. GitHub CI status is recorded separately because account billing can prevent jobs from starting.
+
+GitHub CI for implementation commit `c59d609` did not start because of the account billing/spending-limit block. The [provider response](treasury-ci.json) is recorded separately from the passing local checks.
