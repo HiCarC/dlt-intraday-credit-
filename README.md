@@ -25,6 +25,12 @@ The original collateral issuer remains the token's identity. Native administrati
 
 Issuer incidents retain transaction receipts and pool/position snapshots. Pooled loss attribution remains undetermined; our application does not replace Blend accounting, forgive debt or repair the pool. Native token restrictions apply to underlying movement, not a custom auction-entry allowlist. App suspension does not stop external Blend auctions or interest.
 
+## Demo scope and to be
+
+The current submission is a **localhost demo connected to Stellar testnet**. The frontend and API run locally; contract execution and transaction receipts are on testnet. Public hosting and unattended cloud upkeep are future deployment work, outside the current localhost demo scope.
+
+**To be — native Freighter validation:** complete the business and approver flows using two distinct actual Freighter accounts. This remains unverified future work and is not a completion gate for the current localhost demonstration. Existing CLI and automated wallet-adapter evidence is labelled accordingly; it does not prove native Freighter acceptance. Separate business and approver authorization remains enforced in the implemented workflow.
+
 ## Run and verify
 
 Pinned SDKs: Soroban 29.0.1 and Stellar JS 17.3.0. Use the repository pnpm version and a current compatible Rust/Node toolchain.
@@ -42,17 +48,17 @@ pnpm dev
 
 `treasury:demo all` provisions funded testnet roles, native SACs, fresh pool/controller and agent delegation, then executes both debt routes. It reads only ignored `.demo-secrets/blend-product-keys.json`. Testnet keys must never be reused for real assets.
 
-The canonical public deployment is `deployments/blend-product-testnet.json`; the native-wallet preparation script writes a separate manifest. Actors are fixed at deployment. A connected arbitrary wallet cannot impersonate the business or approver.
+The canonical testnet deployment manifest is `deployments/blend-product-testnet.json`; the native-wallet preparation script writes a separate manifest. Actors are fixed at deployment. A connected arbitrary wallet cannot impersonate the business or approver.
 
-The hosted application is under `hosting/`, using the Sites Workers/D1 wrapper. Install/build with the Sites skill helpers. D1 migrations are tracked under `hosting/drizzle/`. No business, approver, issuer or agent private key belongs on the host. Only dedicated testnet guardian/oracle-publisher secrets are permitted. Public source exports must come from committed files, excluding all local keys and databases.
+The optional future hosting application is under `hosting/`, using the Sites Workers/D1 wrapper. Install/build with the Sites skill helpers. D1 migrations are tracked under `hosting/drizzle/`. No business, approver, issuer or agent private key belongs on the host. Only dedicated testnet guardian/oracle-publisher secrets are permitted. Public source exports must come from committed files, excluding all local keys and databases.
 
 ## Evidence and release gates
 
 - `evidence/treasury-testnet-latest.json`: actual CLI-signed testnet payment/repayment flows for both synthetic debt assets.
 - `evidence/blend-product-incidents.json`: issuer-agent and guardian scenarios, with confirmed receipts and no invented borrower loss allocation.
 - Additional auction, rollback, browser and hosted/native evidence is recorded separately as completed.
-- CLI and wallet-protocol adapters are not installed Freighter proof. Full native acceptance requires distinct business and approver wallets.
+- CLI and wallet-protocol adapters are not installed Freighter proof. Validation with two distinct actual Freighter accounts is **to be**, as described above.
 
-See `docs/blend-product-status.md` for current completion gates. A created Sites project is not a deployed app. Mainnet is hard-blocked in this release. The standalone implementation and its evidence are preserved in `clean-product` and Git history; those receipts do not establish Blend acceptance.
+See `docs/blend-product-status.md` for technical verification and the broader public-deployment gates. Hosting, cloud upkeep and two-account native Freighter acceptance remain future work for this localhost submission. A created Sites project is not a deployed app. Mainnet is hard-blocked in this release. The standalone implementation and its evidence are preserved in `clean-product` and Git history; those receipts do not establish Blend acceptance.
 
 For a development UI on a different origin, set `TREASURY_ORIGIN` on the local API process to that exact UI origin; origin checks remain enabled. For example, `TREASURY_ORIGIN=http://127.0.0.1:5183 pnpm treasury:api`. The hosted Worker uses its own HTTPS origin.
