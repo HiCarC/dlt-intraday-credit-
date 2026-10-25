@@ -62,7 +62,11 @@ Connect Freighter on Stellar Testnet.</pre
     document.querySelector("#trust").onclick = async () => {
       try {
         await network();
-        const d = await fetch("/deployment.json").then((r) => r.json());
+        const d = await fetch(
+          new URLSearchParams(location.search).has("final2")
+            ? "/final2-wallet-base.json"
+            : "/deployment.json",
+        ).then((r) => r.json());
         if (d.networkPassphrase !== S.Networks.TESTNET)
           throw Error("Only testnet configuration is allowed.");
         const server = new S.rpc.Server(d.rpcUrl);

@@ -1,0 +1,10 @@
+{
+  "collateral_amount": "10000000000",
+  "collateral_loss_amount": "0",
+  "debt_amount": "4000000000",
+  "impaired": false,
+  "impaired_at": null,
+  "impairment_reason": {
+    "tag": "None"
+  }
+}

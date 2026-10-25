@@ -14,23 +14,23 @@ Show the testnet notice and fixed borrower. Deposit 1,000 MOCKRWA. Draw 800 MOCK
 
 ## 1:10–1:50 — Permission-aware liquidation
 
-Publish and accept synthetic NAV 0.85. Try the outsider: protocol approval fails. Approve it at protocol level and repeat: issuer authorization fails. Use the issuer-authorized liquidator to repay 500 MOCKUSD for 600 MOCKRWA. Show remaining debt 300, collateral 400, and health factor 1.02. These are funded demonstration accounts, not a real liquidation market. The NAV drop is a stress fixture, not an MMF forecast.
+Publish and accept synthetic NAV 0.85. Demonstrate a protocol-denied liquidator and a separate protocol-approved but issuer-denied liquidator with a trustline. Revoke the borrower while leaving the vault authorized. Through the eligible liquidator, reject minimum output 60.0000001, then repay 50 MOCKUSD for 60 MOCKRWA at minimum 60. Show remaining debt 750, collateral 940, and health factor 0.9588: the position remains liquidatable. These are funded demonstration accounts, not a real liquidation market. The NAV drop is a stress fixture, not an MMF forecast.
 
-## 1:50–2:40 — Incident and controlled exit
+## 1:50–2:40 — Incident and permanent impairment
 
-Use a separate fixture. Revoke the vault's authorization or claw back 100 collateral. Show real custody state and blocked borrowing. Admin reconciles: impairment is explicitly recorded; any missing collateral becomes recorded loss without forgiving debt. Repay the full debt, restore issuer permissions, obtain admin release approval, and withdraw the remainder as the borrower. Impairment and loss history remain. Borrowing does not resume.
+Use separate fixtures, each with collateral 1,000 and debt 400. Revoke the vault and show the failed draw leaves impairment unchanged; admin explicitly records impairment. Separately claw back 100 collateral, reject the draw, then reconcile loss 100 without changing debt; a second reconciliation must reject without another loss. Repay 50 while impaired. Restore issuer permissions and show impairment remains; no withdrawal/recovery path is exposed. Impairment and loss history remain. Borrowing does not resume.
 
-A rejected transaction rolls back. This demo has no background incident monitor. Debt-free release uses custody and permission checks, not NAV.
+A rejected transaction rolls back. This demo has no background incident monitor. Recovery is deliberately outside this demonstration.
 
 ## 2:40–3:00 — Contribution and limits
 
-“Stellar provides native issuer controls. Our contribution coordinates them with collateral custody checks, two independent liquidator gates, and explicit loss accounting plus a constrained debt-free exit. Production needs issuer and lender agreements, reliable pricing, liquidity, monitoring, audits, and a lender capital lifecycle.”
+“Stellar provides native issuer controls. Our contribution coordinates them with collateral custody checks, two independent liquidator gates, and explicit loss accounting and permanent impairment with continued repayment. Production needs issuer and lender agreements, reliable pricing, liquidity, monitoring, audits, and a lender capital lifecycle.”
 
 ## Reproduce and inspect
 
 Run `pnpm test`, `pnpm contracts:build`, `pnpm bindings`, `pnpm build`, and `pnpm demo all`. The combined demo intentionally uses independent fixtures so impairment does not mask oracle tests. Run `pnpm demo setup browser`, then the browser test with `pnpm dev` running. This uses a wallet-protocol adapter; it is not real extension evidence.
 
-Read `deployments/verification.json` first for the evidence manifest. Historical receipts are not automatically proof of the current deployed build. Fresh deployments replace fixtures; do not redeploy while recording or while a wallet transaction is pending.
+Read `docs/evidence/final2-verification.json` first for the current evidence manifest; `deployments/verification.json` is historical. Historical receipts are not automatically proof of the current deployed build. Fresh deployments replace fixtures; do not redeploy while recording or while a wallet transaction is pending.
 
 ## Private repository access
 
@@ -43,7 +43,7 @@ Keep the repository private. The owner must arrange authorized reviewer access t
 - Use the current build and capture testnet/network labels, selected fixture, role wallet, and transaction links.
 - Refresh NAV before recording; an hour-old observation blocks valued operations. Use separate fixtures for payment, freeze, clawback, and oracle failures.
 - Never display seeds, browser import screens, local secret files, or account credentials.
-- Show both independent liquidation failures and a confirmed healthy outcome.
-- Show full repayment and guarded collateral release; disclose manual incident recording.
+- Show both independent liquidation failures and successful partial liquidation; explicitly state the remaining position is still liquidatable.
+- Show continued repayment and permanent impairment; disclose manual incident recording and unresolved recovery.
 - Record a short video and verify its playback and reviewer access. A script is not a completed video.
 - Test repository access; replace draft submission fields only with real information.

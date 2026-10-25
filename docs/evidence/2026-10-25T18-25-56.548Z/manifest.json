@@ -1,0 +1,1294 @@
+{
+  "sourceRevision": "54d3cfd54ba2921e5b3d598bab120ba966f7f678",
+  "wasmSha256": {
+    "rwa_credit_line": "f7a7c19e338adb8449add9d3db5cf8436d58b821074468215b3cd231cc5415a4",
+    "mock_nav_oracle": "b1b116fffe2a9e076073e9c0ad7a13533b83347b9af8ab266f80bb24ff59d3bf"
+  },
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "interfaceVersion": "final-2",
+  "mode": "all",
+  "fixtures": [
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "a81ad7975b524e15c293690334212e8daaa3bf4026b241ad434087d3ef97d9ac",
+      "ledger": 5385835,
+      "at": "2026-10-25T18:26:03.376Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "1f4fd2603faa055da494540b4d8310f67a99adaec922aa7e5d406192b961efde",
+      "ledger": 5385836,
+      "at": "2026-10-25T18:26:07.463Z"
+    },
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "184fb92deeea95bcfc6b24ae6e8f50683965f7a2303acce4026e8c44ad4b5c63",
+      "ledger": 5385873,
+      "at": "2026-10-25T18:29:12.971Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "4bb52a2109cddaf12a70f9427da2c570696a1f6fa77faabdd6743fff65b5e937",
+      "ledger": 5385874,
+      "at": "2026-10-25T18:29:17.268Z"
+    },
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "058aa36297c28845ede9805f20663ba461574d5940913f1d5a094a5ca26600e1",
+      "ledger": 5385902,
+      "at": "2026-10-25T18:31:37.841Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "2228ab966c361442663c3064158ceb0719c226049ebb746d708733a2dc5ddf05",
+      "ledger": 5385903,
+      "at": "2026-10-25T18:31:42.873Z"
+    },
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "9a475937ee9cefd380c99bc878becfad4578022c2b2ad7c2cecfdbc187ea9327",
+      "ledger": 5385928,
+      "at": "2026-10-25T18:33:48.074Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "5d3a8ab26a7337c9558f99a2c9f2ad6c8db9e3586a3cea5d8c5f4f9c309fc89c",
+      "ledger": 5385929,
+      "at": "2026-10-25T18:33:53.740Z"
+    },
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "b8c6f431e34528e85dbd41fa73a2b2cf71905458884cdcd76271613bbce1d8c1",
+      "ledger": 5386023,
+      "at": "2026-10-25T18:41:42.620Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "d81c38e9dbc7f7d458173e55a8f4a0389740d16d70e57ca1e06f2fa77b151144",
+      "ledger": 5386024,
+      "at": "2026-10-25T18:41:48.801Z"
+    }
+  ],
+  "completed": true,
+  "actions": [
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "a81ad7975b524e15c293690334212e8daaa3bf4026b241ad434087d3ef97d9ac",
+      "ledger": 5385835,
+      "at": "2026-10-25T18:26:03.376Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "1f4fd2603faa055da494540b4d8310f67a99adaec922aa7e5d406192b961efde",
+      "ledger": 5385836,
+      "at": "2026-10-25T18:26:07.463Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "95818378447dceedad1c7699f04f3725e44de3154faf9527e8db91765239d866",
+      "ledger": 5385837,
+      "at": "2026-10-25T18:26:13.018Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "531921bd5ea0dcd33b08127886f62aa086badf0fc7c166fb47211a34a55595ee",
+      "ledger": 5385838,
+      "at": "2026-10-25T18:26:18.444Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "b089b7c212b8366a5f41ce4624bc9a1ff59477b623b7b9b2e7d4b05a1a33a1bf",
+      "ledger": 5385839,
+      "at": "2026-10-25T18:26:22.279Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "9388d9c292278fae24c7ee17e90c15c3dc00d133026f22722f17ec638f05052e",
+      "ledger": 5385840,
+      "at": "2026-10-25T18:26:27.831Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "86540a96d727feee82d79c313b008297c3951cb28e0762b47e3a0181bff4f351",
+      "ledger": 5385841,
+      "at": "2026-10-25T18:26:33.250Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "76e2bf3c0424b0ea160b38452231f1d79bab6c4a21615c34d6c15a89be72e488",
+      "ledger": 5385842,
+      "at": "2026-10-25T18:26:37.200Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "7e8b6dafc49923449dde29e4c9f7f6997236c00b1bf75e8da8c1108b3c1966ff",
+      "ledger": 5385843,
+      "at": "2026-10-25T18:26:43.275Z"
+    },
+    {
+      "label": "credit.set_supplier",
+      "stage": "confirmed",
+      "hash": "4b362ec4632191b79747a779e28b42560558165f7b08c9581c73ffcd9abe9c7e",
+      "ledger": 5385844,
+      "at": "2026-10-25T18:26:47.380Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "stage": "confirmed",
+      "hash": "de29f18b9625d92b6e6f6a4fe974ea9ac2522cf25b23f431e8953f2339106121",
+      "ledger": 5385845,
+      "at": "2026-10-25T18:26:53.365Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "stage": "confirmed",
+      "hash": "27790e4238e148ec95b6243718c024023da346ac437cbc850cd59fc3a1b6ade6",
+      "ledger": 5385846,
+      "at": "2026-10-25T18:26:57.253Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "d3c05305f0a140e9164eaf16047c68717a945cc9d5405ebc548c5f1b709561b1",
+      "ledger": 5385847,
+      "at": "2026-10-25T18:27:03.693Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "bd9457f31db9949b2d84ecfe487049c396372202d36bd1834994195fd0ccf737",
+      "ledger": 5385848,
+      "at": "2026-10-25T18:27:07.861Z"
+    },
+    {
+      "label": "credit.deposit_collateral",
+      "stage": "confirmed",
+      "hash": "16cbc184d3969703230fe70f37b3b34f978926d6d9e0cfd9d6ae4a27aa2185dc",
+      "ledger": 5385849,
+      "at": "2026-10-25T18:27:13.436Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "stage": "confirmed",
+      "hash": "f23561ec0c94be5a63c2f6ceb70295da00c9e999146db477309f5708aba47b34",
+      "ledger": 5385850,
+      "at": "2026-10-25T18:27:18.534Z"
+    },
+    {
+      "label": "full withdrawal",
+      "expectedRejection": "LtvExceeded",
+      "at": "2026-10-25T18:27:28.996Z",
+      "stage": "simulation",
+      "diagnostics": "LtvExceeded (130): HostError: Error(Contract, #130)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[error, Error(Contract, #130)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CA545U4EUZEQFYMDT6CN5SRSVG7TN4VSRLPI7VNYDRACHQNLYZM2GCNR, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: 10000000, sequence: 1, timestamp: 1792952817}\n   2: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CA545U4EUZEQFYMDT6CN5SRSVG7TN4VSRLPI7VNYDRACHQNLYZM2GCNR, latest], data:Void\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:10000000000\n   4: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU\n   5: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   6: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU\n   7: [Diagnostic Event] topics:[fn_call, CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, withdraw_collateral], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, 10000000000]\n"
+    },
+    {
+      "label": "invoice replay",
+      "expectedRejection": "InvoiceAlreadyUsed",
+      "at": "2026-10-25T18:27:41.045Z",
+      "stage": "simulation",
+      "diagnostics": "InvoiceAlreadyUsed (121): HostError: Error(Contract, #121)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[error, Error(Contract, #121)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:10000000000\n   2: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   4: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU\n   5: [Diagnostic Event] topics:[fn_call, CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, draw_to_supplier], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC, Bytes(1ec4a18b6fa5bcffe779e3dbeea773d02981b0ea3f3f591c8bc6141b339b9971), 10000000]\n"
+    },
+    {
+      "label": "healthy liquidation",
+      "expectedRejection": "NotLiquidatable",
+      "at": "2026-10-25T18:28:04.099Z",
+      "stage": "simulation",
+      "diagnostics": "NotLiquidatable (140): HostError: Error(Contract, #140)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[error, Error(Contract, #140)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CA545U4EUZEQFYMDT6CN5SRSVG7TN4VSRLPI7VNYDRACHQNLYZM2GCNR, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: 10000000, sequence: 1, timestamp: 1792952817}\n   2: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CA545U4EUZEQFYMDT6CN5SRSVG7TN4VSRLPI7VNYDRACHQNLYZM2GCNR, latest], data:Void\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:10000000000\n   4: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU\n   5: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   6: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU\n   7: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   8: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:GAFP7HRPHIEB2WBDMBDFETQLG6ZYWBPXDJQANBYL37GETKYVV3ULJK7J\n   9: [Diagnostic Event] topics:[fn_call, CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, liquidate], data:[GAFP7HRPHIEB2WBDMBDFETQLG6ZYWBPXDJQANBYL37GETKYVV3ULJK7J, GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, 500000000, 600000000]\n"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "f60910890d126fd97f2d947322d5abfd74dd8f19d490540663a7c6ed7d0cfec2",
+      "ledger": 5385861,
+      "at": "2026-10-25T18:28:12.584Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "5bf5a7f45bdcb30afecca63dbfabcc173519757ce7b8bb479d2b9c6b306f9809",
+      "ledger": 5385862,
+      "at": "2026-10-25T18:28:18.566Z"
+    },
+    {
+      "label": "protocol gate",
+      "expectedRejection": "UnauthorizedLiquidator",
+      "at": "2026-10-25T18:28:31.022Z",
+      "stage": "simulation",
+      "diagnostics": "UnauthorizedLiquidator (141): HostError: Error(Contract, #141)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[error, Error(Contract, #141)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] topics:[fn_call, CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, liquidate], data:[GDYULYR3OJTT46MD4RNIMR7HKSMHDUKMJQRZHGYACOEBWPBBX7N773SB, GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, 500000000, 600000000]\n"
+    },
+    {
+      "label": "issuer gate",
+      "expectedRejection": "IssuerUnauthorized",
+      "at": "2026-10-25T18:28:40.753Z",
+      "stage": "simulation",
+      "diagnostics": "IssuerUnauthorized (142): HostError: Error(Contract, #142)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[error, Error(Contract, #142)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:false\n   2: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:GATS7WV4FHN463OJLYFAT2JEJFMJJ4VFDCGJCG5RVZ3KDUVWINV5JBGO\n   3: [Diagnostic Event] topics:[fn_call, CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, liquidate], data:[GATS7WV4FHN463OJLYFAT2JEJFMJJ4VFDCGJCG5RVZ3KDUVWINV5JBGO, GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, 500000000, 600000000]\n"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "b8844ccbe9318b5fd8ac3ba2887e436562a8c27105dc57749a9904d40f23bbd7",
+      "ledger": 5385868,
+      "at": "2026-10-25T18:28:47.820Z"
+    },
+    {
+      "label": "minimum output",
+      "expectedRejection": "Slippage",
+      "at": "2026-10-25T18:28:58.232Z",
+      "stage": "simulation",
+      "diagnostics": "Slippage (143): HostError: Error(Contract, #143)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[error, Error(Contract, #143)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CA545U4EUZEQFYMDT6CN5SRSVG7TN4VSRLPI7VNYDRACHQNLYZM2GCNR, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: 8500000, sequence: 2, timestamp: 1792952882}\n   2: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CA545U4EUZEQFYMDT6CN5SRSVG7TN4VSRLPI7VNYDRACHQNLYZM2GCNR, latest], data:Void\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:10000000000\n   4: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU\n   5: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   6: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU\n   7: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   8: [Diagnostic Event] contract:CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:GAFP7HRPHIEB2WBDMBDFETQLG6ZYWBPXDJQANBYL37GETKYVV3ULJK7J\n   9: [Diagnostic Event] topics:[fn_call, CCOVDUE4QE4E7GJUN6G4CK3EXFNWBCWOGE2XFGXSS6V5CBDIXPT4O3MU, liquidate], data:[GAFP7HRPHIEB2WBDMBDFETQLG6ZYWBPXDJQANBYL37GETKYVV3ULJK7J, GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, 500000000, 600000001]\n"
+    },
+    {
+      "label": "credit.liquidate",
+      "stage": "confirmed",
+      "hash": "fcc3840ab8b7eed3e72009632c65848b5b6d9f7334d206314c40e3d95fa4d932",
+      "ledger": 5385871,
+      "at": "2026-10-25T18:29:02.153Z"
+    },
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "184fb92deeea95bcfc6b24ae6e8f50683965f7a2303acce4026e8c44ad4b5c63",
+      "ledger": 5385873,
+      "at": "2026-10-25T18:29:12.971Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "4bb52a2109cddaf12a70f9427da2c570696a1f6fa77faabdd6743fff65b5e937",
+      "ledger": 5385874,
+      "at": "2026-10-25T18:29:17.268Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "179ed69dcf7ea1198499698ea94c65597c33760fd23a9244d282a6fd2d5729c6",
+      "ledger": 5385875,
+      "at": "2026-10-25T18:29:22.731Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "e7b0a47d18fc58c46c749e20fbeb02a53318156f979b4024b48e037ff9258b03",
+      "ledger": 5385876,
+      "at": "2026-10-25T18:29:28.119Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "f2c864738a11a0d527523614e02822be6c5154d8914cd7a93a5017caa7abc6cc",
+      "ledger": 5385877,
+      "at": "2026-10-25T18:29:33.632Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "2a325d53837d7e17cad6960239926537e1004749424398b455887aebc09270fc",
+      "ledger": 5385878,
+      "at": "2026-10-25T18:29:37.382Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "c3e98d70c36a0f1aaf3ee713f009a9e2476ec37526167641942f77e12521b94a",
+      "ledger": 5385879,
+      "at": "2026-10-25T18:29:42.883Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "15105f726527a43acaceeea96309373c84944b010b2502f25cb7b06e71ecb36f",
+      "ledger": 5385880,
+      "at": "2026-10-25T18:29:48.766Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "4a064c2d2e7447f4491e17daca9567273a98cc79b42be318aa023319b1a5642b",
+      "ledger": 5385881,
+      "at": "2026-10-25T18:29:52.719Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "78fda80b86c92d9ffb62c3375e7464268c28a462218222603604bfe808302a0d",
+      "ledger": 5385882,
+      "at": "2026-10-25T18:29:58.640Z"
+    },
+    {
+      "label": "credit.set_supplier",
+      "stage": "confirmed",
+      "hash": "f918f9f0d27973a5e794332a9b769226bace7ca85343a74142c32e74a94fe578",
+      "ledger": 5385883,
+      "at": "2026-10-25T18:30:03.274Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "stage": "confirmed",
+      "hash": "5ce027c3f9c8d0ebff1a8a265e69f0c3293ee37c160cab47ca227cf87af939e2",
+      "ledger": 5385884,
+      "at": "2026-10-25T18:30:07.840Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "stage": "confirmed",
+      "hash": "874b10b11703b713c83942feb578035a4d75bee6312a6183ac1b51d3d6ca0a2d",
+      "ledger": 5385885,
+      "at": "2026-10-25T18:30:13.593Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "5941248f5b6813d8c13306694460a7e565f4f3ade86edabbadb133fb612c9a17",
+      "ledger": 5385886,
+      "at": "2026-10-25T18:30:18.757Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "126e0f7aba22f1e6c8ea40d6fdae494fdf56203cdfff4b7aa483e2c4d0f4fbc7",
+      "ledger": 5385887,
+      "at": "2026-10-25T18:30:23.653Z"
+    },
+    {
+      "label": "credit.deposit_collateral",
+      "stage": "confirmed",
+      "hash": "45f6121f9b8b393985390f924e9de4ec653ccebc507631b534ed9220e031fa09",
+      "ledger": 5385888,
+      "at": "2026-10-25T18:30:27.586Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "stage": "confirmed",
+      "hash": "048b9f54a65403cef7f352ac17fd0f0bde05ecedae6b546239fdec8258a9f19a",
+      "ledger": 5385889,
+      "at": "2026-10-25T18:30:33.076Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "bc2ebe2701fc943138dc5bb796ec0184497046faff1fc9fb1debee6a783ce2a9",
+      "ledger": 5385890,
+      "at": "2026-10-25T18:30:37.772Z"
+    },
+    {
+      "label": "vault freeze",
+      "expectedRejection": "VaultUnauthorized",
+      "at": "2026-10-25T18:30:48.573Z",
+      "stage": "simulation",
+      "diagnostics": "VaultUnauthorized (112): HostError: Error(Contract, #112)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CBPWOUBTWDT5YWINKMNOFTQLA3D6ZCPDLSRNLW4XHT6BTQ4TNXTPOLYJ, topics:[error, Error(Contract, #112)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:10000000000\n   2: [Diagnostic Event] contract:CBPWOUBTWDT5YWINKMNOFTQLA3D6ZCPDLSRNLW4XHT6BTQ4TNXTPOLYJ, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CBPWOUBTWDT5YWINKMNOFTQLA3D6ZCPDLSRNLW4XHT6BTQ4TNXTPOLYJ\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:false\n   4: [Diagnostic Event] contract:CBPWOUBTWDT5YWINKMNOFTQLA3D6ZCPDLSRNLW4XHT6BTQ4TNXTPOLYJ, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CBPWOUBTWDT5YWINKMNOFTQLA3D6ZCPDLSRNLW4XHT6BTQ4TNXTPOLYJ\n   5: [Diagnostic Event] topics:[fn_call, CBPWOUBTWDT5YWINKMNOFTQLA3D6ZCPDLSRNLW4XHT6BTQ4TNXTPOLYJ, draw_to_supplier], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC, Bytes(a456fabeb53e621ac3b4803f9686782790ef3cd254a3a12687710e137ecace6f), 1]\n"
+    },
+    {
+      "label": "credit.mark_impaired",
+      "stage": "confirmed",
+      "hash": "59935eb410c3370a7efebae8f3526ce1a223fb7a8184ecc2f3361d0a43127946",
+      "ledger": 5385893,
+      "at": "2026-10-25T18:30:52.783Z"
+    },
+    {
+      "label": "stored impairment",
+      "expectedRejection": "PositionImpaired",
+      "at": "2026-10-25T18:31:04.264Z",
+      "stage": "simulation",
+      "diagnostics": "PositionImpaired (111): HostError: Error(Contract, #111)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CBPWOUBTWDT5YWINKMNOFTQLA3D6ZCPDLSRNLW4XHT6BTQ4TNXTPOLYJ, topics:[error, Error(Contract, #111)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] topics:[fn_call, CBPWOUBTWDT5YWINKMNOFTQLA3D6ZCPDLSRNLW4XHT6BTQ4TNXTPOLYJ, draw_to_supplier], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC, Bytes(047220aa93f031c2b4016361c30a89f9ce0ff2f8303bd23d05adbcbb5aa92467), 1]\n"
+    },
+    {
+      "label": "credit.set_paused",
+      "stage": "confirmed",
+      "hash": "223d68565b260b340835dd3597c3dd315c022d003c0de209045c17dc9d7d21fe",
+      "ledger": 5385896,
+      "at": "2026-10-25T18:31:08.222Z"
+    },
+    {
+      "label": "oracle.set_paused",
+      "stage": "confirmed",
+      "hash": "4679da3dfbca08a8dd3f6eb41b15e8a018494ab251b8d1cb9e1a84418aa5f54e",
+      "ledger": 5385897,
+      "at": "2026-10-25T18:31:12.296Z"
+    },
+    {
+      "label": "credit.repay",
+      "stage": "confirmed",
+      "hash": "195e43d1aca95d40a2f564de249088bdf53386325200cd01279a998eb46ca8c7",
+      "ledger": 5385898,
+      "at": "2026-10-25T18:31:18.139Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "44088e52794230f13fbd0fa1ee7cb4844a9188f65870d64c102fe13699e3b991",
+      "ledger": 5385899,
+      "at": "2026-10-25T18:31:22.705Z"
+    },
+    {
+      "label": "credit.set_paused",
+      "stage": "confirmed",
+      "hash": "fa8b08830f234c9326e7bab79a6a573680d0329d2d0316f39b1af53e7fcc7b31",
+      "ledger": 5385900,
+      "at": "2026-10-25T18:31:28.234Z"
+    },
+    {
+      "label": "oracle.set_paused",
+      "stage": "confirmed",
+      "hash": "8a4b2038a6082843921ad741ed799b5308d65642a11a12f53a646592e531f319",
+      "ledger": 5385901,
+      "at": "2026-10-25T18:31:32.448Z"
+    },
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "058aa36297c28845ede9805f20663ba461574d5940913f1d5a094a5ca26600e1",
+      "ledger": 5385902,
+      "at": "2026-10-25T18:31:37.841Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "2228ab966c361442663c3064158ceb0719c226049ebb746d708733a2dc5ddf05",
+      "ledger": 5385903,
+      "at": "2026-10-25T18:31:42.873Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "774767c4cc6047101dba1ee26135f349a94146fbbdec4db44c99002e0d985be3",
+      "ledger": 5385904,
+      "at": "2026-10-25T18:31:48.198Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "9e8f8d1ce16f2b5d53a7ed02e0859c650502ffb461bce9dc8235e8a8478049f8",
+      "ledger": 5385905,
+      "at": "2026-10-25T18:31:52.870Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "1c0c517aad438a5c3390eb13eccd09671db04c61873caa613c1700afba575e27",
+      "ledger": 5385906,
+      "at": "2026-10-25T18:31:58.710Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "947072a89fc07fcc49c76c4d0aaa914ffb93af7696dfc5cfd4bcb56f3bfc99a8",
+      "ledger": 5385907,
+      "at": "2026-10-25T18:32:02.540Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "0f04932a21ac54e062c414b623224c876f1a854d84d4b0315a48d1afbe20ae66",
+      "ledger": 5385908,
+      "at": "2026-10-25T18:32:08.246Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "89823cdef1db201730585e72b5c1cb9a8d9860a0e96609a2052ee7cae9eccfe1",
+      "ledger": 5385909,
+      "at": "2026-10-25T18:32:12.381Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "39e84dee8e64960d0e7181feb0f18aa9d478c97eadef68edeba7c59e892848de",
+      "ledger": 5385910,
+      "at": "2026-10-25T18:32:17.826Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "01cd56606da829f01a8d081d7e6bedc8a6576e62eab62d8530a865d3674511c3",
+      "ledger": 5385911,
+      "at": "2026-10-25T18:32:23.720Z"
+    },
+    {
+      "label": "credit.set_supplier",
+      "stage": "confirmed",
+      "hash": "e09e59d36814ea862242429ec03ce2ca3d7c3e752d11a9134a10ea8ea8dedd4d",
+      "ledger": 5385912,
+      "at": "2026-10-25T18:32:27.703Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "stage": "confirmed",
+      "hash": "36719285762bdfb6767b326c503225e88bc5cb95ed734e2ba1f9257e250d4d7c",
+      "ledger": 5385913,
+      "at": "2026-10-25T18:32:33.331Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "stage": "confirmed",
+      "hash": "1b73f85e6348f22e52d65507c929e8da5f4ad17eedce34eed609e13296f9958f",
+      "ledger": 5385914,
+      "at": "2026-10-25T18:32:38.332Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "31d939369378ce7e243e7516807e9dae90f05d9f0d6cd0c92877360b7a47723d",
+      "ledger": 5385915,
+      "at": "2026-10-25T18:32:43.643Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "d6418a3e9a712d640ecaa2b23004153ab0264091e3dd29a3bfb62ad8a42544f5",
+      "ledger": 5385916,
+      "at": "2026-10-25T18:32:47.374Z"
+    },
+    {
+      "label": "credit.deposit_collateral",
+      "stage": "confirmed",
+      "hash": "3680dd9b538c47c8f3ababd91af9a120bf2de87c03870bc9b908b7069795881e",
+      "ledger": 5385917,
+      "at": "2026-10-25T18:32:52.852Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "stage": "confirmed",
+      "hash": "2ad6cedd660926506e8ea273865d5f67e57a03f361ce05e40ae02f29825a3b64",
+      "ledger": 5385918,
+      "at": "2026-10-25T18:32:58.499Z"
+    },
+    {
+      "label": "SAC.clawback",
+      "stage": "confirmed",
+      "hash": "444619cbab3429bdff578d2080bd84e745a7ce5df7b9d7dc72ad54c24f0ecabc",
+      "ledger": 5385919,
+      "at": "2026-10-25T18:33:02.398Z"
+    },
+    {
+      "label": "shortfall",
+      "expectedRejection": "CollateralShortfall",
+      "at": "2026-10-25T18:33:16.047Z",
+      "stage": "simulation",
+      "diagnostics": "CollateralShortfall (113): HostError: Error(Contract, #113)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CB2Y6R5L6YWVGZLGP7HR45XMEZC24AMN2FVAQMOBDXMZ3OF2CGCC7DQ6, topics:[error, Error(Contract, #113)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:9000000000\n   2: [Diagnostic Event] contract:CB2Y6R5L6YWVGZLGP7HR45XMEZC24AMN2FVAQMOBDXMZ3OF2CGCC7DQ6, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CB2Y6R5L6YWVGZLGP7HR45XMEZC24AMN2FVAQMOBDXMZ3OF2CGCC7DQ6\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   4: [Diagnostic Event] contract:CB2Y6R5L6YWVGZLGP7HR45XMEZC24AMN2FVAQMOBDXMZ3OF2CGCC7DQ6, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CB2Y6R5L6YWVGZLGP7HR45XMEZC24AMN2FVAQMOBDXMZ3OF2CGCC7DQ6\n   5: [Diagnostic Event] topics:[fn_call, CB2Y6R5L6YWVGZLGP7HR45XMEZC24AMN2FVAQMOBDXMZ3OF2CGCC7DQ6, draw_to_supplier], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC, Bytes(bc45f9b457c81d7b74dbd83348e2688b1b975b497665452c81cedfa2a53b85fc), 1]\n"
+    },
+    {
+      "label": "credit.reconcile_collateral",
+      "stage": "confirmed",
+      "hash": "7bd0c22ece7cd148016bcfcfa5981fb74c0b3f389fd64f246faf035f1fb0ae6a",
+      "ledger": 5385923,
+      "at": "2026-10-25T18:33:23.262Z"
+    },
+    {
+      "label": "no second loss",
+      "expectedRejection": "NoCollateralShortfall",
+      "at": "2026-10-25T18:33:32.445Z",
+      "stage": "simulation",
+      "diagnostics": "NoCollateralShortfall (115): HostError: Error(Contract, #115)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CB2Y6R5L6YWVGZLGP7HR45XMEZC24AMN2FVAQMOBDXMZ3OF2CGCC7DQ6, topics:[error, Error(Contract, #115)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:9000000000\n   2: [Diagnostic Event] contract:CB2Y6R5L6YWVGZLGP7HR45XMEZC24AMN2FVAQMOBDXMZ3OF2CGCC7DQ6, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CB2Y6R5L6YWVGZLGP7HR45XMEZC24AMN2FVAQMOBDXMZ3OF2CGCC7DQ6\n   3: [Diagnostic Event] topics:[fn_call, CB2Y6R5L6YWVGZLGP7HR45XMEZC24AMN2FVAQMOBDXMZ3OF2CGCC7DQ6, reconcile_collateral], data:Void\n"
+    },
+    {
+      "label": "credit.repay",
+      "stage": "confirmed",
+      "hash": "2f2c8d7a037839cda366dfe12468028d56476f434df8163eca4241bcf8915a3f",
+      "ledger": 5385926,
+      "at": "2026-10-25T18:33:38.044Z"
+    },
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "9a475937ee9cefd380c99bc878becfad4578022c2b2ad7c2cecfdbc187ea9327",
+      "ledger": 5385928,
+      "at": "2026-10-25T18:33:48.074Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "5d3a8ab26a7337c9558f99a2c9f2ad6c8db9e3586a3cea5d8c5f4f9c309fc89c",
+      "ledger": 5385929,
+      "at": "2026-10-25T18:33:53.740Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "b8572b2d92831ee59aa2bb2322891e659febd70433512beba7383ecca82e41a4",
+      "ledger": 5385930,
+      "at": "2026-10-25T18:33:57.466Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "98e7f16d721d5f51fd9e361079d00bec8e23763a4ade44236fcfea340415cb66",
+      "ledger": 5385931,
+      "at": "2026-10-25T18:34:02.978Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "beca5d813883408c6769d9f9effdeed9961425fc0bf0ce5680e7b9d2e2360497",
+      "ledger": 5385932,
+      "at": "2026-10-25T18:34:07.535Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "a44b9d7d174720f190e9bd9aa9b44a68d082e2e0794e4fb8dfd155cfedef7f96",
+      "ledger": 5385933,
+      "at": "2026-10-25T18:34:13.331Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "536013ae708555d5eddc3298abdd357fec96e005553f9c98041b7a9f20c913f2",
+      "ledger": 5385934,
+      "at": "2026-10-25T18:34:17.201Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "198c3145e022d97777ca0311dcbd2d8e1e1ac8c8a30068984b1cfe8893fa876d",
+      "ledger": 5385935,
+      "at": "2026-10-25T18:34:22.684Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "5ae35636c3fe964b51593587851b2ffee9001f393f06787949c826b86da84f03",
+      "ledger": 5385936,
+      "at": "2026-10-25T18:34:28.498Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "f44e82b9b8775814cd146900bad26e1a7c8c5957c5feae8bcac1b67c4c8b7850",
+      "ledger": 5385937,
+      "at": "2026-10-25T18:34:33.721Z"
+    },
+    {
+      "label": "credit.set_supplier",
+      "stage": "confirmed",
+      "hash": "74da9d566d84f981f2fd51fa56f22d513d83f2b1f26da9014a51cce4555727f4",
+      "ledger": 5385938,
+      "at": "2026-10-25T18:34:37.713Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "stage": "confirmed",
+      "hash": "4fb501b019c068163a655b3f63b695ef34bd2ef4314bd329c6b74d54530c93ad",
+      "ledger": 5385939,
+      "at": "2026-10-25T18:34:43.106Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "stage": "confirmed",
+      "hash": "b718918e442699fd129b75e69950d86e9d313618940e28cd6df825fa2425a705",
+      "ledger": 5385940,
+      "at": "2026-10-25T18:34:47.172Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "133ba2212c16f4a5b608f9ec9fea304bb078ecd0c310699de5d39b1200ee9e9f",
+      "ledger": 5385941,
+      "at": "2026-10-25T18:34:53.289Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "9edad8b97ecc2d9b328582dcb10d02a004e4368ee20a693d53c967af6832263d",
+      "ledger": 5385942,
+      "at": "2026-10-25T18:34:57.163Z"
+    },
+    {
+      "label": "credit.deposit_collateral",
+      "stage": "confirmed",
+      "hash": "106a60e28a18a573b59c29b2f2a191b70d74b959521a1513f1c30056d79497c7",
+      "ledger": 5385943,
+      "at": "2026-10-25T18:35:02.498Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "stage": "confirmed",
+      "hash": "1972acbd97e602f38d5ec78fbe61a8044825a4847e0bc3578bd196882a699e2a",
+      "ledger": 5385944,
+      "at": "2026-10-25T18:35:08.269Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "f2c6a28836f7a1853d03acfaf88919af4bbd46a39d108f5bbbc8b976d9e769b2",
+      "ledger": 5385945,
+      "at": "2026-10-25T18:35:13.112Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "ff135220e4bb5d7353d636eea564e6a9ac77f47f5e1e3f4f6273f0f9bb8b9432",
+      "ledger": 5385946,
+      "at": "2026-10-25T18:35:17.272Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "38170e8945aabf5504334d12758b429d33f28c64919253a68f499e2b3ae27df5",
+      "ledger": 5385947,
+      "at": "2026-10-25T18:35:23.628Z"
+    },
+    {
+      "label": "stale",
+      "expectedRejection": "NavStale",
+      "at": "2026-10-25T18:35:32.580Z",
+      "stage": "simulation",
+      "diagnostics": "NavStale (166): HostError: Error(Contract, #166)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #166)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: 10000000, sequence: 3, timestamp: 1792949317}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:10000000000\n   4: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   5: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   6: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   7: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, draw_to_supplier], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC, Bytes(8b43bfbc04e91e9d06f838436d897912d8be63195ebdd243c51a3bcfd174112e), 1]\n"
+    },
+    {
+      "label": "stale acceptance",
+      "expectedRejection": "NavStale",
+      "at": "2026-10-25T18:35:41.692Z",
+      "stage": "simulation",
+      "diagnostics": "NavStale (166): HostError: Error(Contract, #166)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #166)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: 10000000, sequence: 3, timestamp: 1792949317}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, accept_nav], data:Void\n"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "e04545c5b9b991ece9a55df6c8fcfd63b544559d5292fd7195f753650b7f58e9",
+      "ledger": 5385952,
+      "at": "2026-10-25T18:35:48.315Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "72199a02c2469a933d2ebcdc6cc53cda9c48781c2096cf53e4d31d684b5b75b3",
+      "ledger": 5385953,
+      "at": "2026-10-25T18:35:52.216Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "stage": "confirmed",
+      "hash": "70cdb5d7b788172432b0356d3dba67c2e336d5707f7ec0ed97d3581899548006",
+      "ledger": 5385954,
+      "at": "2026-10-25T18:35:57.974Z"
+    },
+    {
+      "label": "credit.repay",
+      "stage": "confirmed",
+      "hash": "bf62c7b674718dff5c41863c623c6dc8ef95d7558b73d072eaf009a7e75267d2",
+      "ledger": 5385955,
+      "at": "2026-10-25T18:36:03.899Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "e2ff27c132f57a57e8c332b6b89244fdf3e70a754752d398a05908387ec231cb",
+      "ledger": 5385956,
+      "at": "2026-10-25T18:36:07.599Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "61e8253815a96a4a8f8b04e7be8eb1116088af9d78ebdc4ad829638dde80ccd4",
+      "ledger": 5385957,
+      "at": "2026-10-25T18:36:12.282Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "06381336fa29176cf78a67b2d53afab349437a379b0eaa1c1d04bd6bc63ac8eb",
+      "ledger": 5385958,
+      "at": "2026-10-25T18:36:18.486Z"
+    },
+    {
+      "label": "deviation",
+      "expectedRejection": "NavDeviation",
+      "at": "2026-10-25T18:36:29.824Z",
+      "stage": "simulation",
+      "diagnostics": "NavDeviation (168): HostError: Error(Contract, #168)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #168)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: 13000000, sequence: 6, timestamp: 1792953372}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:10000000000\n   4: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   5: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   6: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   7: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, draw_to_supplier], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC, Bytes(9603ca81eab99a2f672a2621d42d784f25270f8bcfc5aa057ec1761e74b6f70d), 1]\n"
+    },
+    {
+      "label": "deviation acceptance",
+      "expectedRejection": "NavDeviation",
+      "at": "2026-10-25T18:36:39.745Z",
+      "stage": "simulation",
+      "diagnostics": "NavDeviation (168): HostError: Error(Contract, #168)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #168)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: 13000000, sequence: 6, timestamp: 1792953372}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, accept_nav], data:Void\n"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "ba6ce66609b98b1527b8bd4af12032f6cc2700f671a913786f90d29ff28af905",
+      "ledger": 5385964,
+      "at": "2026-10-25T18:36:47.558Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "c721fd070de4c7f603db195b5d8822580b580a535d03b8f1fc30fdaaa1261bd4",
+      "ledger": 5385965,
+      "at": "2026-10-25T18:36:53.251Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "stage": "confirmed",
+      "hash": "f57c472147c0f7f9f8666b92c3d11b6b3e1e6551a54b4444b362019af56bf5e6",
+      "ledger": 5385966,
+      "at": "2026-10-25T18:36:58.792Z"
+    },
+    {
+      "label": "credit.repay",
+      "stage": "confirmed",
+      "hash": "282dfd0031eff697e0e43bf78e97cf80c0493d59caa58b032adb6e48ad3e9e2e",
+      "ledger": 5385967,
+      "at": "2026-10-25T18:37:03.514Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "14f25b30f27dcd403d5eb4233693cd0afd307535bf13a34c7388861c6faeeabe",
+      "ledger": 5385968,
+      "at": "2026-10-25T18:37:07.940Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "134d68722cf1f8b0fe9721b6b3cc1ba594a98557085ca9dfddd9c1eeb8e26087",
+      "ledger": 5385969,
+      "at": "2026-10-25T18:37:13.299Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "ecb9c9c513eaceedbab282cfeb0a4a04fda08369600638eb916c8ad7d3b6e83c",
+      "ledger": 5385970,
+      "at": "2026-10-25T18:37:17.873Z"
+    },
+    {
+      "label": "future",
+      "expectedRejection": "NavFuture",
+      "at": "2026-10-25T18:37:26.513Z",
+      "stage": "simulation",
+      "diagnostics": "NavFuture (165): HostError: Error(Contract, #165)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #165)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: 10000000, sequence: 9, timestamp: 1792957032}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:10000000000\n   4: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   5: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   6: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   7: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, draw_to_supplier], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC, Bytes(152f89c1d19f46aa076058bc27524a01e7369d402434b9b8b9e3c4a5d83015b3), 1]\n"
+    },
+    {
+      "label": "future acceptance",
+      "expectedRejection": "NavFuture",
+      "at": "2026-10-25T18:37:35.436Z",
+      "stage": "simulation",
+      "diagnostics": "NavFuture (165): HostError: Error(Contract, #165)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #165)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: 10000000, sequence: 9, timestamp: 1792957032}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, accept_nav], data:Void\n"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "09a72c8a3246b02b98bea2a0f2baa668e17f82f5dfa0eead9961241986e94a8d",
+      "ledger": 5385974,
+      "at": "2026-10-25T18:37:37.958Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "47d32068727e6aa5b8d80da21db5cbf6618c1a02e6e625a82c3488aaa30b41b4",
+      "ledger": 5385975,
+      "at": "2026-10-25T18:37:43.441Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "stage": "confirmed",
+      "hash": "5971bf99a637aaa499eb36d984d6ca72c15cfbcc0a8c8b7d6e6ae74e6f62b37e",
+      "ledger": 5385976,
+      "at": "2026-10-25T18:37:47.741Z"
+    },
+    {
+      "label": "credit.repay",
+      "stage": "confirmed",
+      "hash": "e227181385e8ee1cd90117d26e7011b422f6b3b221296304a75e7291534432b9",
+      "ledger": 5385977,
+      "at": "2026-10-25T18:37:53.514Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "7b7c1cb3a38869f80e6c815fa030fa447a946ea10fa82d3bba2e90cfe65a1095",
+      "ledger": 5385978,
+      "at": "2026-10-25T18:37:57.774Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "61025174aa11e7e06cff8f612703f9ccda63cc59f29711f3bfa88c602ffcce2d",
+      "ledger": 5385979,
+      "at": "2026-10-25T18:38:03.284Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "d7b0d11ee9841c12885901c4f1a6ed76d9531cbdb09ca8a08c9fa99c6ccfb16c",
+      "ledger": 5385980,
+      "at": "2026-10-25T18:38:07.780Z"
+    },
+    {
+      "label": "zero",
+      "expectedRejection": "InvalidNav",
+      "at": "2026-10-25T18:38:17.723Z",
+      "stage": "simulation",
+      "diagnostics": "InvalidNav (163): HostError: Error(Contract, #163)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #163)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: 0, sequence: 12, timestamp: 1792953482}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:10000000000\n   4: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   5: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   6: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   7: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, draw_to_supplier], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC, Bytes(16b0dde51fe36b5668ecc70de10a434c55e8fbaa3ab3c771fec09fd50be338f2), 1]\n"
+    },
+    {
+      "label": "zero acceptance",
+      "expectedRejection": "InvalidNav",
+      "at": "2026-10-25T18:38:27.023Z",
+      "stage": "simulation",
+      "diagnostics": "InvalidNav (163): HostError: Error(Contract, #163)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #163)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: 0, sequence: 12, timestamp: 1792953482}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, accept_nav], data:Void\n"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "2de0edd698634e1a8c38e3c160c9f54034f8f04b9c96ecb2e76624bcea466a63",
+      "ledger": 5385985,
+      "at": "2026-10-25T18:38:33.462Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "2884b3a6a2415b18448507199b5793da0195ae719538a2d29eef88361a9ba4c4",
+      "ledger": 5385986,
+      "at": "2026-10-25T18:38:37.599Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "stage": "confirmed",
+      "hash": "40e9b3d6a6895b9983ec919bc91283d233c6c1778e814d53cd0fd294d6513f80",
+      "ledger": 5385987,
+      "at": "2026-10-25T18:38:42.215Z"
+    },
+    {
+      "label": "credit.repay",
+      "stage": "confirmed",
+      "hash": "58531c4461f51a3d37caa3945b95411f51c74bad34c89ec85b08a82160a65693",
+      "ledger": 5385988,
+      "at": "2026-10-25T18:38:47.693Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "3078d62afb28783a43fab5daafdc81c79b70bdcfa7c12c347c228f5585163828",
+      "ledger": 5385989,
+      "at": "2026-10-25T18:38:53.724Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "a35bcbf596625c0a87f43b7a66a0710470bcd4e2d7e2075f91f00108ba3d877b",
+      "ledger": 5385990,
+      "at": "2026-10-25T18:38:57.661Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "6cf7dc50232f735b43a80529e80d3e5765950cb382cc338484daf019ed1963d4",
+      "ledger": 5385991,
+      "at": "2026-10-25T18:39:03.483Z"
+    },
+    {
+      "label": "negative",
+      "expectedRejection": "InvalidNav",
+      "at": "2026-10-25T18:39:13.132Z",
+      "stage": "simulation",
+      "diagnostics": "InvalidNav (163): HostError: Error(Contract, #163)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #163)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: -1, sequence: 15, timestamp: 1792953537}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:10000000000\n   4: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   5: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   6: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   7: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, draw_to_supplier], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC, Bytes(1a8d439ec6b9ce48dbfa3dbf4bca960a44b786b2f8539303e629abfd84ea9fa7), 1]\n"
+    },
+    {
+      "label": "negative acceptance",
+      "expectedRejection": "InvalidNav",
+      "at": "2026-10-25T18:39:23.450Z",
+      "stage": "simulation",
+      "diagnostics": "InvalidNav (163): HostError: Error(Contract, #163)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #163)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: -1, sequence: 15, timestamp: 1792953537}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, accept_nav], data:Void\n"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "7b9ed4bad04e82c12f629e87e3d0df3258d7cbafb6efebf8e57c0d3aebd713e9",
+      "ledger": 5385996,
+      "at": "2026-10-25T18:39:27.843Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "0bed604282921248d04f6a11f13faf73b18f7e1b3d379a6161a267f1ec00a6f0",
+      "ledger": 5385997,
+      "at": "2026-10-25T18:39:33.333Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "stage": "confirmed",
+      "hash": "8bec247011320cb631c5989bcd69d838ef200e302a8cec7f108fc81cfa159dda",
+      "ledger": 5385998,
+      "at": "2026-10-25T18:39:37.554Z"
+    },
+    {
+      "label": "credit.repay",
+      "stage": "confirmed",
+      "hash": "401dbfe1b42a568b081ee688b15134918ed5916492394a68e4f5a99d369c74d5",
+      "ledger": 5385999,
+      "at": "2026-10-25T18:39:43.196Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "a588c4d11840de054f6979b9c336782954a08eed364dc269a4328f6305083a93",
+      "ledger": 5386000,
+      "at": "2026-10-25T18:39:47.779Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "5e8d26726b07cb0d6ec866aca148f8c1197748515d235d3f26bbd0dae80e3a9e",
+      "ledger": 5386001,
+      "at": "2026-10-25T18:39:53.364Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "812208b7916e71bafc06305cd4050eb18ee69438326c0ef4b9e4cbc49c7ba539",
+      "ledger": 5386002,
+      "at": "2026-10-25T18:39:57.795Z"
+    },
+    {
+      "label": "oracle.set_paused",
+      "stage": "confirmed",
+      "hash": "94de8270e0612395630d3049c87d4e0aaa1913c7881152c5cf69453161f391a4",
+      "ledger": 5386003,
+      "at": "2026-10-25T18:40:03.565Z"
+    },
+    {
+      "label": "pause",
+      "expectedRejection": "OraclePaused",
+      "at": "2026-10-25T18:40:18.333Z",
+      "stage": "simulation",
+      "diagnostics": "OraclePaused (162): HostError: Error(Contract, #162)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #162)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: true, price: 10000000, sequence: 18, timestamp: 1792953592}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:10000000000\n   4: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   5: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   6: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   7: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, draw_to_supplier], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC, Bytes(2f31742d1dda882600599683fa9ef55c2a13af37fc7d1d11ab5f291425ec75f3), 1]\n"
+    },
+    {
+      "label": "pause acceptance",
+      "expectedRejection": "OraclePaused",
+      "at": "2026-10-25T18:40:34.536Z",
+      "stage": "simulation",
+      "diagnostics": "OraclePaused (162): HostError: Error(Contract, #162)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #162)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: true, price: 10000000, sequence: 18, timestamp: 1792953592}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, accept_nav], data:Void\n"
+    },
+    {
+      "label": "oracle.set_paused",
+      "stage": "confirmed",
+      "hash": "21d4604d1a28588149c6e0328557b076d47a1cdc13805115f0e7063eb28c7cdd",
+      "ledger": 5386010,
+      "at": "2026-10-25T18:40:38.763Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "30a968215d0f58a46909f3e4f4a1df9308e7224ac1a558eb7db07934f8e293df",
+      "ledger": 5386011,
+      "at": "2026-10-25T18:40:43.365Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "beadad3442234d8981493c61b261850741eacfe8511fc133a12129c9550f7c5f",
+      "ledger": 5386012,
+      "at": "2026-10-25T18:40:47.572Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "stage": "confirmed",
+      "hash": "b7a859ccda515d118d725a4dde4f3414c60b16eff703cf7531a827a3dc3cdd0d",
+      "ledger": 5386013,
+      "at": "2026-10-25T18:40:53.515Z"
+    },
+    {
+      "label": "credit.repay",
+      "stage": "confirmed",
+      "hash": "6f56b24f623ad258a42a22bf37ba9045cb2d060bb7c04ee99cddb85b8b737de2",
+      "ledger": 5386014,
+      "at": "2026-10-25T18:40:57.904Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "fb437010c465dfa358a14d593da0c6b41dfef6ae34d6d335f70572768c8dd45e",
+      "ledger": 5386015,
+      "at": "2026-10-25T18:41:03.702Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "eb437a71a6678f0c967a8b2bdaf9b0dcecd20f7c761744a77de0833def575d3d",
+      "ledger": 5386016,
+      "at": "2026-10-25T18:41:07.489Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "15905d3174ed3d13ec35ad16edf8ed0cf349063a027831ca41f0aa3537b0db2b",
+      "ledger": 5386017,
+      "at": "2026-10-25T18:41:13.309Z"
+    },
+    {
+      "label": "unaccepted",
+      "expectedRejection": "NavUnaccepted",
+      "at": "2026-10-25T18:41:25.208Z",
+      "stage": "simulation",
+      "diagnostics": "NavUnaccepted (169): HostError: Error(Contract, #169)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[error, Error(Contract, #169)], data:\"escalating Ok(ScErrorType::Contract) frame-exit to Err\"\n   1: [Diagnostic Event] contract:CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, topics:[fn_return, latest], data:{decimals: 7, paused: false, price: 10100000, sequence: 21, timestamp: 1792953667}\n   2: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CATDIU53AJR7H33H362ASK3BSMG2Q7XJ2YFDUJW3UL52JZUSPKBD7MHC, latest], data:Void\n   3: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, balance], data:10000000000\n   4: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, balance], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   5: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[fn_return, authorized], data:true\n   6: [Diagnostic Event] contract:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, authorized], data:CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2\n   7: [Diagnostic Event] topics:[fn_call, CDY7XKHMHXVOHDWVAHOKC5QRROW6CKHPUUE3WPRY35ZS4RA3X55SKPS2, draw_to_supplier], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC, Bytes(036c001feeac43f67c3d5374399e9134e609bfaef34a58d2a228ceaa2cc42787), 1]\n"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "7bbadfdb137f65e6f016602c061f90fb29f8131a56c9be49cf78ccd4c101a9a9",
+      "ledger": 5386020,
+      "at": "2026-10-25T18:41:27.491Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "stage": "confirmed",
+      "hash": "dc9a7088f4649bf538aef5feb3f91d739cdce096b2203731e80dce91d9511539",
+      "ledger": 5386021,
+      "at": "2026-10-25T18:41:33.367Z"
+    },
+    {
+      "label": "credit.repay",
+      "stage": "confirmed",
+      "hash": "0bd8a438cc1830dfa8819c20bdbe9c0fefce6d6117da4d5dfa1099cc727f21d2",
+      "ledger": 5386022,
+      "at": "2026-10-25T18:41:37.208Z"
+    },
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "b8c6f431e34528e85dbd41fa73a2b2cf71905458884cdcd76271613bbce1d8c1",
+      "ledger": 5386023,
+      "at": "2026-10-25T18:41:42.620Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "d81c38e9dbc7f7d458173e55a8f4a0389740d16d70e57ca1e06f2fa77b151144",
+      "ledger": 5386024,
+      "at": "2026-10-25T18:41:48.801Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "f0398e937e7dca4e529dbeb9b5cb07ed3231a41767329e06417344221a77d528",
+      "ledger": 5386025,
+      "at": "2026-10-25T18:41:52.716Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "073cd08c6d9d4c51535b2e8a20b248ab529467117bf3f719a4ddda28814518b0",
+      "ledger": 5386026,
+      "at": "2026-10-25T18:41:58.101Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "429f48dc5ed0ad419eceb0f1fe76b164f6b6557348284abf1c21ade430a6d9bc",
+      "ledger": 5386027,
+      "at": "2026-10-25T18:42:03.799Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "a4e84e0c19f90646f789ca827162811d8327bf579795bb79cf65d73d7f066adb",
+      "ledger": 5386028,
+      "at": "2026-10-25T18:42:08.164Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "60309c4e9adb47e65437af9bac2af5cde09db6ea063bdd5c701b571e855c27fb",
+      "ledger": 5386029,
+      "at": "2026-10-25T18:42:13.532Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "c6353d5500d16008f874a09a95d3b5a5bdfdde701e64e1b7facacdd5c5ef094b",
+      "ledger": 5386030,
+      "at": "2026-10-25T18:42:17.794Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "17d44f133b9c42f216780be65096215aecc08b020023de18f71ac9e8f6b7cbd9",
+      "ledger": 5386031,
+      "at": "2026-10-25T18:42:23.424Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "6a2cdb0a2092dd0fc5db6e5ea5b80ba9b0bd62f596558473250977b1fe86dfaf",
+      "ledger": 5386032,
+      "at": "2026-10-25T18:42:27.481Z"
+    },
+    {
+      "label": "credit.set_supplier",
+      "stage": "confirmed",
+      "hash": "3b0d51e37636df8d6334e3072c6e09e43289da806df87384220deb36e0c9cae7",
+      "ledger": 5386033,
+      "at": "2026-10-25T18:42:33.015Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "stage": "confirmed",
+      "hash": "3c68f40d562e132b631e82cdd7489b3e6ba4d9101235badcec879a66b0956d3d",
+      "ledger": 5386034,
+      "at": "2026-10-25T18:42:38.616Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "stage": "confirmed",
+      "hash": "5bdf730df2b864abbc1e5c5d7995dbbef61a17e46bb01d7657814cfa3793f511",
+      "ledger": 5386035,
+      "at": "2026-10-25T18:42:42.430Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "69c50955ba29101eeb0561c01f67284895cf45fcead21e933145c8f03ed82b40",
+      "ledger": 5386036,
+      "at": "2026-10-25T18:42:47.285Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "74155690157d068a2c4e7db33796cd555fd969d2d11bfc981bebe44956a4f9da",
+      "ledger": 5386037,
+      "at": "2026-10-25T18:42:52.849Z"
+    }
+  ],
+  "tools": {
+    "rustc": "rustc 1.96.1 (31fca3adb 2026-06-26)",
+    "stellar": "stellar 27.0.0 (5a7c5fe76530bf4248477ac812fc757146b98cc4)\nstellar-xdr 27.0.0 (5262803470be965e42f80023d12fba12808c774a)\nxdr (68fa1ac55692f68ad2a2ca549d0a283273554439)",
+    "node": "v26.4.0",
+    "pnpm": "10.34.3"
+  },
+  "actors": {
+    "admin": "GC44OG6BJMKXZCWNMH7IZZMA2RF4UFPL7FJTBMEGYZ3R74Z5KPK7ESAQ",
+    "borrower": "GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG",
+    "supplier": "GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC",
+    "liquidator": "GAFP7HRPHIEB2WBDMBDFETQLG6ZYWBPXDJQANBYL37GETKYVV3ULJK7J",
+    "outsider": "GDYULYR3OJTT46MD4RNIMR7HKSMHDUKMJQRZHGYACOEBWPBBX7N773SB",
+    "issuerDenied": "GATS7WV4FHN463OJLYFAT2JEJFMJJ4VFDCGJCG5RVZ3KDUVWINV5JBGO",
+    "rwaIssuer": "GAAWIC5XL5DK2KUATC3XVBLBKD4GOGDS7ICLW4TSKU36S6AYAYLHSWNA",
+    "usdIssuer": "GB2IEBXZVDW4MLNWBSTIEGVQX4UO2DZJUCMYG4G6XGTNJYCF3A37SAIZ"
+  },
+  "sourceDirty": true,
+  "metadataNote": "Tool versions/actors consolidated from the same implementation session WP0 manifest; transaction outcomes unchanged."
+}

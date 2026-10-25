@@ -3,43 +3,54 @@ use soroban_sdk::{contractclient, contracterror, contracttype, Address, Env};
 
 pub const SCALE: i128 = 10_000_000;
 pub const BPS: i128 = 10_000;
-pub const TTL_THRESHOLD: u32 = 10_000;
-pub const TTL_EXTEND: u32 = 100_000;
+pub const TTL_THRESHOLD: u32 = 518_400;
+pub const TTL_EXTEND: u32 = 1_555_200;
 
 #[contracterror]
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
 #[repr(u32)]
-pub enum Error {
-    Unauthorized = 1,
-    InvalidConfig = 2,
-    InvalidAmount = 3,
-    InvalidAddress = 4,
-    ContractPaused = 5,
-    PositionImpaired = 6,
-    InvoiceAlreadyUsed = 7,
-    InsufficientCollateral = 8,
-    ExceedsMaxLtv = 9,
-    InsufficientLiquidity = 10,
-    InsufficientDebt = 11,
-    UnauthorizedLiquidator = 12,
-    PositionHealthy = 13,
-    NavUnavailable = 14,
-    NavStale = 15,
-    NavInvalid = 16,
-    NavDeviationTooLarge = 17,
-    ArithmeticOverflow = 18,
-    BorrowerNotApproved = 19,
-    SupplierNotApproved = 20,
-    IssuerUnauthorized = 21,
-    CollateralShortfall = 22,
-    NavFuture = 23,
-    NavNotAccepted = 24,
-    NavTimestampRegression = 25,
-    TokenInvocationFailed = 26,
-    NavPaused = 27,
-    OutstandingDebt = 28,
-    ReleaseNotApproved = 29,
-    PositionNotImpaired = 30,
+pub enum CreditError {
+    InvalidConfig = 100,
+    BorrowerMismatch = 101,
+    InvalidRole = 102,
+    InvalidAmount = 103,
+    Overflow = 104,
+    StateUnavailable = 105,
+    Paused = 110,
+    PositionImpaired = 111,
+    VaultUnauthorized = 112,
+    CollateralShortfall = 113,
+    TokenInvocationFailed = 114,
+    NoCollateralShortfall = 115,
+    SupplierNotApproved = 120,
+    InvoiceAlreadyUsed = 121,
+    InsufficientLiquidity = 122,
+    InsufficientCollateral = 123,
+    InsufficientDebt = 124,
+    LtvExceeded = 130,
+    NotLiquidatable = 140,
+    UnauthorizedLiquidator = 141,
+    IssuerUnauthorized = 142,
+    Slippage = 143,
+    NoNav = 160,
+    OracleUnavailable = 161,
+    OraclePaused = 162,
+    InvalidNav = 163,
+    NavDecimalsMismatch = 164,
+    NavFuture = 165,
+    NavStale = 166,
+    NavRegressed = 167,
+    NavDeviation = 168,
+    NavUnaccepted = 169,
+}
+pub type Error = CreditError;
+
+#[contracterror]
+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+#[repr(u32)]
+pub enum OracleError {
+    NoObservation = 200,
+    Overflow = 201,
 }
 
 #[contracttype]
@@ -54,7 +65,7 @@ pub struct OracleObservation {
 
 #[contractclient(name = "OracleClient")]
 pub trait OracleInterface {
-    fn latest(e: Env) -> Result<OracleObservation, Error>;
+    fn latest(e: Env) -> Result<OracleObservation, OracleError>;
 }
 
 #[contracttype]
@@ -65,7 +76,6 @@ pub struct RiskConfig {
     pub liquidation_bonus_bps: u32,
     pub nav_max_age_seconds: u64,
     pub nav_max_deviation_bps: u32,
-    pub nav_decimals: u32,
     pub initial_nav_anchor: i128,
 }
 impl Default for RiskConfig {
@@ -76,7 +86,6 @@ impl Default for RiskConfig {
             liquidation_bonus_bps: 200,
             nav_max_age_seconds: 3600,
             nav_max_deviation_bps: 2000,
-            nav_decimals: 7,
             initial_nav_anchor: SCALE,
         }
     }
@@ -84,7 +93,7 @@ impl Default for RiskConfig {
 
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct Config {
+pub struct CreditConfig {
     pub admin: Address,
     pub borrower: Address,
     pub collateral_asset: Address,
@@ -93,8 +102,8 @@ pub struct Config {
     pub debt_issuer: Address,
     pub oracle: Address,
     pub risk: RiskConfig,
-    pub paused: bool,
 }
+pub type Config = CreditConfig;
 
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -132,29 +141,27 @@ impl Default for Position {
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CustodyStatus {
-    pub recorded: i128,
-    pub actual: i128,
-    pub authorized: bool,
-    pub shortfall: i128,
+    pub recorded_collateral: i128,
+    pub actual_collateral: Option<i128>,
+    pub vault_authorized: Option<bool>,
+    pub issue: Option<u32>,
 }
-
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct LiquidatorStatus {
     pub protocol_approved: bool,
-    pub issuer_authorized: bool,
+    pub issuer_authorized: Option<bool>,
+    pub issue: Option<u32>,
 }
-
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct NavStatus {
-    pub accepted: ObservationState,
     pub latest: ObservationState,
-    pub error: Option<u32>,
+    pub accepted: ObservationState,
+    pub issue: Option<u32>,
 }
 
-// Explicit optional wrapper avoids the SDK host XDR conversion limitation for
-// Option<user-defined types> nested inside a contract struct.
+// SDK 29.0.1 requires an explicit optional wrapper for nested custom values.
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ObservationState {

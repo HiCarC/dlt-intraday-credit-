@@ -4,6 +4,8 @@ import { createRoot } from "react-dom/client";
 import * as S from "@stellar/stellar-sdk";
 import {
   connect,
+  ledgerTimestamp,
+  readScenarioResults,
   debtLiquidity,
   transactionStatus,
   read,
@@ -34,6 +36,7 @@ function App() {
   const [lastRefresh, setLastRefresh] = useState("");
   const [pending, setPending] = useState(false);
   const [d, setD] = useState<Deployment>();
+  const [scenarioResults, setScenarioResults] = useState<any[]>([]);
   const [loadError, setLoadError] = useState("");
   const [screen, setScreen] = useState<Screen>("Treasury");
   const [wallet, setWallet] = useState(""),
@@ -47,8 +50,13 @@ function App() {
     [liq, setLiq] = useState("liquidator");
   const [adminTarget, setAdminTarget] = useState(""),
     [claw, setClaw] = useState("100");
+  const [minOut, setMinOut] = useState("60");
   useEffect(() => {
-    fetch("/deployment.json")
+    fetch(
+      new URLSearchParams(location.search).get("fixture") === "freighter-final2"
+        ? "/freighter-final2.json"
+        : "/deployment.json",
+    )
       .then((r) => {
         if (!r.ok)
           throw new Error(
@@ -80,7 +88,6 @@ function App() {
     try {
       const entries = await Promise.all(
         [
-          ["release", "release_approved", {}],
           ["supplier", "supplier_approved", { supplier }],
           ["position", "position", { borrower: d.addresses.borrower }],
           ["custody", "custody_status", {}],
@@ -108,12 +115,15 @@ function App() {
         liquidity = { error: decode(e) };
       }
       setState({ ...Object.fromEntries(entries), liquidity });
+      const results = await readScenarioResults();
+      setScenarioResults(results);
       if (
         entries.every(
           ([, v]) =>
             !(v && typeof v === "object" && "error" in v && v.error != null),
         ) &&
-        typeof liquidity === "bigint"
+        typeof liquidity === "bigint" &&
+        results.every((r) => !r.error && !r.custody?.error)
       )
         setLastRefresh(new Date().toISOString());
     } finally {
@@ -190,12 +200,17 @@ function App() {
     accepted: state.nav?.accepted?.values?.[0],
   };
   function metric(label: string, v: unknown) {
+    const issue =
+      v && typeof v === "object" && "error" in v
+        ? String(v.error).split("\n")[0]
+        : undefined;
     return (
       <div className="metric">
         <span>{label}</span>
         <strong>
           {v == null || typeof v === "object" ? "Unavailable" : format(v)}
         </strong>
+        {issue && <small className="danger">{issue}</small>}
       </div>
     );
   }
@@ -274,8 +289,8 @@ function App() {
           </button>
         </header>
         <div className="notice">
-          <b>TESTNET ONLY</b> Mock RWA + Mock USD. No real issuer integration,
-          approval, or guaranteed liquidation liquidity.
+          <b>TESTNET ONLY</b> Mock RWA + Mock USD - testnet debt asset. No real
+          issuer integration, approval, or guaranteed liquidation liquidity.
         </div>
         <section className="identity">
           <span>
@@ -341,31 +356,11 @@ function App() {
                       {label}
                     </button>
                   ))}
-                  <button
-                    disabled={busy || pending}
-                    onClick={() =>
-                      action(
-                        "borrower",
-                        "credit",
-                        "withdraw_recovered_collateral",
-                        { borrower: d.addresses.borrower },
-                      )
-                    }
-                  >
-                    Withdraw recovered collateral
-                  </button>
                 </div>
                 <p className="muted">
-                  Recovery release approved:{" "}
-                  {state.release === true
-                    ? "Yes"
-                    : state.release === false
-                      ? "No"
-                      : "Unavailable"}
-                  . Connect the fixed borrower. Repayment remains available
-                  during pause and impairment. Recovered withdrawal returns the
-                  entire recorded remainder; the amount field applies to normal
-                  controls.
+                  Connect the fixed borrower. Repayment remains available during
+                  pause and impairment. Recorded impairment is permanent; no
+                  recovery release exists.
                 </p>
               </section>
               <section className="panel">
@@ -381,10 +376,10 @@ function App() {
                   </dd>
                   <dt>Vault issuer authorization</dt>
                   <dd>
-                    {custody.error
-                      ? "Unavailable"
-                      : !state.custody
-                        ? "Loading…"
+                    {!state.custody
+                      ? "Loading…"
+                      : typeof custody.authorized !== "boolean"
+                        ? "Unavailable"
                         : custody.authorized
                           ? "Authorized"
                           : "Not authorized"}
@@ -456,6 +451,61 @@ function App() {
                     : "Loading NAV status…"}
               </pre>
             </section>
+            <section className="panel">
+              <h2>Liquidation and issuer-incident results</h2>
+              <p className="muted">
+                Read-only states from separate testnet scenario vaults,
+                refreshed from RPC. These are independent of the connected
+                borrower's vault.
+              </p>
+              {scenarioResults.map((r) => (
+                <div key={r.scenario}>
+                  <h3>
+                    {r.scenario === "payments"
+                      ? "Supplier payment / liquidation"
+                      : r.scenario}
+                  </h3>
+                  {r.contract && (
+                    <a
+                      href={`https://stellar.expert/explorer/testnet/contract/${r.contract}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {short(r.contract)} ↗
+                    </a>
+                  )}
+                  {r.error ? (
+                    <p>Unavailable: {r.error}</p>
+                  ) : (
+                    <>
+                      <div className="metrics">
+                        {metric(
+                          "Recorded collateral · RWA",
+                          r.position?.collateral_amount,
+                        )}
+                        {metric("Actual custody · RWA", r.custody?.actual)}
+                        {metric("Debt · Mock USD", r.position?.debt_amount)}
+                        {metric(
+                          "Cumulative loss · RWA",
+                          r.position?.collateral_loss_amount,
+                        )}
+                      </div>
+                      <p>
+                        Stored impairment:{" "}
+                        {typeof r.position?.impaired === "boolean"
+                          ? String(r.position.impaired)
+                          : "Unavailable"}
+                        . Live custody:{" "}
+                        {r.custody?.issue != null
+                          ? (names[r.custody.issue] ?? "Unavailable")
+                          : "Covered and authorized"}
+                        .
+                      </p>
+                    </>
+                  )}
+                </div>
+              ))}
+            </section>
           </>
         )}
         {screen === "Supplier payment" && (
@@ -489,7 +539,22 @@ function App() {
             <div className="actions">
               <button
                 className="primary"
-                disabled={busy || pending}
+                disabled={
+                  busy ||
+                  pending ||
+                  !state.config ||
+                  !!state.config.error ||
+                  state.config.paused ||
+                  !state.position ||
+                  !!state.position.error ||
+                  state.position.impaired ||
+                  !state.custody ||
+                  !!state.custody.error ||
+                  state.custody.issue != null ||
+                  !state.nav ||
+                  state.nav.error != null ||
+                  state.supplier !== true
+                }
                 onClick={() =>
                   safe(() => {
                     if (!/^[a-fA-F0-9]{64}$/.test(ref))
@@ -576,6 +641,14 @@ function App() {
               Debt to repay · Mock USD
               <input value={value} onChange={(e) => setValue(e.target.value)} />
             </label>
+            <label>
+              Minimum collateral out
+              <input
+                value={minOut}
+                onChange={(e) => setMinOut(e.target.value)}
+                inputMode="decimal"
+              />
+            </label>
             <button
               className="primary"
               disabled={busy || pending}
@@ -585,6 +658,7 @@ function App() {
                     liquidator: d.addresses[liq],
                     borrower: d.addresses.borrower,
                     debt_amount: amount(value),
+                    min_collateral_out: amount(minOut),
                   }),
                 )
               }
@@ -701,14 +775,6 @@ function App() {
               <button
                 disabled={busy || pending}
                 onClick={() =>
-                  action("admin", "credit", "approve_collateral_release")
-                }
-              >
-                Approve debt-free collateral release
-              </button>
-              <button
-                disabled={busy || pending}
-                onClick={() =>
                   action("admin", "credit", "set_supplier", {
                     supplier: d.addresses.supplier,
                     approved: true,
@@ -753,12 +819,11 @@ function App() {
                   <button
                     key={String(label)}
                     disabled={busy || pending}
-                    onClick={() =>
+                    onClick={async () =>
                       action("admin", "oracle", "publish", {
                         price,
-                        timestamp: BigInt(
-                          Math.floor(Date.now() / 1000) - 10 + Number(offset),
-                        ),
+                        timestamp:
+                          (await ledgerTimestamp(d)) + BigInt(Number(offset)),
                       })
                     }
                   >
@@ -791,7 +856,8 @@ function App() {
               <p className="muted">
                 Publish and accept a fresh NAV separately. Impairment cannot be
                 cleared. After full repayment and restored permissions, admin
-                can approve a borrower withdrawal of the remainder.
+                cannot reopen credit or release impaired collateral. Use a fresh
+                deployment for another scenario.
               </p>
             </section>
           </div>
@@ -824,6 +890,15 @@ function App() {
             </a>
           )}
         </section>
+        <p className="muted">
+          <strong>
+            PermissionedRWA Credit is a testnet demonstration. It uses mock
+            assets and a mock NAV oracle. It does not integrate BENJI, USTBL,
+            Franklin Templeton, Spiko, or any real issuer. It does not claim
+            issuer approval, real liquidity, production-grade liquidation, or
+            regulatory compliance.
+          </strong>
+        </p>
         <footer>
           PermissionedRWA Credit · One borrower per vault · Issuer-controlled
           collateral · No issuer redemption integration

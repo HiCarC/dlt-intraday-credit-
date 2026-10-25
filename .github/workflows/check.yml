@@ -17,6 +17,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:secrets
+      - run: bash scripts/check-brief-sync.sh
+      - run: rustfmt --check --edition 2021 contracts/common/src/lib.rs contracts/oracle/src/lib.rs contracts/credit/src/lib.rs contracts/credit/src/test.rs
+      - run: cargo clippy -p rwa-credit-line -p mock-nav-oracle --all-targets --locked
       - run: cargo test --workspace --locked
       - name: Install pinned Stellar CLI
         env:
@@ -27,7 +30,10 @@ jobs:
           tar -xzf "$RUNNER_TEMP/stellar-cli/stellar-cli-27.0.0-x86_64-unknown-linux-gnu.tar.gz" -C "$RUNNER_TEMP/stellar-cli"
           echo "$RUNNER_TEMP/stellar-cli" >> "$GITHUB_PATH"
       - run: pnpm contracts:build
+      - run: pnpm bindings:check
+      - run: pnpm test:abi
       - run: pnpm bindings
+      - run: pnpm test:archive
       - run: pnpm test:treasury
       - run: pnpm test:ui-logic
       - run: pnpm build

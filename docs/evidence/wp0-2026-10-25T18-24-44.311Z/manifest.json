@@ -1,0 +1,199 @@
+{
+  "completed": true,
+  "network": "testnet",
+  "deployment": {
+    "interfaceVersion": "final-2",
+    "network": "testnet",
+    "networkPassphrase": "Test SDF Network ; September 2015",
+    "rpcUrl": "https://soroban-testnet.stellar.org",
+    "fixture": "final2-probe",
+    "createdAt": "2026-10-25T18:22:37.074Z",
+    "protocolVersion": 29,
+    "addresses": {
+      "admin": "GC44OG6BJMKXZCWNMH7IZZMA2RF4UFPL7FJTBMEGYZ3R74Z5KPK7ESAQ",
+      "borrower": "GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG",
+      "supplier": "GDOFET2HIW5ZW7DPFAS7YJYJQLY3QRCNRQMK3EIWYYE3LAZH7KMJ4HYC",
+      "liquidator": "GAFP7HRPHIEB2WBDMBDFETQLG6ZYWBPXDJQANBYL37GETKYVV3ULJK7J",
+      "outsider": "GDYULYR3OJTT46MD4RNIMR7HKSMHDUKMJQRZHGYACOEBWPBBX7N773SB",
+      "issuerDenied": "GATS7WV4FHN463OJLYFAT2JEJFMJJ4VFDCGJCG5RVZ3KDUVWINV5JBGO",
+      "rwaIssuer": "GAAWIC5XL5DK2KUATC3XVBLBKD4GOGDS7ICLW4TSKU36S6AYAYLHSWNA",
+      "usdIssuer": "GB2IEBXZVDW4MLNWBSTIEGVQX4UO2DZJUCMYG4G6XGTNJYCF3A37SAIZ"
+    },
+    "contracts": {
+      "collateral": "CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ",
+      "debt": "CBN5XUYZPMCTYVZTO3RE4CJ7DRLMCQOTC23VYWIZ6HTLMUYMXSRWTCVU",
+      "oracle": "CBYCYRL5BTDQFJTMVKNPUJRAM4NQOMJEXC6TU2MWZIZCOL7KSECLZLU7",
+      "credit": "CAZZFW5PFYTGSLAZRX5RWGTMR4YI7ZF3KN5V7QQVR2I7YOIKLVAW7D3D"
+    },
+    "risk": {
+      "max_ltv_bps": 8000,
+      "liquidation_threshold_bps": 9000,
+      "liquidation_bonus_bps": 200,
+      "nav_max_age_seconds": "3600",
+      "nav_max_deviation_bps": 2000,
+      "initial_nav_anchor": "10000000"
+    }
+  },
+  "findings": {
+    "F1": {
+      "verdict": "Confirmed",
+      "receiptAndTransfer": true,
+      "vaultAuthorized": true
+    },
+    "unauthorized-existing-trustline": {
+      "stage": "simulation",
+      "code": 11,
+      "diagnostics": "SAC simulation rejected: HostError: Error(Contract, #11)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[error, Error(Contract, #11)], data:\"balance is deauthorized\"\n   1: [Diagnostic Event] topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, transfer], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GATS7WV4FHN463OJLYFAT2JEJFMJJ4VFDCGJCG5RVZ3KDUVWINV5JBGO, 1]\n"
+    },
+    "missing-trustline": {
+      "stage": "simulation",
+      "code": 13,
+      "diagnostics": "SAC simulation rejected: HostError: Error(Contract, #13)\n\nEvent log (newest first):\n   0: [Diagnostic Event] contract:CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, topics:[error, Error(Contract, #13)], data:[\"trustline entry is missing for account\", GC44OG6BJMKXZCWNMH7IZZMA2RF4UFPL7FJTBMEGYZ3R74Z5KPK7ESAQ]\n   1: [Diagnostic Event] topics:[fn_call, CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ, transfer], data:[GD54CNUFZX2DLLDBVJ3TFOTJR4A7QS2G5T3QWN6XT22VNVMYZR7HTTVG, GC44OG6BJMKXZCWNMH7IZZMA2RF4UFPL7FJTBMEGYZ3R74Z5KPK7ESAQ, 1]\n"
+    },
+    "F2": {
+      "verdict": "Confirmed",
+      "codes": [
+        11,
+        13
+      ]
+    },
+    "F3": {
+      "verdict": "Confirmed",
+      "partialBalance": "900000000",
+      "fullBalance": "0",
+      "authorizationPreserved": true
+    },
+    "F4": {
+      "verdict": "Confirmed",
+      "nativeHarness": "cargo test -p rwa-credit-line --locked: generated_try_variants",
+      "successfulDecodedPosition": {
+        "collateral_amount": "0",
+        "collateral_loss_amount": "0",
+        "debt_amount": "0",
+        "impaired": false,
+        "impaired_at": null,
+        "impairment_reason": {
+          "tag": "None"
+        }
+      }
+    },
+    "F5": {
+      "verdict": "Confirmed",
+      "source": "Built-in SAC tests in contracts/credit/src/test.rs; signed F1/F2/F3 probes above"
+    },
+    "F6": {
+      "verdict": "Confirmed",
+      "network": {
+        "friendbotUrl": "https://friendbot.stellar.org/",
+        "passphrase": "Test SDF Network ; September 2015",
+        "protocolVersion": 29
+      },
+      "latestLedger": {
+        "id": "c74c675aaabd6a8e8de597dc3484ecfca58b2bd1513cec1090cb31b2bd6e8cb3",
+        "sequence": 5385824,
+        "protocolVersion": 29,
+        "closeTime": "1792952707"
+      },
+      "stateArchival": {
+        "config_setting": {
+          "state_archival": {
+            "max_entry_ttl": 3110400,
+            "min_temporary_ttl": 720,
+            "min_persistent_ttl": 120960,
+            "persistent_rent_rate_denominator": "1215",
+            "temp_rent_rate_denominator": "2430",
+            "max_entries_to_archive": 1000,
+            "live_soroban_state_size_window_sample_size": 30,
+            "live_soroban_state_size_window_sample_period": 64,
+            "eviction_scan_size": 500000,
+            "starting_eviction_scan_level": 7
+          }
+        }
+      },
+      "tools": {
+        "rustc": "rustc 1.96.1 (31fca3adb 2026-06-26)",
+        "stellar": "stellar 27.0.0 (5a7c5fe76530bf4248477ac812fc757146b98cc4)\nstellar-xdr 27.0.0 (5262803470be965e42f80023d12fba12808c774a)\nxdr (68fa1ac55692f68ad2a2ca549d0a283273554439)",
+        "node": "v26.4.0",
+        "pnpm": "10.34.3"
+      },
+      "sdk": "29.0.1",
+      "jsSdk": "17.3.0",
+      "bindings": "Generated from compiled WASM",
+      "restoration": "Signed SDK restoreFootprint path implemented; natural archival acceptance remains separately required"
+    },
+    "F7": {
+      "verdict": "Confirmed",
+      "hash": "f27157a20b4118b34688234e6ad29b0c43925b7305f5436ba9e088ba57ce5ba7",
+      "result": {
+        "fee_charged": "100",
+        "result": {
+          "tx_failed": [
+            {
+              "op_inner": {
+                "set_options": "cant_change"
+              }
+            }
+          ]
+        },
+        "ext": "v0"
+      },
+      "flags": {
+        "auth_required": false,
+        "auth_revocable": false,
+        "auth_immutable": true,
+        "auth_clawback_enabled": false
+      },
+      "subsequentTransfer": true
+    }
+  },
+  "actions": [
+    {
+      "label": "credit.deposit_collateral",
+      "stage": "confirmed",
+      "hash": "921b97873c4ea039443c955b3618f0a7ff595d5ea0761bb17fe1e04ee4e4dbdf",
+      "ledger": 5385820,
+      "at": "2026-10-25T18:24:48.544Z"
+    },
+    {
+      "label": "credit.withdraw_collateral",
+      "stage": "confirmed",
+      "hash": "56bab379d173c3a71f78e623e5fee6434aa7f3dfb865d22bad8563a41e173cf7",
+      "ledger": 5385821,
+      "at": "2026-10-25T18:24:52.784Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "91bc6883e253537ebaeb30690279499e3448335c1efd3b72b3a73001f70f8651",
+      "ledger": 5385822,
+      "at": "2026-10-25T18:24:57.708Z"
+    },
+    {
+      "label": "SAC.clawback",
+      "stage": "confirmed",
+      "hash": "3598d2777a39dfdebb4fa64bb3c7070349f84ed88f65def5ab1d4cae6159d5d2",
+      "ledger": 5385823,
+      "at": "2026-10-25T18:25:03.108Z"
+    },
+    {
+      "label": "SAC.clawback",
+      "stage": "confirmed",
+      "hash": "575e1aa4d53a363a414b4f045c25cdfa3c255c130a108821c30152a3037953b1",
+      "ledger": 5385824,
+      "at": "2026-10-25T18:25:07.577Z"
+    },
+    {
+      "label": "F7 immutable issuer rejects required flag",
+      "hash": "f27157a20b4118b34688234e6ad29b0c43925b7305f5436ba9e088ba57ce5ba7",
+      "stage": "submitted-failure",
+      "resultXdr": "AAAAAAAAAGT/////AAAAAQAAAAAAAAAF////+wAAAAA="
+    },
+    {
+      "label": "SAC.transfer",
+      "stage": "confirmed",
+      "hash": "55cb4c743d29ad08060a05b7209ce4003071963744422c9b249ba083fbae06fd",
+      "ledger": 5385827,
+      "at": "2026-10-25T18:25:22.360Z"
+    }
+  ]
+}

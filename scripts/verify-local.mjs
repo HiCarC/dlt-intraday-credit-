@@ -2,9 +2,37 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 const commands = [
+  ["bash", ["scripts/check-brief-sync.sh"]],
+  [
+    "rustfmt",
+    [
+      "--check",
+      "--edition",
+      "2021",
+      "contracts/common/src/lib.rs",
+      "contracts/oracle/src/lib.rs",
+      "contracts/credit/src/lib.rs",
+      "contracts/credit/src/test.rs",
+    ],
+  ],
+  [
+    "cargo",
+    [
+      "clippy",
+      "-p",
+      "rwa-credit-line",
+      "-p",
+      "mock-nav-oracle",
+      "--all-targets",
+      "--locked",
+    ],
+  ],
   ["cargo", ["test", "--workspace", "--locked"]],
   ["pnpm", ["contracts:build"]],
   ["pnpm", ["bindings"]],
+  ["pnpm", ["bindings:check"]],
+  ["pnpm", ["test:abi"]],
+  ["pnpm", ["test:archive"]],
   ["pnpm", ["test:ui-logic"]],
   ["pnpm", ["test:treasury"]],
   ["pnpm", ["build"]],
@@ -52,15 +80,17 @@ for (const [command, args] of commands) {
   }
 }
 const wasmSha256 = Object.fromEntries(
-  ["rwa_credit_line", "mock_nav_oracle", "blend_treasury", "blend_fixture"].map((name) => [
-    name,
-    createHash("sha256")
-      .update(readFileSync(`target/wasm32v1-none/release/${name}.wasm`))
-      .digest("hex"),
-  ]),
+  ["rwa_credit_line", "mock_nav_oracle", "blend_treasury", "blend_fixture"].map(
+    (name) => [
+      name,
+      createHash("sha256")
+        .update(readFileSync(`target/wasm32v1-none/release/${name}.wasm`))
+        .digest("hex"),
+    ],
+  ),
 );
 writeFileSync(
-  "deployments/local-checks.json",
+  "docs/evidence/final2-local-checks.json",
   JSON.stringify(
     { verifiedAt: new Date().toISOString(), passed, checks, wasmSha256 },
     null,

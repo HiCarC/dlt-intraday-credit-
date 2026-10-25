@@ -1,6 +1,6 @@
 # Treasury Credit on Blend: engineering release
 
-This integration lives alongside the standalone impairment/recovery demo. The controller uses the **unmodified official Blend V2 pool WASM** for positions, interest, health checks and external auctions. It does not implement a parallel lending ledger or pricing policy. This release is intentionally testnet-only; its constructor rejects other network IDs. Both production debt routes remain blocked.
+This integration lives alongside the standalone credit/impairment demo (final-2 has no recovery API). The controller uses the **unmodified official Blend V2 pool WASM** for positions, interest, health checks and external auctions. It does not implement a parallel lending ledger or pricing policy. This release is intentionally testnet-only; its constructor rejects other network IDs. Both production debt routes remain blocked.
 
 ## What is implemented
 

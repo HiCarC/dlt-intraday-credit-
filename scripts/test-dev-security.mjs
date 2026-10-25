@@ -1,8 +1,15 @@
 // HEAD requests only: never fetch or print credential file contents.
 import assert from "node:assert/strict";
-import { readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, dirname } from "node:path";
+import {
+  mkdirSync,
+  mkdtempSync,
+  writeFileSync,
+  rmSync,
+  existsSync,
+} from "node:fs";
+import { join } from "node:path";
 import { save } from "./network.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const base = process.env.DEMO_UI_URL ?? "http://127.0.0.1:5174";
@@ -10,9 +17,22 @@ assert.ok(
   ["127.0.0.1", "localhost"].includes(new URL(base).hostname),
   "Run this test only against the local development server.",
 );
+// A missing file can legitimately fall through to Vite's SPA handler (HTTP 200).
+// Use disposable non-secret files to verify deny rules against existing paths.
+mkdirSync(join(root, ".treasury-data"), { recursive: true });
+const probeDir = mkdtempSync(join(root, ".treasury-data", "dev-security-"));
+writeFileSync(
+  join(probeDir, "database.sqlite"),
+  "non-secret security test fixture",
+  { mode: 0o600 },
+);
+writeFileSync(
+  join(probeDir, "token-encryption.key"),
+  "non-secret security test fixture",
+  { mode: 0o600 },
+);
+process.on("exit", () => rmSync(probeDir, { recursive: true, force: true }));
 const privatePath = `/@fs${root}/.demo-secrets/keys.json`;
-const dbName = readdirSync(resolve(root, ".treasury-data")).find(name => /^[A-Za-z0-9_-]+\.sqlite$/.test(name));
-assert.ok(dbName, "Create a private database fixture before testing its access protection");
 const cases = [
   ["demo keys", privatePath, 403],
   ["demo keys as module", `${privatePath}?import`, 403],
@@ -21,14 +41,24 @@ const cases = [
     privatePath.replace(".demo-secrets", "%2edemo-secrets"),
     403,
   ],
-  ["private treasury database", `/@fs${root}/.treasury-data/${dbName}`, 403],
-  ["private treasury encryption key", `/@fs${root}/.treasury-data/token-encryption.key`, 403],
+  ["private treasury database", `/@fs${probeDir}/database.sqlite`, 403],
+  [
+    "private treasury encryption key",
+    `/@fs${probeDir}/token-encryption.key`,
+    403,
+  ],
   ["repository metadata", existsSync(resolve(root,".git/config")) ? `/@fs${root}/.git/config` : `/@fs${root}/.git`, 403],
   ["application", "/", 200],
   ["application source", "/src/main.tsx", 200],
   ["generated ABI", "/src/generated/credit-spec.json", 200],
   ["shared fee helper", `/@fs${root}/lib/assemble.mjs`, 200],
 ];
+if (existsSync(join(root, ".demo-secrets", "final2-keys.json")))
+  cases.push([
+    "standalone final-2 keys",
+    `/@fs${root}/.demo-secrets/final2-keys.json`,
+    403,
+  ]);
 const checks = [];
 for (const [name, path, expected] of cases) {
   const response = await fetch(new URL(path, base), { method: "HEAD" });

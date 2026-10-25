@@ -1,23 +1,27 @@
 // Prepare a separate test fixture for an existing, explicitly selected public
 // Freighter address. The wallet owner signs its own deposits/draws/repayments.
 // Never import or copy an existing wallet's secrets.
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import {
   S,
   server,
   networkPassphrase,
   rpcUrl,
   deploy,
+  submit,
   call,
   sac,
   save,
   evidence,
+  ledgerTimestamp,
   tokenBalance,
 } from "./network.mjs";
 const borrower = process.argv[2];
 if (!S.StrKey.isValidEd25519PublicKey(borrower ?? ""))
   throw Error("Provide the public G-address connected in Freighter.");
-const base = JSON.parse(readFileSync("deployments/interactive.json", "utf8"));
+const base = JSON.parse(
+  readFileSync("deployments/final2-probe-final2.json", "utf8"),
+);
 const admin = process.argv[3] ?? base.addresses.admin;
 if (
   !S.StrKey.isValidEd25519PublicKey(admin) ||
@@ -38,9 +42,51 @@ if (externalAdmin) {
     if (!response.ok) throw Error(`Fund testnet admin: ${response.status}`);
   }
 }
-const secrets = JSON.parse(readFileSync(".demo-secrets/keys.json", "utf8"));
+const secrets = JSON.parse(
+  readFileSync(".demo-secrets/final2-keys.json", "utf8"),
+);
 const key = (role) => S.Keypair.fromSecret(secrets[role]);
 const U = 10_000_000n;
+// Isolated recipient prevents other acceptance fixtures from changing its balance.
+const supplierKeyPath = ".demo-secrets/freighter-final2-supplier.json";
+if (!existsSync(supplierKeyPath))
+  writeFileSync(
+    supplierKeyPath,
+    JSON.stringify({ secret: S.Keypair.random().secret() }),
+    { mode: 0o600 },
+  );
+const supplierKey = S.Keypair.fromSecret(
+  JSON.parse(readFileSync(supplierKeyPath, "utf8")).secret,
+);
+const supplier = supplierKey.publicKey();
+try {
+  await server.getAccount(supplier);
+} catch {
+  const res = await fetch(`https://friendbot.stellar.org/?addr=${supplier}`);
+  if (!res.ok) throw Error("Could not fund isolated testnet supplier");
+}
+const supplierAccount = await fetch(
+  `https://horizon-testnet.stellar.org/accounts/${supplier}`,
+).then((r) => r.json());
+if (
+  !supplierAccount.balances.some(
+    (line) =>
+      line.asset_code === "MOCKUSD" &&
+      line.asset_issuer === base.addresses.usdIssuer,
+  )
+)
+  await submit(
+    supplierKey,
+    [
+      S.Operation.changeTrust({
+        asset: new S.Asset("MOCKUSD", base.addresses.usdIssuer),
+        limit: "1000000",
+      }),
+    ],
+    false,
+    "isolated supplier trustline",
+  );
+
 if (Object.values(base.addresses).includes(borrower))
   throw Error(
     "Use a distinct existing Freighter wallet for this separate fixture.",
@@ -70,15 +116,19 @@ try {
     admin,
   });
   const credit = await deploy(key("admin"), "credit", {
-    admin,
-    borrower,
-    collateral_asset: base.contracts.collateral,
-    debt_asset: base.contracts.debt,
-    oracle,
-    risk_config: {
-      ...base.risk,
-      nav_max_age_seconds: BigInt(base.risk.nav_max_age_seconds),
-      initial_nav_anchor: BigInt(base.risk.initial_nav_anchor),
+    config: {
+      admin,
+      borrower,
+      collateral_asset: base.contracts.collateral,
+      collateral_issuer: base.addresses.rwaIssuer,
+      debt_asset: base.contracts.debt,
+      debt_issuer: base.addresses.usdIssuer,
+      oracle,
+      risk: {
+        ...base.risk,
+        nav_max_age_seconds: BigInt(base.risk.nav_max_age_seconds),
+        initial_nav_anchor: BigInt(base.risk.initial_nav_anchor),
+      },
     },
   });
   const addr = (x) => S.nativeToScVal(x, { type: "address" }),
@@ -99,7 +149,7 @@ try {
     ]);
   if (!externalAdmin) {
     await call(key("admin"), credit, "set_supplier", {
-      supplier: base.addresses.supplier,
+      supplier,
       approved: true,
     });
     await call(key("admin"), credit, "set_authorized_liquidator", {
@@ -110,7 +160,7 @@ try {
       key("admin"),
       oracle,
       "publish",
-      { price: U, timestamp: BigInt(Math.floor(Date.now() / 1000) - 10) },
+      { price: U, timestamp: await ledgerTimestamp() },
       "oracle",
     );
     await call(key("admin"), credit, "accept_nav");
@@ -122,12 +172,12 @@ try {
     protocolVersion: (await server.getLatestLedger()).protocolVersion,
     rpcUrl,
     networkPassphrase,
-    addresses: { ...base.addresses, borrower, admin },
+    addresses: { ...base.addresses, borrower, admin, supplier },
     externalAdminSetupRequired: externalAdmin,
     contracts: { ...base.contracts, oracle, credit },
   };
-  save("deployments/freighter.json", d);
-  save("deployments/freighter-before.json", {
+  save("deployments/freighter-final2.json", d);
+  save("deployments/freighter-final2-before.json", {
     borrowerDebtBalance: await tokenBalance(
       key("admin"),
       base.contracts.debt,
@@ -136,17 +186,17 @@ try {
     supplierDebtBalance: await tokenBalance(
       key("admin"),
       base.contracts.debt,
-      base.addresses.supplier,
+      supplier,
     ),
   });
-  save("frontend/public/deployment.json", d);
+  save("frontend/public/freighter-final2.json", d);
   completed = true;
   if (externalAdmin)
     console.log(
       "External admin must sign supplier approval, publish Normal NAV, and accept NAV in the frontend before borrowing. No admin secrets were requested.",
     );
   console.log(
-    "Prepared separate Freighter fixture; reload the local app. Restore deployments/interactive.json to frontend/public/deployment.json after verification.",
+    "Prepared separate Freighter fixture; open /?fixture=freighter-final2. The default interactive deployment remains unchanged.",
   );
 } finally {
   save(`deployments/evidence-freighter-setup-${Date.now()}.json`, {

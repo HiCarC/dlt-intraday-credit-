@@ -24,7 +24,14 @@
     "test:treasury-browser": "node scripts/treasury-browser-test.mjs",
     "treasury:evidence": "node scripts/treasury-evidence.mjs",
     "treasury:auction": "node scripts/treasury-auction.mjs",
-    "treasury:rollback": "node scripts/treasury-rollback.mjs"
+    "treasury:rollback": "node scripts/treasury-rollback.mjs",
+    "check:brief": "bash scripts/check-brief-sync.sh",
+    "bindings:check": "node scripts/bindings.mjs --check --standalone",
+    "test:archive": "cargo test -p rwa-credit-line --locked wasm_archival_restoration -- --ignored",
+    "maintain:credit": "node scripts/maintenance.mjs",
+    "verify:final2": "node scripts/verification-manifest.mjs",
+    "credit:call": "node scripts/credit-call.mjs",
+    "test:abi": "node --test scripts/test-credit-abi.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.3.0"

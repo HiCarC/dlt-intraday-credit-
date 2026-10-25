@@ -1,0 +1,165 @@
+{
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "interfaceVersion": "final-2",
+  "mode": "setup",
+  "fixtures": [
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "f2a645a60c4a3ec9bf12b535b78d1c7e6bae5a5c58e52d8044430391342896a0",
+      "ledger": 5385778,
+      "at": "2026-10-25T18:21:18.649Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "10dd88423336d812da19d81963f8de1fbee8684d2469f0e6ba16f61dee405789",
+      "ledger": 5385780,
+      "at": "2026-10-25T18:21:27.159Z"
+    }
+  ],
+  "completed": true,
+  "actions": [
+    {
+      "label": "upload oracle",
+      "stage": "confirmed",
+      "hash": "624a306a719e7ca72860966a3125fe07a5e8a34ed087a3491cd8d235be498c3e",
+      "ledger": 5385777,
+      "at": "2026-10-25T18:21:12.939Z"
+    },
+    {
+      "label": "deploy oracle",
+      "stage": "confirmed",
+      "hash": "f2a645a60c4a3ec9bf12b535b78d1c7e6bae5a5c58e52d8044430391342896a0",
+      "ledger": 5385778,
+      "at": "2026-10-25T18:21:18.649Z"
+    },
+    {
+      "label": "upload credit",
+      "stage": "confirmed",
+      "hash": "b4adb3b05fdd7501df81840cdee00e81607fd601725291cc9192fc0ddbc3519a",
+      "ledger": 5385779,
+      "at": "2026-10-25T18:21:23.046Z"
+    },
+    {
+      "label": "deploy credit",
+      "stage": "confirmed",
+      "hash": "10dd88423336d812da19d81963f8de1fbee8684d2469f0e6ba16f61dee405789",
+      "ledger": 5385780,
+      "at": "2026-10-25T18:21:27.159Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "5b0f192a7c7e1878f2c728d5425093b95c7db27de40e20e4798b733692d250b3",
+      "ledger": 5385781,
+      "at": "2026-10-25T18:21:33.105Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "df4328e893714f58b9d37beb7ac02a32e6d81ff1b11d607cbc0e632dea1d3b95",
+      "ledger": 5385782,
+      "at": "2026-10-25T18:21:37.479Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "42fa283e77159ce6b11c5b5212baff38c63cce6dab9253e0ee930221214b1c44",
+      "ledger": 5385783,
+      "at": "2026-10-25T18:21:43.079Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "0aceeef29d1ff71376d41bb918b7effc51898fb123c74435b843ef1228762df9",
+      "ledger": 5385784,
+      "at": "2026-10-25T18:21:47.245Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "6f0e061368c067d5792aad4d883f8b2803efadbdc540037a7c7209ae8dfbbf8f",
+      "ledger": 5385785,
+      "at": "2026-10-25T18:21:52.768Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "c15e9844c2f04f5bab1e504df2d03866342a5c0d324476b04b851287996f30a5",
+      "ledger": 5385786,
+      "at": "2026-10-25T18:21:58.816Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "076d91ed73a9e687d5a2c32061f6e1eea91d0333b2d542f625bdde7fa15f33c0",
+      "ledger": 5385787,
+      "at": "2026-10-25T18:22:02.942Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "21cbb94ba51b6656780b4eeaed5f2f687bddac30e26600b7879a61cefa75e290",
+      "ledger": 5385788,
+      "at": "2026-10-25T18:22:08.602Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "fa67c4abb593e14aa1b7c05fe27e31597a3ceef24607a9076ec46dca03a34a3f",
+      "ledger": 5385789,
+      "at": "2026-10-25T18:22:13.051Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "d621fb525a08e9387f756a55cd756b0c5720288128186c5546950faf9335eac4",
+      "ledger": 5385790,
+      "at": "2026-10-25T18:22:18.594Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "ab67f537d4f72be55d1040bea66470d757ba084ae408b960a06062dfcb53a3fb",
+      "ledger": 5385791,
+      "at": "2026-10-25T18:22:22.643Z"
+    },
+    {
+      "label": "credit.set_supplier",
+      "stage": "confirmed",
+      "hash": "8c634f41d2f7142d94c74cce616c3abdcf5fa3540d8d0b17a35257f4d94258b8",
+      "ledger": 5385792,
+      "at": "2026-10-25T18:22:28.371Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "stage": "confirmed",
+      "hash": "70b41ca6bc8526ae04ec1810819a4c83abd706f88d0edf038ed07fef4e70182f",
+      "ledger": 5385793,
+      "at": "2026-10-25T18:22:32.659Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "stage": "confirmed",
+      "hash": "bbe74b398b2f1ebda5976065a860ba8652b6e5dd4fd1eb41ac92a84551ee5139",
+      "ledger": 5385794,
+      "at": "2026-10-25T18:22:37.073Z"
+    },
+    {
+      "label": "oracle.publish",
+      "stage": "confirmed",
+      "hash": "2ff4a8ed9f0431ed9e3641f13db38aa00dea495598e5f94e783eed0239a9b50c",
+      "ledger": 5385795,
+      "at": "2026-10-25T18:22:43.708Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "stage": "confirmed",
+      "hash": "672b0add050b79db1ed718227f8346c9a068b5205353f8d37fcb0a6b36e2cde3",
+      "ledger": 5385796,
+      "at": "2026-10-25T18:22:47.925Z"
+    }
+  ]
+}

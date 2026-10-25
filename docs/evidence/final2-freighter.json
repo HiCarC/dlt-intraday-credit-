@@ -1,0 +1,55 @@
+{
+  "completed": true,
+  "interfaceVersion": "final-2",
+  "network": "testnet",
+  "verifiedAt": "2026-10-25T18:51:56.399Z",
+  "wallet": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+  "contracts": {
+    "collateral": "CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ",
+    "debt": "CBN5XUYZPMCTYVZTO3RE4CJ7DRLMCQOTC23VYWIZ6HTLMUYMXSRWTCVU",
+    "oracle": "CDLJSZX7V6JX4FEEYLOA6UJJCCRY7PUPQKSUNJ726JHMTMC5D63RQOI4",
+    "credit": "CD457HDSJWJHHL2G2KFOBZSVS65WAAPRB6F7FO3FOLUAB2G5DNTV4SJ6"
+  },
+  "creditWasmSha256": "f7a7c19e338adb8449add9d3db5cf8436d58b821074468215b3cd231cc5415a4",
+  "receipts": [
+    {
+      "hash": "d15adae85afd63d787d740fa6e896fa95cb5b0ac7b5e915da43db14acb27f227",
+      "method": "deposit_collateral",
+      "amount": "10000000000",
+      "ledger": 5386091,
+      "status": "SUCCESS",
+      "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+      "contract": "CD457HDSJWJHHL2G2KFOBZSVS65WAAPRB6F7FO3FOLUAB2G5DNTV4SJ6",
+      "signingMode": "Installed Freighter in Brave; native testnet confirmation"
+    },
+    {
+      "hash": "db5d63c89ba8ff35ef2f843d689226d99ca172e5223b49fc4b0708a476adc83f",
+      "method": "draw_to_supplier",
+      "amount": "1000000000",
+      "ledger": 5386135,
+      "status": "SUCCESS",
+      "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+      "contract": "CD457HDSJWJHHL2G2KFOBZSVS65WAAPRB6F7FO3FOLUAB2G5DNTV4SJ6",
+      "signingMode": "Installed Freighter in Brave; native testnet confirmation"
+    }
+  ],
+  "before": {
+    "borrowerDebtBalance": "30000000000",
+    "supplierDebtBalance": "0"
+  },
+  "after": {
+    "borrowerCash": "30000000000",
+    "supplierCash": "1000000000"
+  },
+  "position": {
+    "collateral_amount": "10000000000",
+    "collateral_loss_amount": "0",
+    "debt_amount": "1000000000",
+    "impaired": false,
+    "impaired_at": null,
+    "impairment_reason": {
+      "tag": "None"
+    }
+  },
+  "trustlineHash": "0df78be0df9fccf0760035167672cea7da578e7ffefe75b6bbc53b7bf3ccbd26"
+}

@@ -1,0 +1,45 @@
+{
+  "completed": true,
+  "interfaceVersion": "final-2",
+  "network": "testnet",
+  "fixture": "final2-probe",
+  "contracts": {
+    "collateral": "CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ",
+    "debt": "CBN5XUYZPMCTYVZTO3RE4CJ7DRLMCQOTC23VYWIZ6HTLMUYMXSRWTCVU",
+    "oracle": "CBYCYRL5BTDQFJTMVKNPUJRAM4NQOMJEXC6TU2MWZIZCOL7KSECLZLU7",
+    "credit": "CAZZFW5PFYTGSLAZRX5RWGTMR4YI7ZF3KN5V7QQVR2I7YOIKLVAW7D3D"
+  },
+  "position": {
+    "collateral_amount": "0",
+    "collateral_loss_amount": "0",
+    "debt_amount": "0",
+    "impaired": false,
+    "impaired_at": null,
+    "impairment_reason": {
+      "tag": "None"
+    }
+  },
+  "liquidity": "30000000000",
+  "stages": [
+    {
+      "stage": "00-accounts",
+      "output": ""
+    },
+    {
+      "stage": "10-assets",
+      "output": ""
+    },
+    {
+      "stage": "20-deploy",
+      "output": ""
+    },
+    {
+      "stage": "30-authorize",
+      "output": "✓ credit.set_supplier: 7b67f89398d54faa69ff949da848b50c2ff9432721fd60e4a6297dcf8b722c48\n✓ credit.set_authorized_liquidator: c3f4e382ac8d599b3ee713e4698b2c162ba9163b85b11f9dbe05958c36d618eb\n✓ credit.set_authorized_liquidator: 2dbf313f6516ae6d337ee499cd95c0866d1c5cf15ba8a1c547bacceed9d7cef1\n✓ oracle.publish: 72fdb25e385e6a9ffb96f0d55b3424237c5d4c804705339987c1121f285f5d07\n✓ credit.accept_nav: 963dd6eabc604dc9540e0aa134b91eef9be235d08873086d68bd707bc5c6b144\n"
+    },
+    {
+      "stage": "30-authorize",
+      "output": "✓ credit.set_supplier: 6ac630e0babb1c52e35e713d8150abc39d7f9d8f316d992e245fd3f4c63dcfc9\n✓ credit.set_authorized_liquidator: 9cfac3d462df481cb506134d761e699a7995c52aa9e688751c82f8350ec21fad\n✓ credit.set_authorized_liquidator: 051b76faaf921127a572830ba087e706581ee69b84e3079c152ffa270e4f44af\n✓ oracle.publish: 10334e42a6e6c838f2786faa813a8713143d138c20d2e383fa9543e1627db438\n✓ credit.accept_nav: 7bf8d7ab559479d13478005414cef85d9586ec1fad04f3e11747191e7db02149\n"
+    }
+  ]
+}

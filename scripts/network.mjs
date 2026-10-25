@@ -8,39 +8,8 @@ export const networkPassphrase = S.Networks.TESTNET;
 export const server = new S.rpc.Server(rpcUrl);
 export const json = (x) =>
   JSON.stringify(x, (_, v) => (typeof v === "bigint" ? v.toString() : v), 2);
-export const errorNames = [
-  "",
-  "Unauthorized",
-  "InvalidConfig",
-  "InvalidAmount",
-  "InvalidAddress",
-  "ContractPaused",
-  "PositionImpaired",
-  "InvoiceAlreadyUsed",
-  "InsufficientCollateral",
-  "ExceedsMaxLtv",
-  "InsufficientLiquidity",
-  "InsufficientDebt",
-  "UnauthorizedLiquidator",
-  "PositionHealthy",
-  "NavUnavailable",
-  "NavStale",
-  "NavInvalid",
-  "NavDeviationTooLarge",
-  "ArithmeticOverflow",
-  "BorrowerNotApproved",
-  "SupplierNotApproved",
-  "IssuerUnauthorized",
-  "CollateralShortfall",
-  "NavFuture",
-  "NavNotAccepted",
-  "NavTimestampRegression",
-  "TokenInvocationFailed",
-  "NavPaused",
-  "OutstandingDebt",
-  "ReleaseNotApproved",
-  "PositionNotImpaired",
-];
+export { creditErrors as errorNames } from "../lib/credit-errors.mjs";
+import { creditErrors as errorNames } from "../lib/credit-errors.mjs";
 export function decodeError(message) {
   const text = String(message);
   const match = text.match(/Error\(Contract,\s*#?(\d+)\)/);
@@ -55,6 +24,7 @@ export async function submit(
   soroban = false,
   label = "transaction",
   footprint,
+  restoreAttempts = 0,
 ) {
   const account = await server.getAccount(key.publicKey());
   let tx = new S.TransactionBuilder(account, {
@@ -73,6 +43,27 @@ export async function submit(
           ? `SAC simulation rejected: ${sim.error}`
           : label.startsWith("credit.") || label.startsWith("oracle.") ? decodeError(sim.error) : `Contract simulation rejected: ${sim.error}`,
       );
+    if (S.rpc.Api.isSimulationRestore(sim)) {
+      if (restoreAttempts >= 2)
+        throw new Error(
+          "Restoration remains unavailable after signed retries; no business call was submitted",
+        );
+      await submit(
+        key,
+        [S.Operation.restoreFootprint({})],
+        true,
+        "restore archived state",
+        sim.restorePreamble.transactionData,
+      );
+      return submit(
+        key,
+        operations,
+        soroban,
+        label,
+        footprint,
+        restoreAttempts + 1,
+      );
+    }
     const built = assemble(tx, sim);
     tx = built.transaction;
     needsFeeBump = built.feeBump;
@@ -90,6 +81,7 @@ export async function submit(
     if (result.status === "SUCCESS") {
       const entry = {
         label,
+        stage: "confirmed",
         hash: sent.hash,
         ledger: result.ledger,
         at: new Date().toISOString(),
@@ -98,10 +90,24 @@ export async function submit(
       console.log(`✓ ${label}: ${sent.hash}`);
       return result;
     }
-    if (result.status === "FAILED")
-      throw new Error(
-        `${label}: transaction ${sent.hash} failed ${result.resultXdr?.toXDR("base64")}`,
+    if (result.status === "FAILED") {
+      evidence.push({
+        label,
+        hash: sent.hash,
+        stage: "submitted-failure",
+        resultXdr: result.resultXdr?.toXDR("base64"),
+      });
+      throw Object.assign(
+        new Error(
+          `${label}: transaction ${sent.hash} failed ${result.resultXdr?.toXDR("base64")}`,
+        ),
+        {
+          stage: "submitted-failure",
+          hash: sent.hash,
+          resultXdr: result.resultXdr,
+        },
       );
+    }
     await delay(1500);
   }
   throw new Error(
@@ -109,9 +115,20 @@ export async function submit(
   );
 }
 export function spec(kind) {
-  const filename = ({credit:"rwa_credit_line",oracle:"mock_nav_oracle",treasury:"blend_treasury",blendFixture:"blend_fixture",blendPool:"pool"})[kind]; if (!filename) throw new Error(`Unknown contract kind ${kind}`);
+  const filename = {
+    credit: "rwa_credit_line",
+    oracle: "mock_nav_oracle",
+    treasury: "blend_treasury",
+    blendFixture: "blend_fixture",
+    blendPool: "pool",
+  }[kind];
+  if (!filename) throw new Error(`Unknown contract kind ${kind}`);
   return S.contract.Spec.fromWasm(
-    readFileSync(kind === "blendPool" ? "vendor/blend/pool.wasm" : `target/wasm32v1-none/release/${filename}.wasm`),
+    readFileSync(
+      kind === "blendPool"
+        ? "vendor/blend/pool.wasm"
+        : `target/wasm32v1-none/release/${filename}.wasm`,
+    ),
   );
 }
 export function operation(id, method, args, kind) {
@@ -150,6 +167,10 @@ export async function view(key, id, method, args = {}, kind = "credit") {
   const result = await server.simulateTransaction(tx);
   if (S.rpc.Api.isSimulationError(result))
     throw new Error(kind === "credit" || kind === "oracle" ? decodeError(result.error) : `${kind} read failed: ${result.error}`);
+  if (S.rpc.Api.isSimulationRestore(result))
+    throw new Error(
+      "Restoration required: submit the same call through the signed CLI to restore archived state first.",
+    );
   if (!result.result) throw new Error("No simulated return value");
   return unwrap(spec(kind).funcResToNative(method, result.result.retval));
 }
@@ -181,8 +202,19 @@ export async function tokenBalance(key, id, owner) {
   return S.scValToNative(sim.result.retval);
 }
 export async function deploy(key, kind, args) {
-  const filename = ({credit:"rwa_credit_line",oracle:"mock_nav_oracle",treasury:"blend_treasury",blendFixture:"blend_fixture",blendPool:"pool"})[kind]; if (!filename) throw new Error(`Unknown contract kind ${kind}`);
-  const wasm = readFileSync(kind === "blendPool" ? "vendor/blend/pool.wasm" : `target/wasm32v1-none/release/${filename}.wasm`);
+  const filename = {
+    credit: "rwa_credit_line",
+    oracle: "mock_nav_oracle",
+    treasury: "blend_treasury",
+    blendFixture: "blend_fixture",
+    blendPool: "pool",
+  }[kind];
+  if (!filename) throw new Error(`Unknown contract kind ${kind}`);
+  const wasm = readFileSync(
+    kind === "blendPool"
+      ? "vendor/blend/pool.wasm"
+      : `target/wasm32v1-none/release/${filename}.wasm`,
+  );
   let hash = S.hash(wasm);
   const codeKey = S.xdr.LedgerKey.contractCode(
     new S.xdr.LedgerKeyContractCode({ hash }),
@@ -214,4 +246,11 @@ export async function deploy(key, kind, args) {
 export function save(path, value) {
   mkdirSync(path.slice(0, path.lastIndexOf("/")), { recursive: true });
   writeFileSync(path, json(value) + "\n");
+}
+
+export async function ledgerTimestamp() {
+  const latest = await server.getLatestLedger();
+  if (!latest.closeTime)
+    throw new Error("Latest closed ledger timestamp unavailable");
+  return BigInt(latest.closeTime);
 }

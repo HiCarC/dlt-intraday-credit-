@@ -42,9 +42,10 @@ test("available credit is capped by liquidity; failures stay unavailable", () =>
     0n,
   );
 });
-test("liquidation quote uses ceiling integer rounding", () => {
+test("liquidation quote uses floor integer rounding", () => {
   assert.equal(collateralQuote(500n * U, 8500000n, 200), 600n * U);
-  assert.equal(collateralQuote(1n, 8500000n, 200), 2n);
+  assert.equal(collateralQuote(1n, 8500000n, 200), 1n);
+  assert.equal(collateralQuote(1n, 10500000n, 200), 0n);
   assert.equal(collateralQuote(1n, 0n, 200), undefined);
   assert.equal(collateralQuote(0n, U, 200), undefined);
 });

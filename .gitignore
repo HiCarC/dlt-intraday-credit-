@@ -1,4 +1,4 @@
-/target/
+/target
 /node_modules
 /frontend/node_modules
 /frontend/dist/
@@ -15,3 +15,5 @@
 *.tsbuildinfo
 
 /.treasury-data
+
+!.env.testnet.example

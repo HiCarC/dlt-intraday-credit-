@@ -2,7 +2,9 @@ import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { save } from "./network.mjs";
-const fixture = JSON.parse(readFileSync("deployments/browser.json", "utf8"));
+const fixture = JSON.parse(
+  readFileSync("deployments/browser-final2.json", "utf8"),
+);
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
   headless: true,
@@ -31,16 +33,16 @@ try {
     .filter({ hasText: "State refreshed from RPC" })
     .waitFor();
   await page.screenshot({
-    path: "deployments/browser-recovery.png",
+    path: "docs/evidence/final2-refresh-desktop.png",
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({
-    path: "deployments/browser-mobile.png",
+    path: "docs/evidence/final2-refresh-mobile.png",
     fullPage: true,
   });
   assert.deepEqual(errors, []);
-  save("deployments/ui-refresh-check.json", {
+  save("docs/evidence/final2-ui-refresh-check.json", {
     checkedAt: new Date().toISOString(),
     fixture: fixture.contracts.credit,
     passed: true,
@@ -48,7 +50,9 @@ try {
     pageErrors: errors,
     mode: "Read-only testnet UI; no wallet adapter or transactions",
   });
-  console.log("Read-only refresh timestamp and recovery UI checks passed.");
+  console.log(
+    "Read-only refresh timestamp and permanent-impairment UI checks passed.",
+  );
 } finally {
   await browser.close();
 }

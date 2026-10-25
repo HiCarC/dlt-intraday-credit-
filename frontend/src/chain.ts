@@ -20,39 +20,8 @@ export const specs = {
   credit: new S.contract.Spec(creditSpec),
   oracle: new S.contract.Spec(oracleSpec),
 };
-export const names = [
-  "",
-  "Unauthorized",
-  "InvalidConfig",
-  "InvalidAmount",
-  "InvalidAddress",
-  "ContractPaused",
-  "PositionImpaired",
-  "InvoiceAlreadyUsed",
-  "InsufficientCollateral",
-  "ExceedsMaxLtv",
-  "InsufficientLiquidity",
-  "InsufficientDebt",
-  "UnauthorizedLiquidator",
-  "PositionHealthy",
-  "NavUnavailable",
-  "NavStale",
-  "NavInvalid",
-  "NavDeviationTooLarge",
-  "ArithmeticOverflow",
-  "BorrowerNotApproved",
-  "SupplierNotApproved",
-  "IssuerUnauthorized",
-  "CollateralShortfall",
-  "NavFuture",
-  "NavNotAccepted",
-  "NavTimestampRegression",
-  "TokenInvocationFailed",
-  "NavPaused",
-  "OutstandingDebt",
-  "ReleaseNotApproved",
-  "PositionNotImpaired",
-];
+import { creditErrors } from "../../lib/credit-errors.mjs";
+export const names = creditErrors;
 export function format(value: unknown) {
   if (typeof value !== "bigint") return String(value ?? "—");
   const magnitude = value < 0n ? -value : value;
@@ -77,37 +46,32 @@ export const short = (v: string) =>
 export const pretty = (v: unknown) =>
   JSON.stringify(v, (_, x) => (typeof x === "bigint" ? x.toString() : x), 2);
 const explanations: Record<string, string> = {
-  OutstandingDebt:
-    "Repay all outstanding debt before requesting recovery release.",
-  ReleaseNotApproved:
-    "Admin approval is required for this debt-free recovery release.",
-  PositionNotImpaired: "Use ordinary withdrawal for an unimpaired position.",
-  ContractPaused: "The credit line is paused. Repayment remains available.",
+  Paused: "The credit line is paused. Repayment remains available.",
   PositionImpaired:
-    "This position is impaired. Ordinary collateral operations and new borrowing are blocked; debt-free release requires restored permissions and admin approval.",
+    "This position is permanently impaired. Collateral operations and new borrowing remain blocked; repayment stays available.",
   InvoiceAlreadyUsed:
     "This invoice reference has already funded a supplier payment.",
-  ExceedsMaxLtv:
+  LtvExceeded:
     "The requested action would exceed the maximum loan-to-value ratio.",
   InsufficientLiquidity:
     "The vault does not have enough Mock USD for this payment.",
   InsufficientDebt:
     "The repayment amount exceeds the outstanding debt, or no debt exists.",
   UnauthorizedLiquidator: "The protocol has not approved this liquidator.",
-  PositionHealthy: "The position does not meet the liquidation condition.",
+  NotLiquidatable: "The position does not meet the liquidation condition.",
   IssuerUnauthorized:
     "The collateral issuer has not authorized the required holder or vault.",
   CollateralShortfall:
     "Actual vault collateral is below the recorded amount. Admin reconciliation is required.",
-  NavUnavailable: "The oracle observation could not be read.",
+  OracleUnavailable: "The oracle observation could not be read.",
   NavStale: "The latest NAV observation is too old.",
-  NavInvalid: "The latest NAV has an invalid price or decimal precision.",
-  NavDeviationTooLarge: "The latest NAV exceeds the permitted deviation band.",
+  InvalidNav: "The latest NAV has an invalid price or decimal precision.",
+  NavDeviation: "The latest NAV exceeds the permitted deviation band.",
   NavFuture: "The latest NAV timestamp is in the future.",
-  NavNotAccepted:
+  NavUnaccepted:
     "The admin must accept the latest valid NAV before valuation can resume.",
-  NavTimestampRegression: "The latest NAV predates the accepted observation.",
-  NavPaused: "The NAV oracle is paused.",
+  NavRegressed: "The latest NAV predates the accepted observation.",
+  OraclePaused: "The NAV oracle is paused.",
   SupplierNotApproved: "The admin has not approved this supplier.",
   TokenInvocationFailed:
     "A token transfer failed. No balances or position changes from this operation were committed.",
@@ -119,15 +83,17 @@ export function decode(message: unknown) {
   const text = message instanceof Error ? message.message : String(message);
   if (text.includes("SAC:") || text.includes("SAC simulation rejected:")) {
     const reason = text.match(/data:\s*"([^"]+)"/)?.[1];
-    return `Simulation rejected by collateral SAC — ${reason ?? "Check issuer permissions, holder balance, and clawback eligibility."}`;
+    return `Simulation rejected by collateral SAC — ${reason ?? "Check issuer permissions, holder balance, and clawback eligibility."}\n${text}`;
   }
   const match = text.match(/Error\(Contract,\s*#?(\d+)\)/);
   if (!match) return text;
-  const name = names[Number(match[1])] ?? "ContractError";
+  const code = Number(match[1]);
+  if (code < 100) return `SAC/host contract error #${code}: ${text}`;
+  const name = names[code] ?? "ContractError";
   const stage = text.includes("Simulation rejected")
     ? "Simulation rejected — "
     : "";
-  return `${stage}${name}: ${explanations[name] ?? "The contract rejected this operation."}`;
+  return `${stage}${name}: ${explanations[name] ?? "The contract rejected this operation."}\n${text}`;
 }
 function unwrap(v: any) {
   if (v && typeof v.isOk === "function") {
@@ -150,7 +116,7 @@ export async function read(
   kind: Kind,
   method: string,
   args: object = {},
-) {
+): Promise<any> {
   const server = new S.rpc.Server(d.rpcUrl),
     account = await server.getAccount(d.addresses.admin);
   const tx = new S.TransactionBuilder(account, {
@@ -168,7 +134,30 @@ export async function read(
   const sim = await server.simulateTransaction(tx);
   if (S.rpc.Api.isSimulationError(sim)) throw new Error(decode(sim.error));
   if (!sim.result) throw new Error("RPC returned no result");
-  return unwrap(specs[kind].funcResToNative(method, sim.result.retval));
+  if (S.rpc.Api.isSimulationRestore(sim))
+    throw new Error(
+      "Restoration required. Use the signed CLI restoration command before retrying.",
+    );
+  const value = unwrap(specs[kind].funcResToNative(method, sim.result.retval));
+  // Presentation adapter; the generated ABI retains final-2 wire names.
+  if (method === "nav_status") return { ...value, error: value.issue };
+  if (method === "custody_status")
+    return {
+      ...value,
+      recorded: value.recorded_collateral,
+      actual: value.actual_collateral,
+      authorized: value.vault_authorized,
+      shortfall:
+        typeof value.actual_collateral === "bigint"
+          ? value.recorded_collateral > value.actual_collateral
+            ? value.recorded_collateral - value.actual_collateral
+            : 0n
+          : undefined,
+      error: value.issue === 114 ? "Custody read unavailable" : undefined,
+    };
+  if (method === "config")
+    return { ...value, paused: await read(d, "credit", "is_paused") };
+  return value;
 }
 export type TxResult = {
   hash: string;
@@ -244,6 +233,10 @@ export async function transact(
     throw new Error(
       `Simulation rejected — ${kind === "collateral" ? `SAC: ${sim.error}` : decode(sim.error)}`,
     );
+  if (S.rpc.Api.isSimulationRestore(sim))
+    throw new Error(
+      "Restoration required. Restore archived state through the signed CLI before retrying this payment.",
+    );
   const built = assemble(tx, sim);
   const prepared = built.transaction;
   const signed = await signTransaction(prepared.toXDR(), {
@@ -291,4 +284,62 @@ export async function transact(
     (hash) => transactionStatus(d, hash),
     () => new Promise((resolve) => setTimeout(resolve, 1500)),
   );
+}
+
+export async function ledgerTimestamp(d: Deployment) {
+  const latest = await new S.rpc.Server(d.rpcUrl).getLatestLedger();
+  if (!latest.closeTime)
+    throw new Error("Latest closed ledger timestamp unavailable");
+  return BigInt(latest.closeTime);
+}
+
+export async function readScenarioResults(): Promise<any[]> {
+  try {
+    const response = await fetch("/scenarios-final2.json", {
+      cache: "no-store",
+    });
+    if (!response.ok)
+      throw new Error("Run the final-2 scenarios to publish result fixtures.");
+    const manifest = await response.json();
+    if (!Array.isArray(manifest.fixtures) || manifest.fixtures.length === 0)
+      throw new Error("No final-2 result fixtures have been published");
+    if (manifest.interfaceVersion !== "final-2")
+      throw new Error("Result fixture ABI mismatch");
+    return Promise.all(
+      manifest.fixtures.map(
+        async ({
+          scenario,
+          deployment,
+        }: {
+          scenario: string;
+          deployment: Deployment;
+        }) => {
+          try {
+            if (deployment.networkPassphrase !== S.Networks.TESTNET)
+              throw new Error("Only testnet result fixtures are supported");
+            const [position, custody] = await Promise.all([
+              read(deployment, "credit", "position", {
+                borrower: deployment.addresses.borrower,
+              }),
+              read(deployment, "credit", "custody_status"),
+            ]);
+            return {
+              scenario,
+              contract: deployment.contracts.credit,
+              position,
+              custody,
+            };
+          } catch (error) {
+            return {
+              scenario,
+              contract: deployment.contracts.credit,
+              error: decode(error),
+            };
+          }
+        },
+      ),
+    );
+  } catch (error) {
+    return [{ scenario: "Results unavailable", error: decode(error) }];
+  }
 }

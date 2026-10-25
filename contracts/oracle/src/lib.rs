@@ -1,6 +1,6 @@
 #![no_std]
-use rwa_common::{Error, OracleObservation, TTL_EXTEND, TTL_THRESHOLD};
-use soroban_sdk::{contract, contractimpl, contracttype, symbol_short, Address, Env};
+use rwa_common::{OracleError, OracleObservation, TTL_EXTEND};
+use soroban_sdk::{contract, contractimpl, contracttype, Address, Env};
 
 #[contract]
 pub struct MockNavOracle;
@@ -12,13 +12,16 @@ enum Key {
     Paused,
 }
 fn touch(e: &Env) {
-    e.storage().instance().extend_ttl(TTL_THRESHOLD, TTL_EXTEND);
+    let target = TTL_EXTEND.min(e.storage().max_ttl());
+    e.storage().instance().extend_ttl(target / 3, target);
+    e.deployer()
+        .extend_ttl(e.current_contract_address(), target / 3, target);
 }
-fn admin(e: &Env) -> Result<Address, Error> {
+fn admin(e: &Env) -> Result<Address, OracleError> {
     e.storage()
         .instance()
         .get(&Key::Admin)
-        .ok_or(Error::InvalidConfig)
+        .ok_or(OracleError::NoObservation)
 }
 
 #[contractimpl]
@@ -27,20 +30,19 @@ impl MockNavOracle {
         e.storage().instance().set(&Key::Admin, &admin);
         e.storage().instance().set(&Key::Paused, &false);
         touch(&e);
-        e.events().publish((symbol_short!("init"),), admin);
     }
-    pub fn publish(e: Env, price: i128, timestamp: u64) -> Result<(), Error> {
+    pub fn publish(e: Env, price: i128, timestamp: u64) -> Result<(), OracleError> {
         admin(&e)?.require_auth();
         let previous: Option<OracleObservation> = e.storage().instance().get(&Key::Observation);
         let sequence = match previous {
-            Some(p) => p.sequence.checked_add(1).ok_or(Error::ArithmeticOverflow)?,
+            Some(p) => p.sequence.checked_add(1).ok_or(OracleError::Overflow)?,
             None => 1,
         };
         let paused = e
             .storage()
             .instance()
             .get(&Key::Paused)
-            .ok_or(Error::InvalidConfig)?;
+            .ok_or(OracleError::NoObservation)?;
         let next = OracleObservation {
             price,
             decimals: 7,
@@ -50,26 +52,29 @@ impl MockNavOracle {
         };
         e.storage().instance().set(&Key::Observation, &next);
         touch(&e);
-        e.events().publish((symbol_short!("publish"),), next);
+        e.events()
+            .publish((soroban_sdk::Symbol::new(&e, "OraclePublished"),), next);
         Ok(())
     }
-    pub fn set_paused(e: Env, paused: bool) -> Result<(), Error> {
+    pub fn set_paused(e: Env, paused: bool) -> Result<(), OracleError> {
         admin(&e)?.require_auth();
         e.storage().instance().set(&Key::Paused, &paused);
         let previous: Option<OracleObservation> = e.storage().instance().get(&Key::Observation);
         if let Some(mut p) = previous {
             p.paused = paused;
-            p.sequence = p.sequence.checked_add(1).ok_or(Error::ArithmeticOverflow)?;
             e.storage().instance().set(&Key::Observation, &p);
         }
         touch(&e);
-        e.events().publish((symbol_short!("pause"),), paused);
+        e.events().publish(
+            (soroban_sdk::Symbol::new(&e, "OraclePauseChanged"),),
+            paused,
+        );
         Ok(())
     }
-    pub fn latest(e: Env) -> Result<OracleObservation, Error> {
+    pub fn latest(e: Env) -> Result<OracleObservation, OracleError> {
         e.storage()
             .instance()
             .get(&Key::Observation)
-            .ok_or(Error::NavUnavailable)
+            .ok_or(OracleError::NoObservation)
     }
 }

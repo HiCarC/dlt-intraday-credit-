@@ -1,0 +1,65 @@
+{
+  "completed": true,
+  "network": "testnet",
+  "fixture": "deployments/final2-probe-final2.json",
+  "target": 1555200,
+  "threshold": 518400,
+  "explicitKeys": [
+    "AAAABgAAAAF+tE+M1jhvZhbT9XBYv2x04pe/bmxc7vtpBOS/9PTcbwAAABQAAAAB",
+    "AAAABgAAAAFb29MZewU8VzN24k4JPxxWwUHTFrdcWRnx5rZTDLyjaQAAABQAAAAB",
+    "AAAABgAAAAFwLEV9DMcCpmyqmvomIGcbBzEkuL06aZbKMicv6pEEvAAAABQAAAAB",
+    "AAAAB7GxFv/+Kp4HYHPpwK16E1M7gzR7mvirJm+AuyT/WdO/",
+    "AAAABgAAAAEzktuvLiZpLBmN+xsabI8wj+S7U3tfwhWOkfw5Cl1BbwAAABQAAAAB",
+    "AAAAB/enwZ4zituESa3Z09tc+ENtWLghB0RoIVs80jHMVBWk",
+    "AAAABgAAAAEzktuvLiZpLBmN+xsabI8wj+S7U3tfwhWOkfw5Cl1BbwAAABAAAAABAAAAAQAAAA8AAAAIUG9zaXRpb24AAAAB",
+    "AAAABgAAAAEzktuvLiZpLBmN+xsabI8wj+S7U3tfwhWOkfw5Cl1BbwAAABAAAAABAAAAAgAAAA8AAAAIU3VwcGxpZXIAAAASAAAAAAAAAADcUk9HRbubfG8oJfwnCYLxuERNjBitkRbGCbWDJ/qYngAAAAE=",
+    "AAAABgAAAAEzktuvLiZpLBmN+xsabI8wj+S7U3tfwhWOkfw5Cl1BbwAAABAAAAABAAAAAgAAAA8AAAAKTGlxdWlkYXRvcgAAAAAAEgAAAAAAAAAACv+eLzoIHVgjYEZSTgs3s4sF9xpgBocL38xJqxWu6LQAAAAB",
+    "AAAABgAAAAEzktuvLiZpLBmN+xsabI8wj+S7U3tfwhWOkfw5Cl1BbwAAABAAAAABAAAAAgAAAA8AAAAKTGlxdWlkYXRvcgAAAAAAEgAAAAAAAAAAJy/avCnbz23JXgoJ6SRJWJTypRiMkRuxrnah0rZDa9QAAAAB",
+    "AAAABgAAAAF+tE+M1jhvZhbT9XBYv2x04pe/bmxc7vtpBOS/9PTcbwAAABAAAAABAAAAAgAAAA8AAAAHQmFsYW5jZQAAAAASAAAAATOS268uJmksGY37GxpsjzCP5LtTe1/CFY6R/DkKXUFvAAAAAQ==",
+    "AAAABgAAAAFb29MZewU8VzN24k4JPxxWwUHTFrdcWRnx5rZTDLyjaQAAABAAAAABAAAAAgAAAA8AAAAHQmFsYW5jZQAAAAASAAAAATOS268uJmksGY37GxpsjzCP5LtTe1/CFY6R/DkKXUFvAAAAAQ=="
+  ],
+  "actions": [
+    {
+      "label": "restore instance CB7LIT4M2Y4G6ZQW2P2XAWF7NR2OFF57NZWFZ3X3NECOJP7U6TOG7VJZ",
+      "stage": "confirmed",
+      "hash": "e8d1140a81d562c6342baf0fcede52251560537447d354e99e96da19e4e20845",
+      "ledger": 5386376,
+      "at": "2026-10-25T19:11:07.703Z"
+    },
+    {
+      "label": "restore instance CBN5XUYZPMCTYVZTO3RE4CJ7DRLMCQOTC23VYWIZ6HTLMUYMXSRWTCVU",
+      "stage": "confirmed",
+      "hash": "91400211af14c4fd7f26af07bca081b0a5d719c7ebb4836b9fb064a8348f7c59",
+      "ledger": 5386377,
+      "at": "2026-10-25T19:11:13.517Z"
+    },
+    {
+      "label": "restore instance CBYCYRL5BTDQFJTMVKNPUJRAM4NQOMJEXC6TU2MWZIZCOL7KSECLZLU7",
+      "stage": "confirmed",
+      "hash": "3b2a961ab2f111589b043713eaa8f979e9b65cfd7733830a9e6e6d4441496fcf",
+      "ledger": 5386378,
+      "at": "2026-10-25T19:11:17.518Z"
+    },
+    {
+      "label": "restore instance CAZZFW5PFYTGSLAZRX5RWGTMR4YI7ZF3KN5V7QQVR2I7YOIKLVAW7D3D",
+      "stage": "confirmed",
+      "hash": "c4c990c03cf0d05039ec7bf094523df342ba8e6ee64441ce306311449150082a",
+      "ledger": 5386379,
+      "at": "2026-10-25T19:11:23.174Z"
+    },
+    {
+      "label": "restore explicit persistent/code footprint",
+      "stage": "confirmed",
+      "hash": "fa7bde62e887b456722ef130444502f19e926b76d6663b04850c8bf0b27d0c0f",
+      "ledger": 5386380,
+      "at": "2026-10-25T19:11:27.678Z"
+    },
+    {
+      "label": "extend standalone instance/code/position/approvals/invoices",
+      "stage": "confirmed",
+      "hash": "750fcd730cab5f0eae1a904668b16538e83d9c44ce1525947ac0e9986a7c449e",
+      "ledger": 5386381,
+      "at": "2026-10-25T19:11:33.560Z"
+    }
+  ]
+}

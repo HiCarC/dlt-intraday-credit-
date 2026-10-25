@@ -147,7 +147,7 @@ function App() {
   const can = !!m && !busy;
   return (
     <main style={{ maxWidth: 1200, margin: "auto", padding: 28 }}>
-      <a href="/">Standalone recovery demo</a>
+      <a href="/">Standalone credit demo</a>
       <h1>Treasury Credit on Blend</h1>
       <p>One business · one isolated pool · Stellar testnet</p>
       <p role="note">

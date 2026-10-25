@@ -2,11 +2,15 @@
 // Keys stay in this Node process. The browser receives public addresses and
 // signed envelopes only. The signed transactions execute on real testnet.
 import { chromium } from "playwright";
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
-import { S, view, save, call, evidence } from "./network.mjs";
-const d = JSON.parse(readFileSync("deployments/browser.json", "utf8"));
-const secrets = JSON.parse(readFileSync(".demo-secrets/keys.json", "utf8"));
+import { S, view, save, call, evidence, sac } from "./network.mjs";
+const runDir = `docs/evidence/browser-${Date.now()}`;
+mkdirSync(runDir, { recursive: true });
+const d = JSON.parse(readFileSync("deployments/browser-final2.json", "utf8"));
+const secrets = JSON.parse(
+  readFileSync(".demo-secrets/final2-keys.json", "utf8"),
+);
 let role = "borrower";
 let cancelNext = false;
 const hashes = [];
@@ -19,6 +23,7 @@ const browser = await chromium.launch({
 });
 const context = await browser.newContext({
   viewport: { width: 1440, height: 1100 },
+  recordVideo: { dir: runDir, size: { width: 1280, height: 960 } },
 });
 await context.route("**/deployment.json", (route) =>
   route.fulfill({ json: d }),
@@ -249,7 +254,7 @@ try {
   await connected("outsider");
   await screen("Liquidation");
   await page.getByLabel("Intended liquidator").selectOption("outsider");
-  await page.getByLabel("Debt to repay").fill("500");
+  await page.getByLabel("Debt to repay").fill("50");
   await rejected(
     page.getByRole("button", { name: "Liquidate ↗", exact: true }),
     "UnauthorizedLiquidator",
@@ -258,6 +263,15 @@ try {
   await screen("Issuer / admin");
   await confirmed(
     page.getByRole("button", { name: "Approve demo outsider", exact: true }),
+  );
+  await sac(
+    S.Keypair.fromSecret(secrets.rwaIssuer),
+    d.contracts.collateral,
+    "set_authorized",
+    [
+      S.nativeToScVal(d.addresses.outsider, { type: "address" }),
+      S.nativeToScVal(false),
+    ],
   );
   await connected("outsider");
   await screen("Liquidation");
@@ -276,10 +290,10 @@ try {
     "position",
     { borrower: d.addresses.borrower },
   );
-  assert.equal(p.debt_amount, 3000000000n);
-  assert.equal(p.collateral_amount, 4000000000n);
+  assert.equal(p.debt_amount, 7500000000n);
+  assert.equal(p.collateral_amount, 9400000000n);
   await page.screenshot({
-    path: "deployments/browser-liquidation.png",
+    path: `${runDir}/liquidation.png`,
     fullPage: true,
   });
   await connected("rwaIssuer");
@@ -291,7 +305,7 @@ try {
   await connected("admin");
   await confirmed(
     page.getByRole("button", {
-      name: "Reconcile custody / record incident",
+      name: "Mark impaired (admin decision)",
       exact: true,
     }),
   );
@@ -301,16 +315,19 @@ try {
     .getByRole("button", { name: "New random reference", exact: true })
     .click();
   await page.getByLabel("Mock USD amount", { exact: true }).fill("1");
-  await rejected(
-    page.getByRole("button", { name: "Pay supplier", exact: false }),
-    "PositionImpaired",
+  await page.waitForTimeout(1000);
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Pay supplier", exact: false })
+      .isDisabled(),
+    true,
   );
   await screen("Treasury");
   await page.screenshot({
-    path: "deployments/browser-treasury.png",
+    path: `${runDir}/treasury.png`,
     fullPage: true,
   });
-  await page.getByLabel("Amount", { exact: true }).fill("300");
+  await page.getByLabel("Amount", { exact: true }).fill("750");
   await confirmed(
     page.getByRole("button", { name: "Repay Mock USD", exact: true }),
   );
@@ -319,56 +336,37 @@ try {
   await confirmed(
     page.getByRole("button", { name: "Authorize holder", exact: true }),
   );
-  await connected("admin");
-  await confirmed(
-    page.getByRole("button", {
-      name: "Approve debt-free collateral release",
-      exact: true,
-    }),
-  );
-  await connected("borrower");
-  await screen("Treasury");
-  await confirmed(
-    page.getByRole("button", {
-      name: "Withdraw recovered collateral",
-      exact: true,
-    }),
-  );
-  const released = await view(
+  const finalPosition = await view(
     S.Keypair.fromSecret(secrets.admin),
     d.contracts.credit,
     "position",
     { borrower: d.addresses.borrower },
   );
-  assert.equal(released.collateral_amount, 0n);
-  assert.equal(released.debt_amount, 0n);
-  assert.equal(released.impaired, true);
-  assert.equal(
-    await view(
-      S.Keypair.fromSecret(secrets.admin),
-      d.contracts.credit,
-      "release_approved",
-    ),
-    false,
+  assert.equal(finalPosition.collateral_amount, 9400000000n);
+  assert.equal(finalPosition.debt_amount, 0n);
+  assert.equal(finalPosition.impaired, true);
+  await connected("borrower");
+  await screen("Treasury");
+  await page.getByLabel("Amount", { exact: true }).fill("1");
+  await rejected(
+    page.getByRole("button", { name: "Withdraw RWA", exact: true }),
+    "PositionImpaired",
   );
-  await page.screenshot({
-    path: "deployments/browser-recovery.png",
-    fullPage: true,
-  });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({
-    path: "deployments/browser-mobile.png",
+    path: `${runDir}/mobile.png`,
     fullPage: true,
   });
   assert.deepEqual(browserErrors, []);
-  save("deployments/browser-evidence.json", {
+  save(`${runDir}/manifest.json`, {
     wallet:
       "Local Freighter protocol test adapter; not a real extension session",
     network: "Stellar testnet",
     completed: true,
     contracts: d.contracts,
     completedAt: new Date().toISOString(),
-    finalPosition: released,
+    finalPosition,
+    interfaceVersion: "final-2",
     cancellationAndExternalRefreshPassed: true,
     faultInjection: {
       failedReadsShowUnavailable: true,
