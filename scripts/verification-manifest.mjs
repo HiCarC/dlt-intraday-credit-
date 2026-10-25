@@ -75,6 +75,34 @@ if (!realWallet)
     remaining:
       "Repeat real Freighter borrower flow and recovery approval/release with separate signing accounts. No current-build real-wallet pass is claimed.",
   };
+// Admin and borrower extension coverage deliberately use separate fixtures.
+try {
+  const adminEvidence = read("freighter-admin-evidence.json");
+  const adminFixture = read("freighter-admin.json");
+  if (
+    realWallet.borrowerFlowCompleted &&
+    realWallet.borrowerRecoveryCompleted &&
+    adminEvidence.completed &&
+    adminEvidence.creditWasmSha256 === local.wasmSha256.rwa_credit_line &&
+    adminEvidence.contracts.credit === adminFixture.contracts.credit &&
+    adminEvidence.admin === adminFixture.addresses.admin &&
+    adminEvidence.admin !== adminFixture.addresses.borrower
+  ) {
+    realWallet = {
+      ...realWallet,
+      status:
+        "passed: real extension borrower and admin roles verified on separate fixtures",
+      completed: true,
+      adminExtensionCompleted: true,
+      adminEvidence: "deployments/freighter-admin-evidence.json",
+      adminFixture: adminFixture.contracts.credit,
+      coverageScope:
+        "Same real Freighter account exercised borrower and admin roles on different deployments. No claim of two real extension accounts in one deployment. Issuer actions and counterpart actions use CLI keys.",
+    };
+  }
+} catch {
+  /* Missing current admin proof leaves coverage partial. */
+}
 let ci;
 try {
   const runs = JSON.parse(

@@ -1,0 +1,11 @@
+{
+  "signingMode": "CLI issuer reauthorization",
+  "actions": [
+    {
+      "label": "SAC.set_authorized",
+      "hash": "d4a26235efc5cfa7e4090509e10ec109d51f8f86fe4ccba10a3df8680c73614a",
+      "ledger": 5384912,
+      "at": "2026-10-25T17:09:08.553Z"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-10-25T16:54:30.836Z",
+  "verifiedAt": "2026-10-25T17:10:46.119Z",
   "network": "testnet",
   "localChecks": "deployments/local-checks.json",
   "nativeTests": {
@@ -48,14 +48,14 @@
     }
   },
   "realWallet": {
-    "status": "partial: borrower and recovery withdrawal passed; real-extension admin approval pending",
+    "status": "passed: real extension borrower and admin roles verified on separate fixtures",
     "evidence": "deployments/freighter-recovery-evidence.json",
-    "verifiedAt": "2026-10-25T16:53:28.733Z",
-    "completed": false,
+    "verifiedAt": "2026-10-25T17:10:41.867Z",
+    "completed": true,
     "borrowerFlowCompleted": true,
     "borrowerRecoveryCompleted": true,
-    "adminExtensionCompleted": false,
-    "remaining": "Real extension admin approval awaits the user's second account. Admin/issuer incident actions in this fixture were signed through the local CLI, not Freighter.",
+    "adminExtensionCompleted": true,
+    "scope": "This borrower fixture uses CLI issuer/admin actions. Real extension admin coverage is recorded separately in freighter-admin-evidence.json when completed.",
     "contracts": {
       "collateral": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
       "debt": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
@@ -145,14 +145,17 @@
       "impairment_reason": {
         "tag": "VaultAuthorizationRevoked"
       }
-    }
+    },
+    "adminEvidence": "deployments/freighter-admin-evidence.json",
+    "adminFixture": "CBIDZWEHIJYEL6CD5OPTWJSW27G55J2W4CZIFPVL4HA6JP64ZWWSN2D4",
+    "coverageScope": "Same real Freighter account exercised borrower and admin roles on different deployments. No claim of two real extension accounts in one deployment. Issuer actions and counterpart actions use CLI keys."
   },
   "ci": {
     "conclusion": "failure",
-    "databaseId": 40210505315,
-    "headSha": "0d1225e72cef4c7308bec13d4ee6477391a53af4",
+    "databaseId": 40213952428,
+    "headSha": "a51ff39b8d430c898969a4a8b949272d272b1e78",
     "status": "completed",
-    "url": "https://github.com/Ynyesto/hack-meridian-2026/actions/runs/40210505315",
+    "url": "https://github.com/Ynyesto/hack-meridian-2026/actions/runs/40213952428",
     "annotations": [
       "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
       "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\""

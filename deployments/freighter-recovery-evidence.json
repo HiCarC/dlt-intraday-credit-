@@ -1,10 +1,10 @@
 {
-  "verifiedAt": "2026-10-25T16:53:28.733Z",
-  "completed": false,
+  "verifiedAt": "2026-10-25T17:10:41.867Z",
+  "completed": true,
   "borrowerFlowCompleted": true,
   "borrowerRecoveryCompleted": true,
   "adminExtensionCompleted": false,
-  "remaining": "Real extension admin approval awaits the user's second account. Admin/issuer incident actions in this fixture were signed through the local CLI, not Freighter.",
+  "scope": "This borrower fixture uses CLI issuer/admin actions. Real extension admin coverage is recorded separately in freighter-admin-evidence.json when completed.",
   "contracts": {
     "collateral": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
     "debt": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",

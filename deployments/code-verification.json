@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-10-25T16:48:41.019Z",
+  "verifiedAt": "2026-10-25T17:08:12.655Z",
   "network": "testnet",
   "fixtures": [
     "interactive",
@@ -8,7 +8,8 @@
     "clawback",
     "oracle",
     "browser",
-    "freighter"
+    "freighter",
+    "freighter-admin"
   ],
   "executables": [
     {
@@ -203,6 +204,34 @@
       "fixture": "freighter",
       "component": "credit",
       "address": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "6f610427629ff250ea8738a7f3dd85ff509ca0f21ac7c23653374d18b00e2c05",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "freighter-admin",
+      "component": "collateral",
+      "address": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "freighter-admin",
+      "component": "debt",
+      "address": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "freighter-admin",
+      "component": "oracle",
+      "address": "CBOKNQLUTWUCJ76L73CQBPDDY5FBABWFQRPVCOZXUVPXRDK3C24QCKWP",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "0dff12f8d05a66186723303a22408b7a4dae919963e3231f853c6d5889d3efb6",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "freighter-admin",
+      "component": "credit",
+      "address": "CBIDZWEHIJYEL6CD5OPTWJSW27G55J2W4CZIFPVL4HA6JP64ZWWSN2D4",
       "type": "contractExecutableWasm",
       "wasmSha256": "6f610427629ff250ea8738a7f3dd85ff509ca0f21ac7c23653374d18b00e2c05",
       "localBuildMatches": true
