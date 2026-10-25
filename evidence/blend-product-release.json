@@ -1,0 +1,111 @@
+{
+  "at": "2026-10-25T22:45:04.347Z",
+  "releaseReady": false,
+  "network": "testnet",
+  "interfaceVersion": "blend-product-v1",
+  "contracts": {
+    "collateral": "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
+    "usd": "CCGSA2BYXOFV6XGZA5DBLJUXFO2WOB22WHW736NXRRTQFHGZDGAXR62A",
+    "usdt": "CDBB3EXMCZP2QMV7XRYHAZ6SO2NSXKLM42PCJ43SX6X2HV2AQIAPQE6A",
+    "services": "CBRWNBSAGSO4W67W3CYGL7WGYM3NG5QGXESZ2Y6EYKPTCGJSCRCKUUZH",
+    "pool": "CBUN4WUCPGTKUP7HBJ52ZPSFVHA4V67CTCRGPRMMUSZXVGCJAF33A4MX",
+    "controller": "CCCFCRE4TF7G377RQOUCXNAKCEXKDARJM6PUPVL7HOHKJVD73LX2NH7Z"
+  },
+  "wasm": {
+    "pool": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+    "controller": "d12772e9de897971734a062a466ef9527f1f1b7d0a8f25d7e1aeb2fc9d2b0585",
+    "services": "7267e252a20b2bca1e6de7977385610144884fbd4466319139aa48713b5cd61a"
+  },
+  "poolProvenance": {
+    "repository": "https://github.com/blend-capital/blend-contracts-v2",
+    "release": "v2.0.0_pool_cli22.0.1",
+    "commit": "c19abee5b9be4f49e0cda9057e87d343e5dcc095",
+    "source": "https://github.com/blend-capital/blend-contracts-v2/releases/download/v2.0.0_pool_cli22.0.1/pool_v2.0.0.wasm",
+    "sha256": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+    "license": "MIT",
+    "note": "Official release binary used without patching. Fixture oracle, backstop data and assets are synthetic. No claim of mainnet route eligibility."
+  },
+  "checks": {
+    "contractTests": 18,
+    "backendTests": 12,
+    "bindingsMatch": true,
+    "officialPoolHashMatches": true,
+    "compiledWorkerLocalAuthentication": true,
+    "browserAdapter": true,
+    "browserReconciliationErrors": []
+  },
+  "evidence": {
+    "treasury-testnet-latest": {
+      "path": "evidence/treasury-testnet-latest.json",
+      "sha256": "11c06c95f3b04ff345511bb51c510713b05be0606fc1d6aca21aaabe6e6c2f4a",
+      "passed": true,
+      "at": "2026-10-25T22:06:28.272Z",
+      "scope": "Actual Blend pool WASM, synthetic assets and dependencies; CLI signers."
+    },
+    "blend-product-incidents": {
+      "path": "evidence/blend-product-incidents.json",
+      "sha256": "bcd638dde7436f94b8b079dfe825994fc5d772d06085a76b6a3ca3a16c678804",
+      "passed": true,
+      "at": "2026-10-25T22:11:18.521Z",
+      "scope": "CLI/keeper signers, actual Stellar testnet, synthetic assets and dependencies; no native extension claim"
+    },
+    "blend-agent-check": {
+      "path": "evidence/blend-agent-check.json",
+      "sha256": "942e37dd83aeac0235816ebcaf8559eaff27c341afd0a30c6a9a1204ad8f23f0",
+      "passed": true,
+      "at": "2026-10-25T22:36:57.214Z",
+      "scope": "Actual testnet CLI/keeper verification; synthetic tokens, no native wallet claim"
+    },
+    "treasury-auction": {
+      "path": "evidence/treasury-auction.json",
+      "sha256": "2189543c60c69088ffbce8532a0312e2087d649bbcc28c3466bab9bb7165683f",
+      "passed": true,
+      "at": "2026-10-25T22:32:02.883Z",
+      "scope": "Real Blend V2 pool on testnet; synthetic assets/prices/backstop; team-funded early auction fill. No commercial liquidation demand proven."
+    },
+    "treasury-rollback": {
+      "path": "evidence/treasury-rollback.json",
+      "sha256": "22f914980e2c77bc6ba8b153435e0f758ea24a2f40422a10931efff9c33c329a",
+      "passed": true,
+      "at": "2026-10-25T22:36:08.032Z",
+      "scope": "Actual testnet execution failure after a valid simulation, followed by successful retry only after confirmed failure and restored recipient trustline. Synthetic asset, dedicated recipient account."
+    },
+    "treasury-browser": {
+      "path": "evidence/treasury-browser.json",
+      "sha256": "417c7675fc0bb92b520e81e8776f170fe0a0ae5782188abd9b3f6d5ba127cf00",
+      "passed": true,
+      "at": "2026-10-25T22:44:49.405Z",
+      "scope": "Automated test wallet adapter, not native Freighter"
+    },
+    "blend-worker-preview": {
+      "path": "evidence/blend-worker-preview.json",
+      "sha256": "d7b3ebbaa4912c458da6d2a43b36e6ee76556a39e5d91131bb64baf5bf1632c5",
+      "passed": true,
+      "at": "2026-10-25T22:39:09.819Z",
+      "scope": "Local compiled Workers runtime with persistent D1; CLI wallet signatures, not public deployment or native Freighter"
+    }
+  },
+  "recording": {
+    "path": "evidence/blend-product-demo.webm",
+    "sha256": "c84fcfca7ae312b0bc24f43fc7a3ae40fa617ee2d98aafb36a4b0c5a25cafc85",
+    "type": "Automated wallet adapter; not native Freighter"
+  },
+  "incompleteGates": [
+    "Public HTTPS Sites deployment: connected identity has no editor access to the existing Site",
+    "Dedicated hosted service secrets and unattended 15-minute upkeep verification",
+    "Distinct actual Freighter business and approver acceptance",
+    "Public reviewer source access"
+  ],
+  "hosting": {
+    "projectId": "appgprj_6ade7947c3cc819189e7aa21036960f8",
+    "deployedUrl": null,
+    "hostedRevision": null
+  },
+  "limits": [
+    "Synthetic collateral/debt tokens, oracle, backstop responses and liquidity",
+    "No mainnet or regulatory acceptance",
+    "Pooled deficit attribution remains undetermined",
+    "Pool code-pin failure can block exits; no recovery upgrade interface",
+    "Archived-state guard tested with an RPC simulation fixture, not live archival"
+  ]
+}

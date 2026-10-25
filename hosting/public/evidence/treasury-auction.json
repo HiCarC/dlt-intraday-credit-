@@ -1,0 +1,200 @@
+{
+  "at": "2026-10-25T22:32:02.883Z",
+  "passed": true,
+  "controller": "CCHG5TVAUCTHUDESCB342Q3VYRSY6LAVZO47ZRQO73W5VAOZI55STKBP",
+  "pool": "CCDVY23TKV2KTSJBQ7JIS4XQOFKBBO7GBBCYXCYZRDYYCLR2SG2NZB6C",
+  "scope": "Real Blend V2 pool on testnet; synthetic assets/prices/backstop; team-funded early auction fill. No commercial liquidation demand proven.",
+  "wasm": "d12772e9de897971734a062a466ef9527f1f1b7d0a8f25d7e1aeb2fc9d2b0585",
+  "results": {
+    "before": {
+      "collateral": [
+        [
+          0,
+          "10000000000"
+        ]
+      ],
+      "liabilities": [
+        [
+          1,
+          "5999999444"
+        ]
+      ],
+      "supply": []
+    },
+    "auction": {
+      "bid": [
+        [
+          "CCGSA2BYXOFV6XGZA5DBLJUXFO2WOB22WHW736NXRRTQFHGZDGAXR62A",
+          "2999999722"
+        ]
+      ],
+      "block": 5388777,
+      "lot": [
+        [
+          "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
+          "4275001000"
+        ]
+      ]
+    },
+    "after": {
+      "collateral": [
+        [
+          0,
+          "9957249990"
+        ]
+      ],
+      "liabilities": [
+        [
+          1,
+          "2999999722"
+        ]
+      ],
+      "supply": []
+    },
+    "liquidatorAcquiredPositionsWhileIssuerRevoked": true,
+    "unauthorizedUnderlyingWithdrawalRejected": true,
+    "restoredAuthorizationAllowedWithdrawal": true,
+    "appPausedDuringExternalFill": true
+  },
+  "receipts": [
+    {
+      "label": "deploy treasury",
+      "stage": "confirmed",
+      "hash": "8a3a3774e1f952570227b65941eb90e5dfb1e34cd9c4bcd4308a8e82c61cbe2c",
+      "ledger": 5388767,
+      "at": "2026-10-25T22:30:22.576Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "d0a301d5bbe7a88a5d292218a3481ac8e2d66f911aa7d3cd2d31ed94674c5dbc",
+      "ledger": 5388768,
+      "at": "2026-10-25T22:30:28.823Z"
+    },
+    {
+      "label": "treasury.approve_route",
+      "stage": "confirmed",
+      "hash": "8bdd5a4f01ad4e9f296c5a4fca3b4a438f14aabe292343226bebdafda9bcb1e0",
+      "ledger": 5388769,
+      "at": "2026-10-25T22:30:33.729Z"
+    },
+    {
+      "label": "blendFixture.set_prices",
+      "stage": "confirmed",
+      "hash": "72602234063ee36cfc271d299cefb38cad7aa277ca60bcb784594827dc1fc3b6",
+      "ledger": 5388770,
+      "at": "2026-10-25T22:30:37.563Z"
+    },
+    {
+      "label": "treasury.supply",
+      "stage": "confirmed",
+      "hash": "d7bff5b4042d66cc6e7cb20e150fe895ca3e7cf44469a8b266e6b453f0ea6428",
+      "ledger": 5388771,
+      "at": "2026-10-25T22:30:43.203Z"
+    },
+    {
+      "label": "treasury.approve_payment",
+      "stage": "confirmed",
+      "hash": "ec3a6130063e0aace0cf29876e5b25f22d6fcaa38636109caf69e259ce6db55f",
+      "ledger": 5388772,
+      "at": "2026-10-25T22:30:47.829Z"
+    },
+    {
+      "label": "treasury.pay",
+      "stage": "confirmed",
+      "hash": "35573046a4c1fc5da0be15560c1b8958dbe515650761b1d0df12ae78d2d49b1b",
+      "ledger": 5388773,
+      "at": "2026-10-25T22:30:53.414Z"
+    },
+    {
+      "label": "treasury.set_paused",
+      "stage": "confirmed",
+      "hash": "d09b567a5dd7e81383e9f30d0974254410d8a779dcfc758e8101893ed6c54b69",
+      "ledger": 5388774,
+      "at": "2026-10-25T22:30:57.294Z"
+    },
+    {
+      "label": "blendFixture.set_prices",
+      "stage": "confirmed",
+      "hash": "6ce12baf0340e1aea3b7be711e0e41e75d2567b241f9c69f8c44da6d3f740ccf",
+      "ledger": 5388775,
+      "at": "2026-10-25T22:31:03.123Z"
+    },
+    {
+      "label": "blendPool.new_auction",
+      "stage": "confirmed",
+      "hash": "e8bacd27617b5bdee7314a2dac200c550c1da14fb5d259963b45c0a63d8fdede",
+      "ledger": 5388776,
+      "at": "2026-10-25T22:31:08.815Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "4371825db192f8b71aa6a3f8d4e65f3b977ec0a7a0d6e7657e49d08835702940",
+      "ledger": 5388777,
+      "at": "2026-10-25T22:31:12.917Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "ddd462087aa526922d2d5fc9f7e55afa5be7986f7f792ce35f47261df03ddf16",
+      "ledger": 5388778,
+      "at": "2026-10-25T22:31:17.503Z"
+    },
+    {
+      "label": "blendPool.submit",
+      "stage": "confirmed",
+      "hash": "5d4df878cc54df87b9faeb6f1e063f2cbdab1bbfc25ed4c206781620b9ffe2b7",
+      "ledger": 5388779,
+      "at": "2026-10-25T22:31:23.117Z"
+    },
+    {
+      "label": "issuer-revoked liquidator cannot withdraw underlying",
+      "stage": "simulation",
+      "expectedRejection": true,
+      "at": "2026-10-25T22:31:25.180Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "dc6903a88f04d836fcf82f12e4dcb4e5455ea227c0471ba9c22d6bf8625fcbc3",
+      "ledger": 5388781,
+      "at": "2026-10-25T22:31:32.809Z"
+    },
+    {
+      "label": "blendPool.submit",
+      "stage": "confirmed",
+      "hash": "e3e03050bb4f53305529b4ee8ff75e97b89c584260e755aa5add6779dd27a2da",
+      "ledger": 5388782,
+      "at": "2026-10-25T22:31:38.012Z"
+    },
+    {
+      "label": "blendFixture.set_prices",
+      "stage": "confirmed",
+      "hash": "190d9609349186f4e58a94a88d49c77abf7fa2808f5494037ef030ee09403775",
+      "ledger": 5388783,
+      "at": "2026-10-25T22:31:42.806Z"
+    },
+    {
+      "label": "treasury.repay",
+      "stage": "confirmed",
+      "hash": "ef9a96cae4ecf889b0ab4b113656ac4ddae814a5e99a16f6ddf85312dd4cbb7a",
+      "ledger": 5388784,
+      "at": "2026-10-25T22:31:48.291Z"
+    },
+    {
+      "label": "treasury.withdraw",
+      "stage": "confirmed",
+      "hash": "2b7e31f4463bbfd8e1dce600799f7976e5d30f225c8b5542c804f49870558baf",
+      "ledger": 5388785,
+      "at": "2026-10-25T22:31:53.467Z"
+    },
+    {
+      "label": "blendFixture.set_prices",
+      "stage": "confirmed",
+      "hash": "24a88e703d666e49ecd96ff32ef567f29ab84d6bdd940790c4f4fdb2c79c6a44",
+      "ledger": 5388787,
+      "at": "2026-10-25T22:32:02.866Z"
+    }
+  ]
+}

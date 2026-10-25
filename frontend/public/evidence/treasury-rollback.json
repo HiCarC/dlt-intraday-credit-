@@ -1,0 +1,82 @@
+{
+  "at": "2026-10-25T22:36:08.032Z",
+  "passed": true,
+  "scope": "Actual testnet execution failure after a valid simulation, followed by successful retry only after confirmed failure and restored recipient trustline. Synthetic asset, dedicated recipient account.",
+  "controller": "CAGDG2EVWH5XZRW23S24H3JRUBOJY3XS5B2R7QAVLULLXVRK54XDYM4V",
+  "recipient": "GDHHEGO37STUFK5RQKV3SIYDV523NJO5RE643ZJGTAXHPAUJ23YNG4YO",
+  "failedHash": "76791a1ceb745d6d46f6ac145af9c01b561e46e58e4ab4ed9a63d27729ba6964",
+  "checks": {
+    "validSimulationBeforeRecipientChange": true,
+    "ledgerExecutionFailed": true,
+    "blendPositionUnchanged": true,
+    "poolCashUnchanged": true,
+    "invoiceNotConsumed": true,
+    "sameApprovalSucceededAfterTrustlineRestored": true,
+    "finalDebt": "0"
+  },
+  "receipts": [
+    {
+      "label": "dedicated rollback recipient trustline",
+      "stage": "confirmed",
+      "hash": "df16231e65d484dae94f09157150674d38d4dbef10d2d8f76b6f71cdb5fc8c65",
+      "ledger": 5388828,
+      "at": "2026-10-25T22:35:27.628Z"
+    },
+    {
+      "label": "treasury.supply",
+      "stage": "confirmed",
+      "hash": "bb4f42b70ddd8f828080d3357f61f4e66aaa787bb430f2a19f7b6c44d661946e",
+      "ledger": 5388829,
+      "at": "2026-10-25T22:35:33.384Z"
+    },
+    {
+      "label": "treasury.approve_payment",
+      "stage": "confirmed",
+      "hash": "9f13b831f78a32a0c078f5fe28bf92f2e2740baeeb8386421e399b780e2b00c6",
+      "ledger": 5388830,
+      "at": "2026-10-25T22:35:37.830Z"
+    },
+    {
+      "label": "remove empty recipient trustline after quote",
+      "stage": "confirmed",
+      "hash": "03a8896f7f2f04f538acf20bd3ab3a079f8b6ddcb01a24cabe128da3cbcf8532",
+      "ledger": 5388831,
+      "at": "2026-10-25T22:35:42.730Z"
+    },
+    {
+      "label": "supplier transfer fails at ledger execution after valid quote",
+      "hash": "76791a1ceb745d6d46f6ac145af9c01b561e46e58e4ab4ed9a63d27729ba6964",
+      "ledger": 5388832,
+      "status": "FAILED",
+      "expectedRollback": true
+    },
+    {
+      "label": "restore dedicated recipient trustline",
+      "stage": "confirmed",
+      "hash": "0ddec8af974f98568a1be83d91a9bc6c8823eb33ef9350c693bf55f85583ae5c",
+      "ledger": 5388833,
+      "at": "2026-10-25T22:35:52.247Z"
+    },
+    {
+      "label": "treasury.pay",
+      "stage": "confirmed",
+      "hash": "f58ada38de4069c05fce4675200ee7c17973335d5c0aa4dc96c585a9de476b75",
+      "ledger": 5388834,
+      "at": "2026-10-25T22:35:57.106Z"
+    },
+    {
+      "label": "treasury.repay",
+      "stage": "confirmed",
+      "hash": "31a8516a8d1e255d2da1943d146f8cb584ebe19ab8db348d9f7d0063f2507d95",
+      "ledger": 5388835,
+      "at": "2026-10-25T22:36:03.448Z"
+    },
+    {
+      "label": "treasury.withdraw",
+      "stage": "confirmed",
+      "hash": "f36e02266b8a797b9362aae7d474820ddfe06836bf0c0b884eec4f67ca91f3d2",
+      "ledger": 5388836,
+      "at": "2026-10-25T22:36:07.627Z"
+    }
+  ]
+}

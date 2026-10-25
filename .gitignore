@@ -23,3 +23,5 @@
 
 /.treasury-data/
 /hosting/.dev.vars*
+
+/evidence/browser-video/

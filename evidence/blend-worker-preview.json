@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "at": "2026-10-25T22:39:09.819Z",
+  "origin": "http://127.0.0.1:5181",
+  "scope": "Local compiled Workers runtime with persistent D1; CLI wallet signatures, not public deployment or native Freighter",
+  "controller": "CCCFCRE4TF7G377RQOUCXNAKCEXKDARJM6PUPVL7HOHKJVD73LX2NH7Z",
+  "checks": [
+    "Public testnet status and exact manifest match",
+    "Private records reject anonymous access",
+    "Business and approver signatures verify in Worker WebCrypto",
+    "One-use challenges and logout enforced",
+    "Cross-origin writes rejected"
+  ]
+}

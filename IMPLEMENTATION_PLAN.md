@@ -1,3 +1,5 @@
+> Historical standalone design. Superseded for the active product by [Blend specification](docs/blend-product-spec.md).
+
 # Final implementation plan: PermissionedRWA Credit
 
 Version: final-2. Date: 2026-10-25. Network: Stellar testnet only.

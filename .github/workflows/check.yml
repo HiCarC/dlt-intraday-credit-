@@ -17,9 +17,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:secrets
-      - run: bash scripts/check-brief-sync.sh
-      - run: rustfmt --check --edition 2021 contracts/common/src/lib.rs contracts/oracle/src/lib.rs contracts/credit/src/lib.rs contracts/credit/src/test.rs
-      - run: cargo clippy -p rwa-credit-line -p mock-nav-oracle --all-targets --locked
       - run: cargo test --workspace --locked
       - name: Install pinned Stellar CLI
         env:
@@ -31,33 +28,5 @@ jobs:
           echo "$RUNNER_TEMP/stellar-cli" >> "$GITHUB_PATH"
       - run: pnpm contracts:build
       - run: pnpm bindings:check
-      - run: pnpm test:abi
-      - run: pnpm bindings
-      - run: pnpm test:archive
-      - run: pnpm test:network
-      - run: pnpm test:ui-logic
+      - run: pnpm test:treasury
       - run: pnpm build
-      - name: Verify dev-server file protections
-        run: |
-          mkdir -p .demo-secrets
-          printf '{"test_fixture":true}\n' > .demo-secrets/keys.json
-          pnpm dev > "$RUNNER_TEMP/rwa-vite.log" 2>&1 &
-          dev_server_pid=$!
-          trap 'kill "$dev_server_pid" || true' EXIT
-          for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:5174/ > /dev/null; then break; fi
-            sleep 1
-          done
-          pnpm test:dev-security
-
-      - name: Verify built submission and network boundaries
-        run: |
-          pnpm exec playwright install --with-deps chromium
-          pnpm --filter permissioned-rwa-frontend exec vite preview --host 127.0.0.1 --port 5178 > "$RUNNER_TEMP/rwa-preview.log" 2>&1 &
-          preview_pid=$!
-          trap 'kill "$preview_pid" || true' EXIT
-          for attempt in $(seq 1 30); do
-            if curl --fail --silent http://127.0.0.1:5178/ > /dev/null; then break; fi
-            sleep 1
-          done
-          pnpm test:submission

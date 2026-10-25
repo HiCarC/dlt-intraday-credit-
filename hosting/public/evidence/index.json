@@ -1,0 +1,38 @@
+{
+  "status": "Testnet prototype. CLI, adapter, native-wallet and hosted acceptance are reported separately; see release gates. The recording uses an automated wallet adapter, not native Freighter.",
+  "artifacts": [
+    {
+      "title": "Compiled Worker/D1 authentication checks",
+      "href": "/evidence/blend-worker-preview.json"
+    },
+    {
+      "title": "Both debt routes — CLI testnet proof",
+      "href": "/evidence/treasury-testnet-latest.json"
+    },
+    {
+      "title": "Authorized agent and guardian incident proof",
+      "href": "/evidence/blend-product-incidents.json"
+    },
+    {
+      "title": "Native agent and borrower-freeze checks",
+      "href": "/evidence/blend-agent-check.json"
+    },
+    {
+      "title": "Standard Blend auction proof",
+      "href": "/evidence/treasury-auction.json"
+    },
+    {
+      "title": "Atomic transfer failure rollback",
+      "href": "/evidence/treasury-rollback.json"
+    },
+    {
+      "title": "Browser adapter execution",
+      "href": "/evidence/treasury-browser.json"
+    },
+    {
+      "title": "Release gates and code identities",
+      "href": "/evidence/blend-product-release.json"
+    }
+  ],
+  "video": "/evidence/demo.webm"
+}

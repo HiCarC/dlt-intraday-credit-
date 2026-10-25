@@ -12,7 +12,11 @@ import {
   save,
   evidence,
 } from "./network.mjs";
-const m = JSON.parse(readFileSync(process.env.TREASURY_MANIFEST ?? "deployments/blend-product-testnet.json")),
+const m = JSON.parse(
+    readFileSync(
+      process.env.TREASURY_MANIFEST ?? "deployments/blend-product-testnet.json",
+    ),
+  ),
   secrets = JSON.parse(readFileSync(".demo-secrets/blend-product-keys.json"));
 const keys = Object.fromEntries(
   Object.entries(secrets).map(([k, v]) => [k, S.Keypair.fromSecret(v)]),
@@ -54,6 +58,16 @@ try {
     a(controller),
     S.nativeToScVal(true, { type: "bool" }),
   ]);
+  await call(
+    keys.admin,
+    controller,
+    "approve_route",
+    {
+      expires_at: BigInt(Math.floor(Date.now() / 1000) + 86400),
+      evidence_hash: S.hash(Buffer.from("testnet auction route")),
+    },
+    "treasury",
+  );
   await prices(U);
   await call(
     keys.borrower,
@@ -99,7 +113,7 @@ try {
     "treasury",
   );
   const auction = await call(
-    keys.outsider,
+    keys.supplier,
     m.contracts.pool,
     "new_auction",
     {

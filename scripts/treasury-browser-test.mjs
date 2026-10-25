@@ -3,9 +3,19 @@ import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { S, view, save, call } from "./network.mjs";
-const messageHash = s=>S.hash(Buffer.concat([Buffer.from("Stellar Signed Message:\n"),Buffer.from(s)]));
-const m = JSON.parse(readFileSync(process.env.TREASURY_MANIFEST ?? "deployments/blend-product-testnet.json"));
-const secrets = JSON.parse(readFileSync(".demo-secrets/blend-product-keys.json"));
+const uiURL = process.env.DEMO_UI_URL ?? "http://127.0.0.1:5182/";
+const messageHash = (s) =>
+  S.hash(
+    Buffer.concat([Buffer.from("Stellar Signed Message:\n"), Buffer.from(s)]),
+  );
+const m = JSON.parse(
+  readFileSync(
+    process.env.TREASURY_MANIFEST ?? "deployments/blend-product-testnet.json",
+  ),
+);
+const secrets = JSON.parse(
+  readFileSync(".demo-secrets/blend-product-keys.json"),
+);
 let role = "borrower",
   cancel = false,
   failReads = false,
@@ -20,6 +30,7 @@ const browser = await chromium.launch({
 });
 const context = await browser.newContext({
   viewport: { width: 1440, height: 1100 },
+  recordVideo: { dir: "evidence/browser-video" },
 });
 await context.route(/soroban-testnet\.stellar\.org/, async (route) => {
   const req = route.request();
@@ -70,7 +81,7 @@ await context.exposeBinding("walletBridge", async (_, r) => {
   if (r.type === "SUBMIT_BLOB") {
     assert(
       r.blob.startsWith(
-        "Treasury Credit login\nOrigin: http://127.0.0.1:5174\n",
+        `Treasury Credit login\nOrigin: ${new URL(uiURL).origin}\n`,
       ),
     );
     assert(r.blob.includes(key.publicKey()));
@@ -136,7 +147,13 @@ await context.addInitScript(() =>
   }),
 );
 const page = await context.newPage();
+let passed = false;
 const errors = [];
+const reconciliationErrors = [];
+page.on("response", async (r) => {
+  if (r.url().endsWith("/payments/reconcile") && r.status() >= 400)
+    reconciliationErrors.push(await r.text());
+});
 page.on("pageerror", (e) => errors.push(String(e)));
 async function connected(next) {
   role = next;
@@ -187,7 +204,7 @@ async function confirmed(button) {
   return hash;
 }
 try {
-  await page.goto("http://127.0.0.1:5174/treasury.html");
+  await page.goto(uiURL);
   await page
     .getByText("Live reads", { exact: false })
     .waitFor({ timeout: 30000 });
@@ -205,6 +222,9 @@ try {
       .getByRole("button", { name: "Attest supplier verification" })
       .click();
     await page.getByLabel("Debt asset").selectOption(asset);
+    await page
+      .getByLabel("Invoice reference")
+      .fill(`Browser fixture ${asset} ${Date.now()}`);
     const prepared = page.waitForResponse(
       (r) =>
         r.url().endsWith("/api/treasury/payments") &&
@@ -331,6 +351,9 @@ try {
     path: "evidence/treasury-browser.png",
     fullPage: true,
   });
+  assert.deepEqual(reconciliationErrors, []);
+  assert.deepEqual(errors, []);
+  passed = true;
   save("evidence/treasury-browser.json", {
     at: new Date().toISOString(),
     passed: true,
@@ -339,6 +362,7 @@ try {
     hashes,
     checks,
     browserErrors: errors,
+    reconciliationErrors,
   });
   console.log(
     JSON.stringify(
@@ -347,6 +371,11 @@ try {
       2,
     ),
   );
+} catch (error) {
+  console.error(await page.locator("body").innerText());
+  throw error;
 } finally {
+  await context.close();
+  if (passed) await page.video().saveAs("evidence/blend-product-demo.webm");
   await browser.close();
 }

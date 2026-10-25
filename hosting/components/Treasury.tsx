@@ -41,7 +41,9 @@ export default function App() {
     [contactId, setContactId] = useState("");
   const [admission, setAdmission] = useState<any>();
   const [incidents, setIncidents] = useState<any[]>([]);
-  const [routeEvidence, setRouteEvidence] = useState("Synthetic testnet route; no regulatory approval");
+  const [routeEvidence, setRouteEvidence] = useState(
+    "Synthetic testnet route; no regulatory approval",
+  );
   const refreshing = useRef<Promise<void> | null>(null);
   async function refresh(man = m, force = false) {
     if (!man) return;
@@ -139,7 +141,12 @@ export default function App() {
       throw new Error(
         "Recheck the pending transaction before submitting another operation",
       );
-    if (["supply","approve_payment","pay"].includes(method) && (!admission?.active || BigInt(admission.expires_at) <= BigInt(Math.floor(Date.now()/1000)))) throw Error("Route is suspended, unapproved or expired");
+    if (
+      ["supply", "approve_payment", "pay"].includes(method) &&
+      (!admission?.active ||
+        BigInt(admission.expires_at) <= BigInt(Math.floor(Date.now() / 1000)))
+    )
+      throw Error("Route is suspended, unapproved or expired");
     const r = await transact(m, wallet, method, args, (h) =>
       record({ hash: h, stage: "pending" }),
     );
@@ -403,18 +410,135 @@ export default function App() {
       </section>
       <section>
         <h2>Route admission and issuer incidents</h2>
-        <p>Technical testnet admission: <strong>{admission ? admission.active ? BigInt(admission.expires_at) > BigInt(Math.floor(Date.now()/1000)) ? "APPROVED_TESTNET" : "EXPIRED" : "SUSPENDED / NOT APPROVED" : "Unavailable"}</strong>. This is not legal or institutional approval.</p>
-        <p>Authorized token agent: <code>{m?.agent}</code>. Original issuer remains part of the asset identity. The agent has native token-admin powers.</p>
-        <p>Unattended monitoring: {connector?.monitor?.available ? connector.monitor.lastSuccess : "Unavailable / not yet run"}. Open incidents: {connector?.monitor?.openIncidents ?? "Unknown"}.</p>
-        <button disabled={!can} onClick={()=>run(async()=>{const response=await fetch("/api/treasury/maintenance/tick",{method:"POST"});return response.json();})}>Observe and maintain demo now</button>
-        <label>Route evidence note <input value={routeEvidence} onChange={e=>setRouteEvidence(e.target.value)}/></label>
-        <button disabled={!can||!approver||!session} onClick={()=>run(async()=>{
-          await api("/routes",{state:"EVIDENCE_PENDING",evidence:routeEvidence});
-          const activation=await api("/routes/activation",{});
-          return send("approve_route",{expires_at:BigInt(activation.expires_at),evidence_hash:Uint8Array.from(activation.evidence_hash.match(/../g).map((x:string)=>parseInt(x,16)))});
-        })}>Approve or renew testnet route</button>
-        <button disabled={!can||!approver} onClick={()=>run(()=>send("suspend_route",{actor:wallet,reason_ref:S.hash(new TextEncoder().encode("Manual route suspension"))}))}>Suspend route</button>
-        {incidents.map(i=><article key={i.id}><h3>{i.kind} · {i.status}</h3><p>Pool loss attribution: {i.lossAttribution}. Recording an incident does not forgive debt or repair Blend accounting.</p>{i.hash&&<a href={`https://stellar.expert/explorer/testnet/tx/${i.hash}`} target="_blank" rel="noreferrer">Issuer transaction</a>}<pre>{pretty(i)}</pre>{i.status!=="RESOLVED"&&<button disabled={!can||!approver||!session} onClick={()=>run(()=>api("/incidents/resolve",{id:i.id,note:routeEvidence}))}>Record incident resolution (does not reactivate)</button>}</article>)}
+        <p>
+          Technical testnet admission:{" "}
+          <strong>
+            {admission
+              ? admission.active
+                ? BigInt(admission.expires_at) >
+                  BigInt(Math.floor(Date.now() / 1000))
+                  ? "APPROVED_TESTNET"
+                  : "EXPIRED"
+                : "SUSPENDED / NOT APPROVED"
+              : "Unavailable"}
+          </strong>
+          . This is not legal or institutional approval.
+        </p>
+        <p>
+          Authorized token agent: <code>{m?.agent}</code>. Original issuer
+          remains part of the asset identity. The agent has native token-admin
+          powers.
+        </p>
+        <p>
+          Unattended monitoring:{" "}
+          {connector?.monitor?.available
+            ? "Available"
+            : "Unavailable / not yet run"}
+          . Last success: {connector?.monitor?.lastSuccess ?? "Not yet run"}.
+          Open incidents: {connector?.monitor?.openIncidents ?? "Unknown"}.
+        </p>
+        {connector?.maintenanceFailure && (
+          <p role="note">
+            Last monitoring failure: {connector.maintenanceFailure.at} —{" "}
+            {connector.maintenanceFailure.error}
+          </p>
+        )}
+        <button
+          disabled={!can}
+          onClick={() =>
+            run(async () => {
+              const response = await fetch("/api/treasury/maintenance/tick", {
+                method: "POST",
+              });
+              const result = await response.json();
+              if (!response.ok || result.status === "unavailable")
+                throw Error(result.error ?? "Monitoring unavailable");
+              return result;
+            })
+          }
+        >
+          Observe and maintain demo now
+        </button>
+        <label>
+          Route evidence note{" "}
+          <input
+            value={routeEvidence}
+            onChange={(e) => setRouteEvidence(e.target.value)}
+          />
+        </label>
+        <button
+          disabled={!can || !approver || !session}
+          onClick={() =>
+            run(async () => {
+              await api("/routes", {
+                state: "EVIDENCE_PENDING",
+                evidence: routeEvidence,
+              });
+              const activation = await api("/routes/activation", {});
+              return send("approve_route", {
+                expires_at: BigInt(activation.expires_at),
+                evidence_hash: Uint8Array.from(
+                  activation.evidence_hash
+                    .match(/../g)
+                    .map((x: string) => parseInt(x, 16)),
+                ),
+              });
+            })
+          }
+        >
+          Approve or renew testnet route
+        </button>
+        <button
+          disabled={!can || !approver}
+          onClick={() =>
+            run(() =>
+              send("suspend_route", {
+                actor: wallet,
+                reason_ref: S.hash(
+                  new TextEncoder().encode("Manual route suspension"),
+                ),
+              }),
+            )
+          }
+        >
+          Suspend route
+        </button>
+        {incidents.map((i) => (
+          <article key={i.id}>
+            <h3>
+              {i.kind} · {i.status}
+            </h3>
+            <p>
+              Pool loss attribution: {i.lossAttribution}. Recording an incident
+              does not forgive debt or repair Blend accounting.
+            </p>
+            {i.hash && (
+              <a
+                href={`https://stellar.expert/explorer/testnet/tx/${i.hash}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Issuer transaction
+              </a>
+            )}
+            <pre>{pretty(i)}</pre>
+            {i.status !== "RESOLVED" && (
+              <button
+                disabled={!can || !approver || !session}
+                onClick={() =>
+                  run(() =>
+                    api("/incidents/resolve", {
+                      id: i.id,
+                      note: routeEvidence,
+                    }),
+                  )
+                }
+              >
+                Record incident resolution (does not reactivate)
+              </button>
+            )}
+          </article>
+        ))}
       </section>
       <section>
         <h2>Private suppliers and payments</h2>
@@ -434,7 +558,6 @@ export default function App() {
               onChange={(e) => setSupplierEvidence(e.target.value)}
             />
           </label>{" "}
-{" "}
           <button
             disabled={!can || !approver || !session}
             onClick={() =>
@@ -592,9 +715,8 @@ export default function App() {
         {view?.auctionError && <p>{view.auctionError}</p>}
         <p>
           Backend monitoring: {monitor?.available ? "Available" : "Unavailable"}{" "}
-          · Last success: {monitor?.lastSuccess?.at ?? "Unavailable"} · Alerts:{" "}
-          {monitor?.lastSuccess?.alerts?.join(", ") ||
-            "No verified alerts loaded"}
+          · Last success: {monitor?.lastSuccess ?? "Unavailable"} · Open
+          incidents: {monitor?.openIncidents ?? "Unknown"}
         </p>
         <p>
           Auctions are externally created and filled on Blend. This controller

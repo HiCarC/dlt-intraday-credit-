@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-25T22:13:32.648Z",
+  "scope": "CLI preparation for native Freighter test; these receipts do not prove extension signing.",
+  "wallet": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+  "controller": "CAAAB43ENCZG4YIWEHLWT7QI2N7I5BDLB73B7NIQVTRSYRMY7EBGMTJT",
+  "receipts": [
+    {
+      "label": "deploy treasury",
+      "stage": "confirmed",
+      "hash": "bf30683edeae587cad87072e67fe89929a986c6bc74308e8679a92b521511bdd",
+      "ledger": 5388563,
+      "at": "2026-10-25T22:13:22.449Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "778ddd5b00c1f05a591c023789c26dd23ed313473d7eda1caa792757081b7785",
+      "ledger": 5388564,
+      "at": "2026-10-25T22:13:28.061Z"
+    },
+    {
+      "label": "treasury.approve_route",
+      "stage": "confirmed",
+      "hash": "8f0cd1809854b31e4c5487a8b5a7d41e78868272bb73e6d8f76aa441cb267a3e",
+      "ledger": 5388565,
+      "at": "2026-10-25T22:13:32.329Z"
+    }
+  ]
+}

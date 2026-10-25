@@ -23,7 +23,7 @@
   <h1>Freighter testnet setup check</h1>
   <p><strong>Testnet only. Mock assets. No real issuer integration.</strong></p>
   <p>
-    This testnet setup page creates the two mock-asset trustlines in the
+    This testnet setup page creates the three synthetic-asset trustlines in the
     connected wallet. It never asks for a seed or private key. The main credit
     app remains at <a href="/">/</a>.
   </p>
@@ -63,35 +63,33 @@ Connect Freighter on Stellar Testnet.</pre
     document.querySelector("#trust").onclick = async () => {
       try {
         await network();
-        const d = await fetch(
-          new URLSearchParams(location.search).has("final2")
-            ? "/final2-wallet-base.json"
-            : "/deployment.json",
-        ).then((r) => r.json());
-        if (d.networkPassphrase !== S.Networks.TESTNET)
-          throw Error("Only testnet configuration is allowed.");
+        const d = await fetch("/treasury-wallet-deployment.json").then((r) =>
+          r.json(),
+        );
+        if (
+          d.interfaceVersion !== "blend-product-v1" ||
+          d.networkPassphrase !== S.Networks.TESTNET ||
+          d.productionEnabled !== false
+        )
+          throw Error("Only Blend testnet fixtures are supported");
         const server = new S.rpc.Server(d.rpcUrl);
         await assertRpcNetwork(server, d);
-        const tx = new S.TransactionBuilder(await server.getAccount(wallet), {
-          fee: "10000",
-          networkPassphrase: S.Networks.TESTNET,
-        })
-          .addOperation(
+        let builder = new S.TransactionBuilder(
+          await server.getAccount(wallet),
+          { fee: "10000", networkPassphrase: S.Networks.TESTNET },
+        );
+        for (const key of ["collateral", "usd", "usdt"]) {
+          const a = d.assets[key];
+          builder = builder.addOperation(
             S.Operation.changeTrust({
-              asset: new S.Asset("MOCKRWA", d.addresses.rwaIssuer),
+              asset: new S.Asset(a.code, a.issuer),
               limit: "1000000",
             }),
-          )
-          .addOperation(
-            S.Operation.changeTrust({
-              asset: new S.Asset("MOCKUSD", d.addresses.usdIssuer),
-              limit: "1000000",
-            }),
-          )
-          .setTimeout(180)
-          .build();
+          );
+        }
+        const tx = builder.setTimeout(180).build();
         show(
-          `Requesting actual Freighter signature for two testnet trustlines. Source: ${wallet}`,
+          `Requesting actual Freighter signature for three synthetic testnet trustlines. Source: ${wallet}`,
         );
         const signed = await signTransaction(tx.toXDR(), {
           networkPassphrase: S.Networks.TESTNET,

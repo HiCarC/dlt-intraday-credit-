@@ -1,3 +1,5 @@
+> Historical standalone design. Superseded for the active product by [Blend specification](docs/blend-product-spec.md).
+
 # Implementer brief: PermissionedRWA Credit
 
 Derived from [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), final-2.

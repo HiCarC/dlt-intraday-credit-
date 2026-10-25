@@ -1,7 +1,7 @@
 // Native Freighter fixture: public wallet identity only; no extension keys are read.
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { S, server, deploy, sac, save, evidence } from "./network.mjs";
+import { S, server, deploy, sac, save, evidence, call } from "./network.mjs";
 const mode = process.argv[2] ?? "setup";
 const base = JSON.parse(readFileSync(process.env.TREASURY_MANIFEST ?? "deployments/blend-product-testnet.json"));
 const secrets = JSON.parse(readFileSync(".demo-secrets/blend-product-keys.json"));
@@ -20,6 +20,8 @@ if (mode === "setup") {
     pool_hash: Buffer.from(base.wasm.pool, "hex"),
     collateral: base.contracts.collateral,
     debts: [base.contracts.usd, base.contracts.usdt],
+    oracle: base.contracts.services,
+    guardian: base.guardian,
   });
   m = {
     ...base,
@@ -40,6 +42,8 @@ if (mode === "setup") {
     S.nativeToScVal(controller, { type: "address" }),
     S.nativeToScVal(true, { type: "bool" }),
   ]);
+  await call(keys.admin,controller,"approve_route",{expires_at:BigInt(Math.floor(Date.now()/1000)+604800),evidence_hash:S.hash(Buffer.from("Native borrower testnet fixture; no institutional identity claim"))},"treasury");
+  m.monitorStartLedger=(await server.getLatestLedger()).sequence;
   save("deployments/treasury-wallet-testnet.json", m);
   save("frontend/public/treasury-wallet-deployment.json", m);
 } else if (mode === "fund") {
@@ -64,7 +68,7 @@ if (mode === "setup") {
     S.nativeToScVal(true, { type: "bool" }),
   ]);
   for (const [k, issuer, amount] of [
-    ["collateral", "rwaIssuer", 2000n],
+    ["collateral", "agent", 2000n],
     ["usd", "usdIssuer", 1000n],
     ["usdt", "usdIssuer", 1000n],
   ])

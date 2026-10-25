@@ -1,0 +1,1063 @@
+{
+  "passed": true,
+  "at": "2026-10-25T22:11:18.521Z",
+  "scope": "CLI/keeper signers, actual Stellar testnet, synthetic assets and dependencies; no native extension claim",
+  "contracts": {
+    "collateral": "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
+    "usd": "CCGSA2BYXOFV6XGZA5DBLJUXFO2WOB22WHW736NXRRTQFHGZDGAXR62A",
+    "usdt": "CDBB3EXMCZP2QMV7XRYHAZ6SO2NSXKLM42PCJ43SX6X2HV2AQIAPQE6A",
+    "services": "CCUBZRXBQWOWKPH77J3KYVN3RUCI2YYKXL76EZ5BQEBPSJCKMOC7ZFWO",
+    "pool": "CCDVY23TKV2KTSJBQ7JIS4XQOFKBBO7GBBCYXCYZRDYYCLR2SG2NZB6C",
+    "controller": "CAGDG2EVWH5XZRW23S24H3JRUBOJY3XS5B2R7QAVLULLXVRK54XDYM4V"
+  },
+  "checks": [
+    "Confirmed pool freeze triggers limited guardian suspension",
+    "Guardian cannot activate route",
+    "Repayment remains available while pool custody is frozen and route suspended",
+    "Incident resolution does not reactivate route",
+    "Agent clawback burns pool-held collateral without reallocating or forgiving Blend liabilities",
+    "Confirmed issuer transactions and snapshots retained without invented borrower loss allocation"
+  ],
+  "before": {
+    "at": "2026-10-25T22:08:38.803Z",
+    "admission": {
+      "active": true,
+      "evidence_hash": {
+        "0": 67,
+        "1": 92,
+        "2": 227,
+        "3": 56,
+        "4": 34,
+        "5": 58,
+        "6": 61,
+        "7": 136,
+        "8": 246,
+        "9": 2,
+        "10": 122,
+        "11": 9,
+        "12": 162,
+        "13": 222,
+        "14": 114,
+        "15": 83,
+        "16": 236,
+        "17": 250,
+        "18": 160,
+        "19": 234,
+        "20": 42,
+        "21": 111,
+        "22": 37,
+        "23": 3,
+        "24": 159,
+        "25": 187,
+        "26": 122,
+        "27": 168,
+        "28": 62,
+        "29": 31,
+        "30": 102,
+        "31": 123
+      },
+      "expires_at": "1793570732",
+      "reason_ref": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0,
+        "24": 0,
+        "25": 0,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 0,
+        "30": 0,
+        "31": 0
+      }
+    },
+    "positions": {
+      "collateral": [
+        [
+          0,
+          "10000000000"
+        ]
+      ],
+      "liabilities": [
+        [
+          1,
+          "999999999"
+        ]
+      ],
+      "supply": []
+    },
+    "poolConfig": {
+      "bstop_rate": 0,
+      "max_positions": 5,
+      "min_collateral": "10000000",
+      "oracle": "CCUBZRXBQWOWKPH77J3KYVN3RUCI2YYKXL76EZ5BQEBPSJCKMOC7ZFWO",
+      "status": 0
+    },
+    "poolCollateralBalance": "10000000000",
+    "poolAuthorized": true,
+    "controllerAuthorized": true,
+    "collateralAdmin": "GCT7NXFOOYGLYK2POZQTGKGRHM4GT5UOC5AMHTJPW4FTSAOAG2UBBITR",
+    "pinsMatch": true,
+    "agentMatches": true
+  },
+  "beforeBurn": {
+    "at": "2026-10-25T22:10:39.665Z",
+    "admission": {
+      "active": true,
+      "evidence_hash": {
+        "0": 127,
+        "1": 105,
+        "2": 125,
+        "3": 57,
+        "4": 128,
+        "5": 59,
+        "6": 89,
+        "7": 12,
+        "8": 24,
+        "9": 150,
+        "10": 196,
+        "11": 219,
+        "12": 80,
+        "13": 107,
+        "14": 123,
+        "15": 40,
+        "16": 155,
+        "17": 68,
+        "18": 197,
+        "19": 180,
+        "20": 245,
+        "21": 144,
+        "22": 89,
+        "23": 250,
+        "24": 15,
+        "25": 141,
+        "26": 124,
+        "27": 74,
+        "28": 155,
+        "29": 231,
+        "30": 45,
+        "31": 174
+      },
+      "expires_at": "1793052633",
+      "reason_ref": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 0,
+        "17": 0,
+        "18": 0,
+        "19": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0,
+        "24": 0,
+        "25": 0,
+        "26": 0,
+        "27": 0,
+        "28": 0,
+        "29": 0,
+        "30": 0,
+        "31": 0
+      }
+    },
+    "positions": {
+      "collateral": [
+        [
+          0,
+          "10000000000"
+        ]
+      ],
+      "liabilities": [
+        [
+          1,
+          "900000004"
+        ]
+      ],
+      "supply": []
+    },
+    "poolConfig": {
+      "bstop_rate": 0,
+      "max_positions": 5,
+      "min_collateral": "10000000",
+      "oracle": "CCUBZRXBQWOWKPH77J3KYVN3RUCI2YYKXL76EZ5BQEBPSJCKMOC7ZFWO",
+      "status": 0
+    },
+    "poolCollateralBalance": "10000000000",
+    "poolAuthorized": true,
+    "controllerAuthorized": true,
+    "collateralAdmin": "GCT7NXFOOYGLYK2POZQTGKGRHM4GT5UOC5AMHTJPW4FTSAOAG2UBBITR",
+    "pinsMatch": true,
+    "agentMatches": true
+  },
+  "afterBurn": {
+    "at": "2026-10-25T22:10:59.273Z",
+    "admission": {
+      "active": false,
+      "evidence_hash": {
+        "0": 127,
+        "1": 105,
+        "2": 125,
+        "3": 57,
+        "4": 128,
+        "5": 59,
+        "6": 89,
+        "7": 12,
+        "8": 24,
+        "9": 150,
+        "10": 196,
+        "11": 219,
+        "12": 80,
+        "13": 107,
+        "14": 123,
+        "15": 40,
+        "16": 155,
+        "17": 68,
+        "18": 197,
+        "19": 180,
+        "20": 245,
+        "21": 144,
+        "22": 89,
+        "23": 250,
+        "24": 15,
+        "25": 141,
+        "26": 124,
+        "27": 74,
+        "28": 155,
+        "29": 231,
+        "30": 45,
+        "31": 174
+      },
+      "expires_at": "1793052633",
+      "reason_ref": {
+        "0": 13,
+        "1": 109,
+        "2": 185,
+        "3": 250,
+        "4": 192,
+        "5": 4,
+        "6": 147,
+        "7": 71,
+        "8": 48,
+        "9": 55,
+        "10": 131,
+        "11": 35,
+        "12": 12,
+        "13": 232,
+        "14": 181,
+        "15": 228,
+        "16": 153,
+        "17": 104,
+        "18": 218,
+        "19": 99,
+        "20": 39,
+        "21": 34,
+        "22": 238,
+        "23": 95,
+        "24": 89,
+        "25": 111,
+        "26": 207,
+        "27": 237,
+        "28": 107,
+        "29": 117,
+        "30": 197,
+        "31": 246
+      }
+    },
+    "positions": {
+      "collateral": [
+        [
+          0,
+          "10000000000"
+        ]
+      ],
+      "liabilities": [
+        [
+          1,
+          "900000004"
+        ]
+      ],
+      "supply": []
+    },
+    "poolConfig": {
+      "bstop_rate": 0,
+      "max_positions": 5,
+      "min_collateral": "10000000",
+      "oracle": "CCUBZRXBQWOWKPH77J3KYVN3RUCI2YYKXL76EZ5BQEBPSJCKMOC7ZFWO",
+      "status": 0
+    },
+    "poolCollateralBalance": "9000000000",
+    "poolAuthorized": true,
+    "controllerAuthorized": true,
+    "collateralAdmin": "GCT7NXFOOYGLYK2POZQTGKGRHM4GT5UOC5AMHTJPW4FTSAOAG2UBBITR",
+    "pinsMatch": true,
+    "agentMatches": true
+  },
+  "incidents": [
+    {
+      "id": "6e3170a88fc1d024e23445d6a489b32b0c38b87395881e4100a2f06220794368:0023143564418531328-0000000000",
+      "status": "OPEN",
+      "kind": "CLAWBACK",
+      "hash": "6e3170a88fc1d024e23445d6a489b32b0c38b87395881e4100a2f06220794368",
+      "ledger": 5388531,
+      "asset": "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
+      "holder": "CCDVY23TKV2KTSJBQ7JIS4XQOFKBBO7GBBCYXCYZRDYYCLR2SG2NZB6C",
+      "amount": "1000000000",
+      "before": {
+        "at": "2026-10-25T22:10:18.872Z",
+        "admission": {
+          "active": false,
+          "evidence_hash": {
+            "0": 67,
+            "1": 92,
+            "2": 227,
+            "3": 56,
+            "4": 34,
+            "5": 58,
+            "6": 61,
+            "7": 136,
+            "8": 246,
+            "9": 2,
+            "10": 122,
+            "11": 9,
+            "12": 162,
+            "13": 222,
+            "14": 114,
+            "15": 83,
+            "16": 236,
+            "17": 250,
+            "18": 160,
+            "19": 234,
+            "20": 42,
+            "21": 111,
+            "22": 37,
+            "23": 3,
+            "24": 159,
+            "25": 187,
+            "26": 122,
+            "27": 168,
+            "28": 62,
+            "29": 31,
+            "30": 102,
+            "31": 123
+          },
+          "expires_at": "1793570732",
+          "reason_ref": {
+            "0": 16,
+            "1": 226,
+            "2": 156,
+            "3": 168,
+            "4": 161,
+            "5": 6,
+            "6": 125,
+            "7": 30,
+            "8": 194,
+            "9": 239,
+            "10": 32,
+            "11": 228,
+            "12": 71,
+            "13": 119,
+            "14": 14,
+            "15": 244,
+            "16": 106,
+            "17": 147,
+            "18": 92,
+            "19": 64,
+            "20": 210,
+            "21": 58,
+            "22": 216,
+            "23": 4,
+            "24": 50,
+            "25": 73,
+            "26": 92,
+            "27": 86,
+            "28": 151,
+            "29": 142,
+            "30": 139,
+            "31": 215
+          }
+        },
+        "positions": {
+          "collateral": [
+            [
+              0,
+              "10000000000"
+            ]
+          ],
+          "liabilities": [
+            [
+              1,
+              "999999999"
+            ]
+          ],
+          "supply": []
+        },
+        "poolConfig": {
+          "bstop_rate": 0,
+          "max_positions": 5,
+          "min_collateral": "10000000",
+          "oracle": "CCUBZRXBQWOWKPH77J3KYVN3RUCI2YYKXL76EZ5BQEBPSJCKMOC7ZFWO",
+          "status": 0
+        },
+        "poolCollateralBalance": "10000000000",
+        "poolAuthorized": false,
+        "controllerAuthorized": true,
+        "collateralAdmin": "GCT7NXFOOYGLYK2POZQTGKGRHM4GT5UOC5AMHTJPW4FTSAOAG2UBBITR",
+        "pinsMatch": true,
+        "agentMatches": true
+      },
+      "after": {
+        "at": "2026-10-25T22:10:45.678Z",
+        "admission": {
+          "active": true,
+          "evidence_hash": {
+            "0": 127,
+            "1": 105,
+            "2": 125,
+            "3": 57,
+            "4": 128,
+            "5": 59,
+            "6": 89,
+            "7": 12,
+            "8": 24,
+            "9": 150,
+            "10": 196,
+            "11": 219,
+            "12": 80,
+            "13": 107,
+            "14": 123,
+            "15": 40,
+            "16": 155,
+            "17": 68,
+            "18": 197,
+            "19": 180,
+            "20": 245,
+            "21": 144,
+            "22": 89,
+            "23": 250,
+            "24": 15,
+            "25": 141,
+            "26": 124,
+            "27": 74,
+            "28": 155,
+            "29": 231,
+            "30": 45,
+            "31": 174
+          },
+          "expires_at": "1793052633",
+          "reason_ref": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0,
+            "24": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0,
+            "30": 0,
+            "31": 0
+          }
+        },
+        "positions": {
+          "collateral": [
+            [
+              0,
+              "10000000000"
+            ]
+          ],
+          "liabilities": [
+            [
+              1,
+              "900000004"
+            ]
+          ],
+          "supply": []
+        },
+        "poolConfig": {
+          "bstop_rate": 0,
+          "max_positions": 5,
+          "min_collateral": "10000000",
+          "oracle": "CCUBZRXBQWOWKPH77J3KYVN3RUCI2YYKXL76EZ5BQEBPSJCKMOC7ZFWO",
+          "status": 0
+        },
+        "poolCollateralBalance": "9000000000",
+        "poolAuthorized": true,
+        "controllerAuthorized": true,
+        "collateralAdmin": "GCT7NXFOOYGLYK2POZQTGKGRHM4GT5UOC5AMHTJPW4FTSAOAG2UBBITR",
+        "pinsMatch": true,
+        "agentMatches": true
+      },
+      "lossAttribution": "UNDETERMINED",
+      "openedAt": "2026-10-25T22:10:45.946Z"
+    },
+    {
+      "id": "7cef327b16ff79d2c7b6ace26bbd3d564aa0840ded0e474cf6e444ebc6dd033c:0023143474224205824-0000000000",
+      "status": "RESOLVED",
+      "kind": "POOL_FREEZE",
+      "hash": "7cef327b16ff79d2c7b6ace26bbd3d564aa0840ded0e474cf6e444ebc6dd033c",
+      "ledger": 5388510,
+      "asset": "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
+      "holder": "CCDVY23TKV2KTSJBQ7JIS4XQOFKBBO7GBBCYXCYZRDYYCLR2SG2NZB6C",
+      "amount": null,
+      "before": {
+        "at": "2026-10-25T22:08:38.803Z",
+        "admission": {
+          "active": true,
+          "evidence_hash": {
+            "0": 67,
+            "1": 92,
+            "2": 227,
+            "3": 56,
+            "4": 34,
+            "5": 58,
+            "6": 61,
+            "7": 136,
+            "8": 246,
+            "9": 2,
+            "10": 122,
+            "11": 9,
+            "12": 162,
+            "13": 222,
+            "14": 114,
+            "15": 83,
+            "16": 236,
+            "17": 250,
+            "18": 160,
+            "19": 234,
+            "20": 42,
+            "21": 111,
+            "22": 37,
+            "23": 3,
+            "24": 159,
+            "25": 187,
+            "26": 122,
+            "27": 168,
+            "28": 62,
+            "29": 31,
+            "30": 102,
+            "31": 123
+          },
+          "expires_at": "1793570732",
+          "reason_ref": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0,
+            "24": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0,
+            "30": 0,
+            "31": 0
+          }
+        },
+        "positions": {
+          "collateral": [
+            [
+              0,
+              "10000000000"
+            ]
+          ],
+          "liabilities": [
+            [
+              1,
+              "999999999"
+            ]
+          ],
+          "supply": []
+        },
+        "poolConfig": {
+          "bstop_rate": 0,
+          "max_positions": 5,
+          "min_collateral": "10000000",
+          "oracle": "CCUBZRXBQWOWKPH77J3KYVN3RUCI2YYKXL76EZ5BQEBPSJCKMOC7ZFWO",
+          "status": 0
+        },
+        "poolCollateralBalance": "10000000000",
+        "poolAuthorized": true,
+        "controllerAuthorized": true,
+        "collateralAdmin": "GCT7NXFOOYGLYK2POZQTGKGRHM4GT5UOC5AMHTJPW4FTSAOAG2UBBITR",
+        "pinsMatch": true,
+        "agentMatches": true
+      },
+      "after": {
+        "at": "2026-10-25T22:10:08.776Z",
+        "admission": {
+          "active": true,
+          "evidence_hash": {
+            "0": 67,
+            "1": 92,
+            "2": 227,
+            "3": 56,
+            "4": 34,
+            "5": 58,
+            "6": 61,
+            "7": 136,
+            "8": 246,
+            "9": 2,
+            "10": 122,
+            "11": 9,
+            "12": 162,
+            "13": 222,
+            "14": 114,
+            "15": 83,
+            "16": 236,
+            "17": 250,
+            "18": 160,
+            "19": 234,
+            "20": 42,
+            "21": 111,
+            "22": 37,
+            "23": 3,
+            "24": 159,
+            "25": 187,
+            "26": 122,
+            "27": 168,
+            "28": 62,
+            "29": 31,
+            "30": 102,
+            "31": 123
+          },
+          "expires_at": "1793570732",
+          "reason_ref": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0,
+            "24": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0,
+            "30": 0,
+            "31": 0
+          }
+        },
+        "positions": {
+          "collateral": [
+            [
+              0,
+              "10000000000"
+            ]
+          ],
+          "liabilities": [
+            [
+              1,
+              "999999999"
+            ]
+          ],
+          "supply": []
+        },
+        "poolConfig": {
+          "bstop_rate": 0,
+          "max_positions": 5,
+          "min_collateral": "10000000",
+          "oracle": "CCUBZRXBQWOWKPH77J3KYVN3RUCI2YYKXL76EZ5BQEBPSJCKMOC7ZFWO",
+          "status": 0
+        },
+        "poolCollateralBalance": "10000000000",
+        "poolAuthorized": false,
+        "controllerAuthorized": true,
+        "collateralAdmin": "GCT7NXFOOYGLYK2POZQTGKGRHM4GT5UOC5AMHTJPW4FTSAOAG2UBBITR",
+        "pinsMatch": true,
+        "agentMatches": true
+      },
+      "lossAttribution": "UNDETERMINED",
+      "openedAt": "2026-10-25T22:10:09.033Z",
+      "resolutionNote": "Synthetic permission restoration, no debt forgiveness"
+    },
+    {
+      "id": "CUSTODY_UNAUTHORIZED",
+      "status": "RESOLVED",
+      "kind": "CUSTODY_UNAUTHORIZED",
+      "hash": null,
+      "before": {
+        "at": "2026-10-25T22:08:38.803Z",
+        "admission": {
+          "active": true,
+          "evidence_hash": {
+            "0": 67,
+            "1": 92,
+            "2": 227,
+            "3": 56,
+            "4": 34,
+            "5": 58,
+            "6": 61,
+            "7": 136,
+            "8": 246,
+            "9": 2,
+            "10": 122,
+            "11": 9,
+            "12": 162,
+            "13": 222,
+            "14": 114,
+            "15": 83,
+            "16": 236,
+            "17": 250,
+            "18": 160,
+            "19": 234,
+            "20": 42,
+            "21": 111,
+            "22": 37,
+            "23": 3,
+            "24": 159,
+            "25": 187,
+            "26": 122,
+            "27": 168,
+            "28": 62,
+            "29": 31,
+            "30": 102,
+            "31": 123
+          },
+          "expires_at": "1793570732",
+          "reason_ref": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0,
+            "24": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0,
+            "30": 0,
+            "31": 0
+          }
+        },
+        "positions": {
+          "collateral": [
+            [
+              0,
+              "10000000000"
+            ]
+          ],
+          "liabilities": [
+            [
+              1,
+              "999999999"
+            ]
+          ],
+          "supply": []
+        },
+        "poolConfig": {
+          "bstop_rate": 0,
+          "max_positions": 5,
+          "min_collateral": "10000000",
+          "oracle": "CCUBZRXBQWOWKPH77J3KYVN3RUCI2YYKXL76EZ5BQEBPSJCKMOC7ZFWO",
+          "status": 0
+        },
+        "poolCollateralBalance": "10000000000",
+        "poolAuthorized": true,
+        "controllerAuthorized": true,
+        "collateralAdmin": "GCT7NXFOOYGLYK2POZQTGKGRHM4GT5UOC5AMHTJPW4FTSAOAG2UBBITR",
+        "pinsMatch": true,
+        "agentMatches": true
+      },
+      "after": {
+        "at": "2026-10-25T22:10:08.776Z",
+        "admission": {
+          "active": true,
+          "evidence_hash": {
+            "0": 67,
+            "1": 92,
+            "2": 227,
+            "3": 56,
+            "4": 34,
+            "5": 58,
+            "6": 61,
+            "7": 136,
+            "8": 246,
+            "9": 2,
+            "10": 122,
+            "11": 9,
+            "12": 162,
+            "13": 222,
+            "14": 114,
+            "15": 83,
+            "16": 236,
+            "17": 250,
+            "18": 160,
+            "19": 234,
+            "20": 42,
+            "21": 111,
+            "22": 37,
+            "23": 3,
+            "24": 159,
+            "25": 187,
+            "26": 122,
+            "27": 168,
+            "28": 62,
+            "29": 31,
+            "30": 102,
+            "31": 123
+          },
+          "expires_at": "1793570732",
+          "reason_ref": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0,
+            "11": 0,
+            "12": 0,
+            "13": 0,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "23": 0,
+            "24": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0,
+            "30": 0,
+            "31": 0
+          }
+        },
+        "positions": {
+          "collateral": [
+            [
+              0,
+              "10000000000"
+            ]
+          ],
+          "liabilities": [
+            [
+              1,
+              "999999999"
+            ]
+          ],
+          "supply": []
+        },
+        "poolConfig": {
+          "bstop_rate": 0,
+          "max_positions": 5,
+          "min_collateral": "10000000",
+          "oracle": "CCUBZRXBQWOWKPH77J3KYVN3RUCI2YYKXL76EZ5BQEBPSJCKMOC7ZFWO",
+          "status": 0
+        },
+        "poolCollateralBalance": "10000000000",
+        "poolAuthorized": false,
+        "controllerAuthorized": true,
+        "collateralAdmin": "GCT7NXFOOYGLYK2POZQTGKGRHM4GT5UOC5AMHTJPW4FTSAOAG2UBBITR",
+        "pinsMatch": true,
+        "agentMatches": true
+      },
+      "lossAttribution": "UNDETERMINED",
+      "resolutionNote": "Synthetic permission restoration, no debt forgiveness"
+    }
+  ],
+  "guardianReceipts": [
+    {
+      "id": "26769a6060d1bdd45c3944cdc9e06723efd393d14a21c14f0e736f0d56b64f82",
+      "name": "suspend",
+      "hash": "26769a6060d1bdd45c3944cdc9e06723efd393d14a21c14f0e736f0d56b64f82",
+      "ledger": 5388525,
+      "status": "confirmed"
+    },
+    {
+      "id": "344e1e4c96e31347cc033bf0b76f04d95124c2a7f464f4b020193329c08b14a9",
+      "name": "suspend",
+      "hash": "344e1e4c96e31347cc033bf0b76f04d95124c2a7f464f4b020193329c08b14a9",
+      "ledger": 5388533,
+      "status": "confirmed"
+    }
+  ],
+  "receipts": [
+    {
+      "label": "treasury.approve_route",
+      "hash": "a68d209e237153be0edbcfdc59e4ee9d831b7ffab551a7c9ddf92ea4a2971986",
+      "stage": "submitted-failure",
+      "resultXdr": "AAAAAAAAGkT/////AAAAAQAAAAAAAAAY/////gAAAAA="
+    },
+    {
+      "label": "treasury.repay",
+      "stage": "confirmed",
+      "hash": "3bf59bbd74a3f0d9bfc3672641396d7d9f8c85d6fc90b649e4abc4258b03b404",
+      "ledger": 5388528,
+      "at": "2026-10-25T22:10:28.415Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "08977809caddc0269da98a1719b2e76267993c1f8c891af75d3a80ef70b9f55b",
+      "ledger": 5388529,
+      "at": "2026-10-25T22:10:32.510Z"
+    },
+    {
+      "label": "treasury.approve_route",
+      "stage": "confirmed",
+      "hash": "501fb690a997dd7f3fda04ab3a54c5e8caab9d66cf3ee9dfee269193a8c075ce",
+      "ledger": 5388530,
+      "at": "2026-10-25T22:10:38.011Z"
+    },
+    {
+      "label": "SAC.clawback",
+      "stage": "confirmed",
+      "hash": "6e3170a88fc1d024e23445d6a489b32b0c38b87395881e4100a2f06220794368",
+      "ledger": 5388531,
+      "at": "2026-10-25T22:10:43.522Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "0975b0ade07c30f249ff076a02fb831c1559b9ef10784cfd984921e1cc2562ea",
+      "ledger": 5388535,
+      "at": "2026-10-25T22:11:03.412Z"
+    },
+    {
+      "label": "treasury.approve_route",
+      "stage": "confirmed",
+      "hash": "38066735d890c0ab73cb673478b5723f6180f1ba16ff89a0151640d888dfb37d",
+      "ledger": 5388536,
+      "at": "2026-10-25T22:11:07.135Z"
+    },
+    {
+      "label": "treasury.repay",
+      "stage": "confirmed",
+      "hash": "ea1c1b6146dd2bd7932f1d4cdc99a7b41b750d279b47e96d9a74fdad69a2489f",
+      "ledger": 5388537,
+      "at": "2026-10-25T22:11:13.029Z"
+    },
+    {
+      "label": "treasury.withdraw",
+      "stage": "confirmed",
+      "hash": "086fc6eede0aca325e7455911844232713cfcfc3aae746ada0d948c6fa3d3fe7",
+      "ledger": 5388538,
+      "at": "2026-10-25T22:11:18.520Z"
+    }
+  ]
+}

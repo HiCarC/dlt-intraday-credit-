@@ -44,10 +44,12 @@ let complete = false;
 function checkpoint() {
   save(path, m);
   if (m) save(`deployments/treasury/${m.contracts.controller}.json`, m);
+  if(path === "deployments/blend-product-testnet.json") {
   save("frontend/public/treasury-deployment.json", m);
   save("frontend/public/deployment.json", m);
   save("hosting/lib/manifest.json",m);
   save("hosting/public/deployment.json",m);
+  }
   save(`evidence/treasury-testnet-${mode}.json`, {
     at: new Date().toISOString(),
     manifest: path,

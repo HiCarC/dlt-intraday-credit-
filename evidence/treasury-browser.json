@@ -1,0 +1,30 @@
+{
+  "at": "2026-10-25T22:44:49.405Z",
+  "passed": true,
+  "scope": "Automated test wallet adapter, not native Freighter",
+  "controller": "CCCFCRE4TF7G377RQOUCXNAKCEXKDARJM6PUPVL7HOHKJVD73LX2NH7Z",
+  "hashes": [
+    "1a7782a431efd77d29a33618b14a5534d0dfed869b255bb3031a96ee7368c5ab",
+    "2670a329244f7cb0a8b0e8ef619e8985607926c67f4231f5a8a397476ab156d3",
+    "cbe938fa699e6280f820bd36a072dec0940e2f9bea9588b6c692fe46dd4b1172",
+    "3cbd5c5e4423b2d8ca5b30148d3cb238aaad2871b9d9655441458ad6b54ad5d9",
+    "312b0c52b23ac47e1744271ebe0adca75e32adfcaacad9c167f5c6f785a9e37a",
+    "2aa1a75007c1538cdb723a49001fcaf4331e3c26ac61e269baa6afe05013274d",
+    "1a0829141174c84482720cd41ba8cb962e1ffa9baeff5ce0e06d0ef5df6fcbbb",
+    "7c4d4c008410a380bf85e744bde15c72a5adf59c50c02a3bb987c6026491bac9",
+    "c79fecc9905a2c09a3ef29cecea0491866505e5f24ff39ff08d8118ff366eed6",
+    "b01b19fdbfff9b3eca3e000a5df9a02555df2278d15d207662a158abd971f088"
+  ],
+  "checks": [
+    "real pool snapshot and both synthetic debt assets loaded",
+    "usd: approved manual payment, direct supplier receipt and accrued repayment",
+    "usdt: approved manual payment, direct supplier receipt and accrued repayment",
+    "wallet cancellation leaves no submitted transaction",
+    "read outage disables estimates and retains last successful refresh",
+    "external controller changes refresh without page reload",
+    "hash visible immediately and pending status retained",
+    "pending transaction can be rechecked without resubmission"
+  ],
+  "browserErrors": [],
+  "reconciliationErrors": []
+}

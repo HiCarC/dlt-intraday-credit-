@@ -58,6 +58,7 @@ async function network(m: Manifest) {
   if (
     n.error ||
     n.networkPassphrase !== m.networkPassphrase ||
+    m.interfaceVersion !== "blend-product-v1" ||
     m.network !== "testnet" ||
     m.networkPassphrase !== S.Networks.TESTNET ||
     m.productionEnabled !== false
