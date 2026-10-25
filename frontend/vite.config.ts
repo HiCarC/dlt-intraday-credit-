@@ -21,6 +21,7 @@ export default defineConfig({
         "**/.git/**",
         "**/.demo-secrets/**",
         "**/.operator-secrets/**",
+        "**/.treasury-data/**",
         "**/.stellar/**",
       ],
     },
