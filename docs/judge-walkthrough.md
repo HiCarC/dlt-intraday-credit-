@@ -1,49 +1,91 @@
 # Judge walkthrough and three-minute narration
 
-All assets and NAV observations are mocks on Stellar testnet. The issuer restrictions, contract authorization, custody, settlement, and accounting run on-chain.
+The tokens, prices, backstop responses and lending capital are synthetic, on Stellar testnet. The Blend V2 pool runs the official release binary, unpatched. Contract authorization, custody, settlement and the issuer's token controls all execute on chain. The frontend and API run on localhost.
 
-## 0:00–0:30 — Customer and problem
+## 0:00–0:25 — Customer and problem
 
-“Our customer hypothesis is a lender or fintech serving eligible businesses that hold permissioned treasury assets. A credit vault may hold collateral today and lose permission to transfer it tomorrow. A conventional LTV display does not explain that custody risk. We demonstrate credit checks and incident accounting around issuer-controlled assets.”
+“Our customer hypothesis is a business that holds a permissioned treasury asset and needs to pay suppliers without selling it. Borrowing against that asset raises three questions:
+- Who approves each payment?
+- Does the money reach only the supplier?
+- What happens when the asset's issuer freezes or claws back the collateral?
 
-This is an unvalidated customer hypothesis. Do not imply customer traction or issuer approval.
+We built a payment controller on top of Blend V2 to answer them.”
 
-## 0:30–1:10 — Fund the supplier
+This is an unvalidated customer hypothesis. Don't imply traction or issuer approval.
 
-Show the testnet notice and fixed borrower. Deposit 1,000 MOCKRWA. Draw 800 MOCKUSD to the approved supplier. Show the confirmed receipt and balance changes: supplier receives the tokens; borrower does not receive the draw. Attempt full collateral withdrawal and invoice-reference replay; explain both rejections. The reference is replay protection, not proof of a real invoice.
+## 0:25–1:25 — Pay a supplier
 
-## 1:10–1:50 — Permission-aware liquidation
+1. Open the app without a wallet. Point out the testnet notice, the pool snapshot and the active route admission with its expiry.
+2. As the business, supply 1,000 SIMRWA to Blend.
+3. As the approver:
+   - sign in to the private workflow;
+   - attest the supplier;
+   - prepare an exact payment of 100 SIMUSDC;
+   - approve it on chain.
 
-Publish and accept synthetic NAV 0.85. Demonstrate a protocol-denied liquidator and a separate protocol-approved but issuer-denied liquidator with a trustline. Revoke the borrower while leaving the vault authorized. Through the eligible liquidator, reject minimum output 60.0000001, then repay 50 MOCKUSD for 60 MOCKRWA at minimum 60. Show remaining debt 750, collateral 940, and health factor 0.9588: the position remains liquidatable. These are funded demonstration accounts, not a real liquidation market. The NAV drop is a stress fixture, not an MMF forecast.
+   Say what the signature covers: recipient, asset, amount, invoice hash, version, expiry and nonce.
+4. As the business, select **Borrow and pay supplier atomically**. Show the confirmed receipt: the supplier's balance rises by 100 and the business wallet's doesn't change.
+5. Repay the accrued debt. Mention that the second debt asset, SIMUSDT0, follows the same path.
 
-## 1:50–2:40 — Incident and permanent impairment
+Explain what the contract tests reject: a changed amount or recipient, a reused invoice or nonce, and an expired approval. Point to `evidence/treasury-rollback.json`: a payment that failed on the ledger after a valid simulation left Blend debt, pool cash and the approval untouched.
 
-Use separate fixtures, each with collateral 1,000 and debt 400. Revoke the vault and show the failed draw leaves impairment unchanged; admin explicitly records impairment. Separately claw back 100 collateral, reject the draw, then reconcile loss 100 without changing debt; a second reconciliation must reject without another loss. Repay 50 while impaired. Restore issuer permissions and show impairment remains; no withdrawal/recovery path is exposed. Impairment and loss history remain. Borrowing does not resume.
+## 1:25–2:15 — Issuer incident
 
-A rejected transaction rolls back. This demo has no background incident monitor. Recovery is deliberately outside this demonstration.
+Run this on its own deployment (`pnpm treasury:incidents`) so the suspension doesn't block the payment segment. Show the terminal and open the receipts from `evidence/blend-product-incidents.json` on stellar.expert.
+
+1. The delegated token agent freezes the collateral held by the pool. The keeper sees the confirmed freeze, and the guardian suspends the route. New supply, approvals and payments are now rejected.
+2. Repay while the route is suspended: repayment still works.
+3. The guardian tries to reactivate the route and is rejected. Recording an incident resolution doesn't reactivate it either; only a new approver signature can.
+4. The agent claws back collateral from the pool. Blend liabilities are unchanged, and the incident record keeps the transaction and before/after snapshots. Loss attribution is left undetermined rather than assigned to a borrower.
+
+“Stellar provides the freeze and clawback. Our controller records the incident, stops new borrowing until a person re-approves the route, and leaves repayment open.”
+
+## 2:15–2:40 — What Blend still governs
+
+Open `evidence/treasury-auction.json`.
+- A team-funded liquidator filled a standard Blend auction while the app was paused and while that liquidator's authorization was revoked. It acquired the pool positions, but withdrawing the underlying collateral failed until its authorization was restored.
+- Pausing the app doesn't stop Blend auctions or interest, and the controller can't choose who liquidates.
+
+These are funded demonstration accounts, not a real liquidation market.
 
 ## 2:40–3:00 — Contribution and limits
 
-“Stellar provides native issuer controls. Our contribution coordinates them with collateral custody checks, two independent liquidator gates, and explicit loss accounting and permanent impairment with continued repayment. Production needs issuer and lender agreements, reliable pricing, liquidity, monitoring, audits, and a lender capital lifecycle.”
+“Blend provides lending and auctions; Stellar provides issuer controls. We contribute exact two-person supplier payments, expiring route admission, a guardian that can only suspend, and incident records that never invent a loss allocation. Production would need issuer and lender agreements, real assets and pricing, a pooled-loss policy, audits, and hosted monitoring.”
 
 ## Reproduce and inspect
 
-Run `pnpm test`, `pnpm contracts:build`, `pnpm bindings`, `pnpm build`, and `pnpm demo all`. The combined demo intentionally uses independent fixtures so impairment does not mask oracle tests. Run `pnpm demo setup browser`, then the browser test with `pnpm dev` running. This uses a wallet-protocol adapter; it is not real extension evidence.
+```sh
+pnpm install --frozen-lockfile
+cargo test --workspace --locked
+pnpm contracts:build
+pnpm bindings
+pnpm test:treasury
+pnpm treasury:demo all   # fresh pool, controller and agent; both debt routes
+pnpm treasury:api        # local Workers/D1 API
+pnpm dev                 # UI at http://127.0.0.1:5174
+```
 
-Read `docs/evidence/final2-verification.json` first for the current evidence manifest; `docs/archive/deployments/verification.json` is historical. Historical receipts are not automatically proof of the current deployed build. Fresh deployments replace fixtures; do not redeploy while recording or while a wallet transaction is pending.
+`pnpm treasury:incidents`, `pnpm treasury:auction` and `pnpm treasury:rollback` rerun the other scenarios. These scripts read testnet keys from the ignored file `.demo-secrets/blend-product-keys.json`.
+
+Read `evidence/blend-product-release.json` first. It links every evidence file with its SHA-256, records the official pool binary's provenance, and lists the gates that are still incomplete. Fresh deployments replace the manifests, so don't redeploy while recording or while a wallet transaction is pending.
 
 ## Private repository access
 
-Repository: https://github.com/Ynyesto/hack-meridian-2026 — branch `feat/permissioned-rwa-credit`.
+Repository: https://github.com/Ynyesto/hack-meridian-2026 — branch `main`.
 
-Keep the repository private. The owner must arrange authorized reviewer access through the submission process and test it from the reviewer's account. Do not put access tokens, local signing keys, or credentials in submission text. No hosted application is claimed; local setup is the executable review path until hosting is separately authorized.
+The repository is private. The owner must grant reviewer access through the submission process and test it from the reviewer's account. Don't put access tokens, signing keys or credentials in submission text. No hosted application is claimed; running it locally is the review path.
 
 ## Recording checklist
 
-- Use the current build and capture testnet/network labels, selected fixture, role wallet, and transaction links.
-- Refresh NAV before recording; an hour-old observation blocks valued operations. Use separate fixtures for payment, freeze, clawback, and oracle failures.
-- Never display seeds, browser import screens, local secret files, or account credentials.
-- Show both independent liquidation failures and successful partial liquidation; explicitly state the remaining position is still liquidatable.
-- Show continued repayment and permanent impairment; disclose manual incident recording and unresolved recovery.
-- Record a short video and verify its playback and reviewer access. A script is not a completed video.
-- Test repository access; replace draft submission fields only with real information.
+- Use the current build. Capture the testnet labels, the connected role and the transaction links.
+- Label the wallet honestly:
+  - The existing recording, `evidence/blend-product-demo.webm`, uses the automated wallet adapter, not native Freighter.
+  - A native recording needs two distinct Freighter accounts, one for the business and one for the approver. That run is still to be done.
+- Never show seeds, wallet import screens, `.demo-secrets/`, `.treasury-data/` or account credentials.
+- Show the supplier receiving the payment directly, the business wallet unchanged, and repayment while suspended.
+- State the limits aloud:
+  - no auction allowlist;
+  - suspension doesn't stop Blend auctions or interest;
+  - loss attribution is undetermined;
+  - the tokens are synthetic.
+- Check that the video plays and that reviewers can access it. A script is not a completed video.

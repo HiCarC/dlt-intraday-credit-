@@ -3,7 +3,6 @@ import { contract } from "@stellar/stellar-sdk";
 const output = "frontend/src/generated";
 mkdirSync(output, { recursive: true });
 const check = process.argv.includes("--check");
-const standalone = process.argv.includes("--standalone");
 for (const [kind, file] of [
   ["treasury", "blend_treasury"],
   ["blendFixture", "blend_fixture"],
@@ -12,17 +11,14 @@ for (const [kind, file] of [
   const spec = contract.Spec.fromWasm(
     readFileSync(kind === "blendPool" ? "vendor/blend/pool.wasm" : `target/wasm32v1-none/release/${file}.wasm`),
   );
-  const text =
-    JSON.stringify(
-      spec.entries.map((x) => x.toXDR("base64")),
-      null,
-      2,
-    ) + "\n";
+  const entries = spec.entries.map((x) => x.toXDR("base64"));
   const path = `${output}/${kind}-spec.json`;
   if (check) {
-    if (readFileSync(path, "utf8") !== text)
+    // Entry order depends on the Rust toolchain; Spec lookups are by name, so compare as sets.
+    const committed = JSON.parse(readFileSync(path, "utf8"));
+    if (JSON.stringify(committed.sort()) !== JSON.stringify(entries.sort()))
       throw new Error(`${kind} bindings differ from compiled WASM`);
-  } else writeFileSync(path, text);
+  } else writeFileSync(path, JSON.stringify(entries, null, 2) + "\n");
 }
 console.log(
   check

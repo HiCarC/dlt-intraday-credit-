@@ -13,7 +13,7 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "verify:local": "node scripts/verify-local.mjs",
     "deploy:testnet": "node scripts/treasury-demo.mjs setup",
-    "test:treasury": "node --test scripts/test-treasury-backend.mjs",
+    "test:treasury": "node --test scripts/test-treasury-backend.mjs scripts/test-network-config.mjs",
     "test:browser": "node scripts/treasury-browser-test.mjs",
     "treasury:demo": "node scripts/treasury-demo.mjs",
     "treasury:auction": "node scripts/treasury-auction.mjs",

@@ -12,15 +12,6 @@ export const { rpcUrl, networkPassphrase } = profile;
 export const server = new S.rpc.Server(rpcUrl);
 export const json = (x) =>
   JSON.stringify(x, (_, v) => (typeof v === "bigint" ? v.toString() : v), 2);
-export { creditErrors as errorNames } from "../lib/credit-errors.mjs";
-import { creditErrors as errorNames } from "../lib/credit-errors.mjs";
-export function decodeError(message) {
-  const text = String(message);
-  const match = text.match(/Error\(Contract,\s*#?(\d+)\)/);
-  return match
-    ? `${errorNames[Number(match[1])] ?? "ContractError"} (${match[1]}): ${text}`
-    : text;
-}
 export const evidence = [];
 export async function submit(
   key,
@@ -46,9 +37,7 @@ export async function submit(
       throw new Error(
         label.startsWith("SAC.")
           ? `SAC simulation rejected: ${sim.error}`
-          : label.startsWith("credit.") || label.startsWith("oracle.")
-            ? decodeError(sim.error)
-            : `Contract simulation rejected: ${sim.error}`,
+          : `Contract simulation rejected: ${sim.error}`,
       );
     if (S.rpc.Api.isSimulationRestore(sim)) {
       if (restoreAttempts >= 2)
@@ -123,8 +112,6 @@ export async function submit(
 }
 export function spec(kind) {
   const filename = {
-    credit: "rwa_credit_line",
-    oracle: "mock_nav_oracle",
     treasury: "blend_treasury",
     blendFixture: "blend_fixture",
     blendPool: "pool",
@@ -147,7 +134,7 @@ export function unwrap(value) {
   }
   return value;
 }
-export async function call(key, id, method, args = {}, kind = "credit") {
+export async function call(key, id, method, args = {}, kind) {
   const result = await submit(
     key,
     [operation(id, method, args, kind)],
@@ -158,7 +145,7 @@ export async function call(key, id, method, args = {}, kind = "credit") {
     ? unwrap(spec(kind).funcResToNative(method, result.returnValue))
     : undefined;
 }
-export async function view(key, id, method, args = {}, kind = "credit") {
+export async function view(key, id, method, args = {}, kind) {
   await assertRpcNetwork(server, profile);
   const account = await server.getAccount(key.publicKey());
   const tx = new S.TransactionBuilder(account, {
@@ -170,11 +157,7 @@ export async function view(key, id, method, args = {}, kind = "credit") {
     .build();
   const result = await server.simulateTransaction(tx);
   if (S.rpc.Api.isSimulationError(result))
-    throw new Error(
-      kind === "credit" || kind === "oracle"
-        ? decodeError(result.error)
-        : `${kind} read failed: ${result.error}`,
-    );
+    throw new Error(`${kind} read failed: ${result.error}`);
   if (S.rpc.Api.isSimulationRestore(result))
     throw new Error(
       "Restoration required: submit the same call through the signed CLI to restore archived state first.",
@@ -212,8 +195,6 @@ export async function tokenBalance(key, id, owner) {
 }
 export async function deploy(key, kind, args) {
   const filename = {
-    credit: "rwa_credit_line",
-    oracle: "mock_nav_oracle",
     treasury: "blend_treasury",
     blendFixture: "blend_fixture",
     blendPool: "pool",

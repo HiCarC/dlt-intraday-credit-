@@ -313,6 +313,136 @@ test("archived service state refuses signing until explicit restoration", async 
     /restoration required/,
   );
 });
+test("an unseen service transaction is replaced only after its time bound", async () => {
+  const { S } = await import("../hosting/lib/chain.mjs");
+  const { settle } = await import("../hosting/lib/maintenance.mjs");
+  const key = Keypair.random();
+  const signed = (sequence) => {
+    const tx = new S.TransactionBuilder(
+      new S.Account(key.publicKey(), sequence),
+      {
+        fee: "100",
+        networkPassphrase: m.networkPassphrase,
+      },
+    )
+      .addOperation(S.Operation.bumpSequence({ bumpTo: "0" }))
+      .setTimeout(180)
+      .build();
+    tx.sign(key);
+    return { hash: tx.hash().toString("hex"), envelope: tx.toXDR() };
+  };
+  const first = signed("1");
+  const store = new Store(localD1(), "settle");
+  await store.put("service", "suspend", { ...first, submitted: true });
+  const bound = Number(
+    S.TransactionBuilder.fromXDR(first.envelope, m.networkPassphrase).timeBounds
+      .maxTime,
+  );
+  let closeTime = bound;
+  const sent = [];
+  const rpc = {
+    getTransaction: async () => ({
+      status: "NOT_FOUND",
+      latestLedgerCloseTime: closeTime,
+    }),
+    sendTransaction: async (tx) => {
+      sent.push(tx.hash().toString("hex"));
+      return { status: "PENDING" };
+    },
+  };
+  const create = async () => signed("2");
+  assert.equal(await settle(store, rpc, m, "suspend", create), "pending");
+  assert.deepEqual(sent, []);
+  closeTime = bound + 1;
+  assert.equal(await settle(store, rpc, m, "suspend", create), "pending");
+  assert.equal(sent.length, 1);
+  assert.notEqual(sent[0], first.hash);
+  assert.equal(
+    (await store.get("serviceReceipt", first.hash)).status,
+    "expired",
+  );
+});
+const eventCursor = (ledger) =>
+  `${String(BigInt(ledger) << 32n).padStart(19, "0")}-0000000000`;
+const eventManifest = {
+  ...m,
+  contracts: {
+    ...m.contracts,
+    collateral: Keypair.random().publicKey(),
+    pool: Keypair.random().publicKey(),
+  },
+  monitorStartLedger: 150,
+};
+test("event scanning advances through ranges without events", async () => {
+  const { scanIssuerEvents } = await import("../hosting/lib/maintenance.mjs");
+  const store = new Store(localD1(), "events");
+  const queries = [];
+  const rpc = {
+    getHealth: async () => ({ oldestLedger: 100 }),
+    getEvents: async (q) => {
+      queries.push(q);
+      return {
+        events: [],
+        cursor: eventCursor(150 + 10000 * queries.length),
+        latestLedger: 50000,
+      };
+    },
+  };
+  await scanIssuerEvents(eventManifest, store, rpc, null, {});
+  await scanIssuerEvents(eventManifest, store, rpc, null, {});
+  assert.equal(queries[0].startLedger, 150);
+  assert.equal(queries[1].cursor, eventCursor(10150));
+  assert.equal(
+    (await store.get("cursor", "issuer")).cursor,
+    eventCursor(20150),
+  );
+});
+test("a cursor older than RPC retention opens one monitoring-gap incident", async () => {
+  const { scanIssuerEvents } = await import("../hosting/lib/maintenance.mjs");
+  const store = new Store(localD1(), "gap");
+  await store.put("cursor", "issuer", { cursor: eventCursor(50) });
+  const queries = [];
+  const rpc = {
+    getHealth: async () => ({ oldestLedger: 100 }),
+    getEvents: async (q) => {
+      queries.push(q);
+      return { events: [], cursor: eventCursor(10112), latestLedger: 50000 };
+    },
+  };
+  await scanIssuerEvents(eventManifest, store, rpc, null, {});
+  await scanIssuerEvents(eventManifest, store, rpc, null, {});
+  assert.equal(queries[0].startLedger, 112);
+  assert.equal(queries[1].cursor, eventCursor(10112));
+  const gaps = (await store.all("incident")).filter(
+    (i) => i.kind === "MONITORING_GAP",
+  );
+  assert.equal(gaps.length, 1);
+  assert.equal(gaps[0].status, "OPEN");
+  assert.equal(gaps[0].lossAttribution, "UNDETERMINED");
+});
+test("a resolved condition incident does not hide a recurrence", async () => {
+  const { recordConditionIncident } = await import(
+    "../hosting/lib/maintenance.mjs"
+  );
+  const store = new Store(localD1(), "conditions");
+  await recordConditionIncident(store, "CUSTODY_UNAUTHORIZED", null, {
+    at: "t1",
+  });
+  await recordConditionIncident(store, "CUSTODY_UNAUTHORIZED", null, {
+    at: "t2",
+  });
+  const [first, ...rest] = await store.all("incident");
+  assert.equal(rest.length, 0);
+  await store.put("incident", first.id, { ...first, status: "RESOLVED" });
+  await recordConditionIncident(store, "CUSTODY_UNAUTHORIZED", null, {
+    at: "t3",
+  });
+  const open = (await store.all("incident")).filter((i) => i.status === "OPEN");
+  assert.deepEqual(
+    open.map((i) => i.id),
+    ["CUSTODY_UNAUTHORIZED:t3"],
+  );
+});
 test("confirmation read outages preserve unknown status instead of inventing failure", async () => {
   const { waitForConfirmation } = await import("../lib/confirmation.mjs");
   let reads = 0;
