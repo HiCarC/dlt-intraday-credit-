@@ -1,0 +1,149 @@
+{
+  "completed": false,
+  "actions": [
+    {
+      "label": "deploy oracle",
+      "hash": "d2e77a9669e49454a65a087382e592bc6de3291103f187852adce5ea6251ef96",
+      "ledger": 5384421,
+      "at": "2026-10-25T16:28:13.267Z"
+    },
+    {
+      "label": "upload credit",
+      "hash": "07c8e46a83320b76f31e063274bfbdb04b16243777c18bdfa7f9e5565d9faab3",
+      "ledger": 5384422,
+      "at": "2026-10-25T16:28:18.623Z"
+    },
+    {
+      "label": "deploy credit",
+      "hash": "6d83e70f30033aff4390f06a65b728660547d08ff414cb12ebde767a4d4a91b8",
+      "ledger": 5384423,
+      "at": "2026-10-25T16:28:23.132Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "hash": "8063786839f01dbb2ce3d1cd4c44d269fa25dceea3bc6a0b63607b7f40a660f5",
+      "ledger": 5384424,
+      "at": "2026-10-25T16:28:27.139Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "hash": "adad93e29068ff92f0ac3c94986652903837d5aac732f947f9ce3a123197c8ee",
+      "ledger": 5384425,
+      "at": "2026-10-25T16:28:32.619Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "hash": "1e4c01cb47021b48f520698564323e71eb65ca5deede86e8d80d29a9f7fd157d",
+      "ledger": 5384426,
+      "at": "2026-10-25T16:28:38.160Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "hash": "e232864d8d98fa1e9c3c7010bf143ba2e6844d7bd8385bdb8bf009ab18148e6b",
+      "ledger": 5384427,
+      "at": "2026-10-25T16:28:42.158Z"
+    },
+    {
+      "label": "SAC.mint",
+      "hash": "ae266ae2a283e29f9fd9df02b11a2c8405975be227249ef614d535db0c77ef11",
+      "ledger": 5384428,
+      "at": "2026-10-25T16:28:47.531Z"
+    },
+    {
+      "label": "SAC.mint",
+      "hash": "b253592eaa0c59f1bc5f3f0145c5404ccdd02e4b86ce109523ba733b8f92cdfd",
+      "ledger": 5384429,
+      "at": "2026-10-25T16:28:52.866Z"
+    },
+    {
+      "label": "credit.set_supplier",
+      "hash": "e746624fc6377d6cb44dc8bc6d9d0c59d5b593374fc0b674f2e756ec80e38e4c",
+      "ledger": 5384430,
+      "at": "2026-10-25T16:28:58.238Z"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "hash": "60c81678bb2041926b0e67ad5f6634df581a4f44e3b874d44cd1b8c9a22e4ff4",
+      "ledger": 5384431,
+      "at": "2026-10-25T16:29:03.587Z"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "433b926f8de9961e8c2f80f946998509af4437f5563b8244ccee04882a6af07d",
+      "ledger": 5384432,
+      "at": "2026-10-25T16:29:07.977Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "hash": "61442bfe2f0625d91307b919f447b7fc1573327f7e9f7c534d58357df7c87f5f",
+      "ledger": 5384433,
+      "at": "2026-10-25T16:29:13.601Z"
+    },
+    {
+      "label": "credit.deposit_collateral",
+      "hash": "8dc1572b25455be7f2b0c42f8f15d8b8ac7a83fb7de483df55b4485038dad75e",
+      "ledger": 5384434,
+      "at": "2026-10-25T16:29:18.163Z"
+    },
+    {
+      "label": "credit.draw_to_supplier",
+      "hash": "c965a89237ef20a172b5618397dd8baf65a7eefe55e01371519ff1808b4d3008",
+      "ledger": 5384435,
+      "at": "2026-10-25T16:29:23.031Z"
+    },
+    {
+      "label": "full withdrawal",
+      "expectedRejection": "ExceedsMaxLtv",
+      "at": "2026-10-25T16:29:23.745Z",
+      "stage": "simulation"
+    },
+    {
+      "label": "invoice replay",
+      "expectedRejection": "InvoiceAlreadyUsed",
+      "at": "2026-10-25T16:29:23.981Z",
+      "stage": "simulation"
+    },
+    {
+      "label": "healthy liquidation",
+      "expectedRejection": "PositionHealthy",
+      "at": "2026-10-25T16:29:24.223Z",
+      "stage": "simulation"
+    },
+    {
+      "label": "oracle.publish",
+      "hash": "f493f1bdbcb13289ae3afddf2d026c52844ac94fc31e1ee074e9a95236e25795",
+      "ledger": 5384436,
+      "at": "2026-10-25T16:29:27.933Z"
+    },
+    {
+      "label": "credit.accept_nav",
+      "hash": "2cc1c5fd9ec1be5493ba2ba6fb479d7bbe987deceec9911bedca06c26daf458d",
+      "ledger": 5384437,
+      "at": "2026-10-25T16:29:33.249Z"
+    },
+    {
+      "label": "protocol gate",
+      "expectedRejection": "UnauthorizedLiquidator",
+      "at": "2026-10-25T16:29:34.093Z",
+      "stage": "simulation"
+    },
+    {
+      "label": "credit.set_authorized_liquidator",
+      "hash": "c9fb36b872b14f80a5abe24b1df8c5bd387928e5e70b099e6dd44f98eff06a8b",
+      "ledger": 5384438,
+      "at": "2026-10-25T16:29:38.169Z"
+    },
+    {
+      "label": "issuer gate",
+      "expectedRejection": "IssuerUnauthorized",
+      "at": "2026-10-25T16:29:38.509Z",
+      "stage": "simulation"
+    },
+    {
+      "label": "credit.liquidate",
+      "hash": "9062f22d5bbd3ed07b1885a575d420233929d8c32acdfbba4ac1fb6ddc730b23",
+      "ledger": 5384439,
+      "at": "2026-10-25T16:29:42.623Z"
+    }
+  ]
+}

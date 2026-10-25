@@ -1,8 +1,11 @@
-import React, { useEffect, useState } from "react";
+import { collateralQuote, availableCredit } from "../../lib/credit-view.mjs";
+import React, { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import * as S from "@stellar/stellar-sdk";
 import {
   connect,
+  debtLiquidity,
+  transactionStatus,
   read,
   transact,
   amount,
@@ -27,6 +30,9 @@ const screens: Screen[] = [
   "Issuer / admin",
 ];
 function App() {
+  const refreshing = useRef(false);
+  const [lastRefresh, setLastRefresh] = useState("");
+  const [pending, setPending] = useState(false);
   const [d, setD] = useState<Deployment>();
   const [loadError, setLoadError] = useState("");
   const [screen, setScreen] = useState<Screen>("Treasury");
@@ -52,6 +58,16 @@ function App() {
       })
       .then((x) => {
         setD(x);
+        const savedHash = sessionStorage.getItem(
+          `pending-tx:${x.contracts.credit}`,
+        );
+        if (savedHash && /^[a-f0-9]{64}$/.test(savedHash)) {
+          setHash(savedHash);
+          setPending(true);
+          setResult(
+            "Confirmation pending / unknown. Recheck the saved transaction before submitting another.",
+          );
+        }
         setSupplier(x.addresses.supplier);
         setAdminTarget(x.contracts.credit);
         setRef(randomRef());
@@ -59,46 +75,83 @@ function App() {
       .catch((e) => setLoadError(e.message));
   }, []);
   async function refresh() {
-    if (!d) return;
-    const entries = await Promise.all(
-      [
-        ["position", "position", { borrower: d.addresses.borrower }],
-        ["custody", "custody_status", {}],
-        ["nav", "nav_status", {}],
-        ["config", "config", {}],
-        ["available", "max_borrowable", { borrower: d.addresses.borrower }],
-        ["health", "health_factor_bps", { borrower: d.addresses.borrower }],
-        ["value", "collateral_value", { borrower: d.addresses.borrower }],
-        ["liquidator", "liquidator_status", { liquidator: d.addresses[liq] }],
-      ].map(async ([key, method, args]) => {
-        try {
-          return [
-            key,
-            await read(d, "credit", method as string, args as object),
-          ];
-        } catch (e) {
-          return [key, { error: decode(e) }];
-        }
-      }),
-    );
-    setState(Object.fromEntries(entries));
+    if (!d || refreshing.current) return;
+    refreshing.current = true;
+    try {
+      const entries = await Promise.all(
+        [
+          ["release", "release_approved", {}],
+          ["supplier", "supplier_approved", { supplier }],
+          ["position", "position", { borrower: d.addresses.borrower }],
+          ["custody", "custody_status", {}],
+          ["nav", "nav_status", {}],
+          ["config", "config", {}],
+          ["available", "max_borrowable", { borrower: d.addresses.borrower }],
+          ["health", "health_factor_bps", { borrower: d.addresses.borrower }],
+          ["value", "collateral_value", { borrower: d.addresses.borrower }],
+          ["liquidator", "liquidator_status", { liquidator: d.addresses[liq] }],
+        ].map(async ([key, method, args]) => {
+          try {
+            return [
+              key,
+              await read(d, "credit", method as string, args as object),
+            ];
+          } catch (e) {
+            return [key, { error: decode(e) }];
+          }
+        }),
+      );
+      let liquidity: unknown;
+      try {
+        liquidity = await debtLiquidity(d);
+      } catch (e) {
+        liquidity = { error: decode(e) };
+      }
+      setState({ ...Object.fromEntries(entries), liquidity });
+      if (
+        entries.every(
+          ([, v]) =>
+            !(v && typeof v === "object" && "error" in v && v.error != null),
+        ) &&
+        typeof liquidity === "bigint"
+      )
+        setLastRefresh(new Date().toISOString());
+    } finally {
+      refreshing.current = false;
+    }
   }
   useEffect(() => {
     refresh().catch((e) => setResult(decode(e)));
-  }, [d, liq]);
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible")
+        refresh().catch((e) => setResult(decode(e)));
+    }, 15000);
+    return () => clearInterval(timer);
+  }, [d, liq, supplier]);
   async function work(fn: () => Promise<unknown>) {
     setBusy(true);
-    setHash("");
+    if (!pending) setHash("");
     setResult("Waiting for wallet / network…");
     try {
       const r: any = await fn();
       if (r?.hash) {
         setHash(r.hash);
-        setResult("Confirmed on Stellar Testnet.");
+        setPending(r.stage === "pending");
+        if (d && r.stage !== "pending")
+          sessionStorage.removeItem(`pending-tx:${d.contracts.credit}`);
+        setResult(
+          r.stage === "confirmed"
+            ? "Confirmed on Stellar Testnet."
+            : r.stage === "failed"
+              ? "Submitted transaction failed."
+              : "Confirmation pending / unknown. Recheck status before submitting another transaction.",
+        );
         await refresh();
       } else setResult(typeof r === "string" ? r : pretty(r));
     } catch (e) {
-      setResult(decode(e));
+      setResult(
+        pending ? `Confirmation pending / unknown: ${decode(e)}` : decode(e),
+      );
     } finally {
       setBusy(false);
     }
@@ -110,9 +163,23 @@ function App() {
     args: object = {},
     raw?: S.xdr.ScVal[],
   ) {
-    if (!d) return;
+    if (!d || pending) return;
     await work(() =>
-      transact(d, wallet, d.addresses[role], kind, method, args, raw),
+      transact(
+        d,
+        wallet,
+        d.addresses[role],
+        kind,
+        method,
+        args,
+        raw,
+        (hash) => {
+          setHash(hash);
+          sessionStorage.setItem(`pending-tx:${d.contracts.credit}`, hash);
+          setPending(true);
+          setResult("Submitted. Waiting for confirmation…");
+        },
+      ),
     );
   }
   const p = state.position ?? {},
@@ -127,7 +194,7 @@ function App() {
       <div className="metric">
         <span>{label}</span>
         <strong>
-          {v && typeof v === "object" ? "Unavailable" : format(v)}
+          {v == null || typeof v === "object" ? "Unavailable" : format(v)}
         </strong>
       </div>
     );
@@ -193,7 +260,7 @@ function App() {
             <h1>{screen}</h1>
           </div>
           <button
-            disabled={busy}
+            disabled={busy || pending}
             onClick={() =>
               work(async () => {
                 const address = await connect(d);
@@ -225,7 +292,7 @@ function App() {
           </span>
           <button
             className="text"
-            disabled={busy}
+            disabled={busy || pending}
             onClick={() =>
               work(async () => {
                 await refresh();
@@ -243,7 +310,9 @@ function App() {
               {metric("Actual vault balance · RWA", custody.actual)}
               {metric("Collateral value · Mock USD", state.value)}
               {metric("Outstanding debt · Mock USD", p.debt_amount)}
-              {metric("Available credit · Mock USD", state.available)}
+              {metric("LTV headroom · Mock USD", state.available)}
+              {metric("Vault liquidity · Mock USD", state.liquidity)}
+              {metric("Available credit · Mock USD", availableCredit(state))}
               {metric("Recorded loss · RWA", p.collateral_loss_amount)}
             </div>
             <div className="two">
@@ -265,16 +334,37 @@ function App() {
                   ].map(([label, method]) => (
                     <button
                       key={method}
-                      disabled={busy}
+                      disabled={busy || pending}
                       onClick={() => safe(() => moneyAction(method))}
                     >
                       {label}
                     </button>
                   ))}
+                  <button
+                    disabled={busy || pending}
+                    onClick={() =>
+                      action(
+                        "borrower",
+                        "credit",
+                        "withdraw_recovered_collateral",
+                        { borrower: d.addresses.borrower },
+                      )
+                    }
+                  >
+                    Withdraw recovered collateral
+                  </button>
                 </div>
                 <p className="muted">
-                  Connect the fixed borrower. Repayment remains available during
-                  pause and impairment.
+                  Recovery release approved:{" "}
+                  {state.release === true
+                    ? "Yes"
+                    : state.release === false
+                      ? "No"
+                      : "Unavailable"}
+                  . Connect the fixed borrower. Repayment remains available
+                  during pause and impairment. Recovered withdrawal returns the
+                  entire recorded remainder; the amount field applies to normal
+                  controls.
                 </p>
               </section>
               <section className="panel">
@@ -282,11 +372,11 @@ function App() {
                 <dl>
                   <dt>Health factor</dt>
                   <dd>
-                    {state.health?.error
-                      ? "Unavailable"
-                      : state.health == null
-                        ? "N/A — no debt"
-                        : `${(Number(state.health) / 10000).toFixed(4)} ×`}
+                    {state.health === null
+                      ? "N/A — no debt"
+                      : typeof state.health === "bigint"
+                        ? `${(Number(state.health) / 10000).toFixed(4)} ×`
+                        : "Unavailable"}
                   </dd>
                   <dt>Vault issuer authorization</dt>
                   <dd>
@@ -316,8 +406,28 @@ function App() {
                       ? new Date(Number(p.impaired_at) * 1000).toISOString()
                       : "—"}
                   </dd>
+                  <dt>Custody shortfall · RWA</dt>
+                  <dd>
+                    {typeof custody.shortfall === "bigint"
+                      ? format(custody.shortfall)
+                      : "Unavailable"}
+                  </dd>
+                  <dt>Oracle usability</dt>
+                  <dd>
+                    {!state.nav
+                      ? "Loading…"
+                      : state.nav.error
+                        ? `Blocked: ${names[state.nav.error] ?? "Unavailable"}`
+                        : "Usable"}
+                  </dd>
                   <dt>Credit pause</dt>
-                  <dd>{state.config?.paused ? "Paused" : "Unpaused"}</dd>
+                  <dd>
+                    {!state.config || state.config.error
+                      ? "Unavailable"
+                      : state.config.paused
+                        ? "Paused"
+                        : "Unpaused"}
+                  </dd>
                 </dl>
               </section>
             </div>
@@ -378,7 +488,7 @@ function App() {
             <div className="actions">
               <button
                 className="primary"
-                disabled={busy}
+                disabled={busy || pending}
                 onClick={() =>
                   safe(() => {
                     if (!/^[a-fA-F0-9]{64}$/.test(ref))
@@ -398,7 +508,10 @@ function App() {
               >
                 Pay supplier ↗
               </button>
-              <button disabled={busy} onClick={() => setRef(randomRef())}>
+              <button
+                disabled={busy || pending}
+                onClick={() => setRef(randomRef())}
+              >
                 New random reference
               </button>
             </div>
@@ -414,22 +527,49 @@ function App() {
             <div className="metrics">
               {metric("Debt · Mock USD", p.debt_amount)}
               {metric("Collateral · RWA", p.collateral_amount)}
+              <div>
+                Health factor:{" "}
+                {typeof state.health === "bigint"
+                  ? `${(Number(state.health) / 10000).toFixed(4)} ×`
+                  : state.health === null
+                    ? "N/A — no debt"
+                    : "Unavailable"}
+              </div>
+              <div>
+                Liquidation: {liquidationEligibility(state, nav, value)}
+              </div>
+              {metric(
+                "Indicative collateral payout · RWA",
+                liquidationQuote(value, nav.accepted, state.config?.risk),
+              )}
             </div>
             <label>
               Intended liquidator
               <select value={liq} onChange={(e) => setLiq(e.target.value)}>
                 <option value="liquidator">Approved liquidator</option>
                 <option value="outsider">
-                  Unauthorized demonstration account
+                  Demo outsider (check approvals below)
                 </option>
               </select>
             </label>
             <code className="address">{d.addresses[liq]}</code>
             <dl>
               <dt>Protocol approval</dt>
-              <dd>{state.liquidator?.protocol_approved ? "Yes" : "No"}</dd>
+              <dd>
+                {typeof state.liquidator?.protocol_approved !== "boolean"
+                  ? "Unavailable"
+                  : state.liquidator.protocol_approved
+                    ? "Yes"
+                    : "No"}
+              </dd>
               <dt>Issuer authorization</dt>
-              <dd>{state.liquidator?.issuer_authorized ? "Yes" : "No"}</dd>
+              <dd>
+                {typeof state.liquidator?.issuer_authorized !== "boolean"
+                  ? "Unavailable"
+                  : state.liquidator.issuer_authorized
+                    ? "Yes"
+                    : "No"}
+              </dd>
             </dl>
             <label>
               Debt to repay · Mock USD
@@ -437,7 +577,7 @@ function App() {
             </label>
             <button
               className="primary"
-              disabled={busy}
+              disabled={busy || pending}
               onClick={() =>
                 safe(() =>
                   action(liq, "credit", "liquidate", {
@@ -473,13 +613,13 @@ function App() {
               </label>
               <div className="actions">
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() => issuerAuth(adminTarget, true)}
                 >
                   Authorize holder
                 </button>
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() => issuerAuth(adminTarget, false)}
                 >
                   Revoke / freeze holder
@@ -487,13 +627,13 @@ function App() {
               </div>
               <div className="actions">
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() => setAdminTarget(d.contracts.credit)}
                 >
                   Target vault
                 </button>
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() => setAdminTarget(d.addresses.liquidator)}
                 >
                   Target liquidator
@@ -505,7 +645,7 @@ function App() {
               </label>
               <button
                 className="destructive"
-                disabled={busy}
+                disabled={busy || pending}
                 onClick={() =>
                   safe(() =>
                     action("rwaIssuer", "collateral", "clawback", {}, [
@@ -523,7 +663,7 @@ function App() {
               <p className="muted">Requires the protocol admin wallet.</p>
               <div className="actions">
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() =>
                     action("admin", "credit", "set_paused", { paused: true })
                   }
@@ -531,7 +671,7 @@ function App() {
                   Pause credit
                 </button>
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() =>
                     action("admin", "credit", "set_paused", { paused: false })
                   }
@@ -539,28 +679,47 @@ function App() {
                   Unpause credit
                 </button>
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() =>
                     action("admin", "credit", "mark_impaired", {
                       reason: { tag: "AdminDecision" },
                     })
                   }
                 >
-                  Mark impaired
+                  Mark impaired (admin decision)
                 </button>
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() =>
                     action("admin", "credit", "reconcile_collateral")
                   }
                 >
-                  Reconcile loss
+                  Reconcile custody / record incident
                 </button>
               </div>
+              <button
+                disabled={busy || pending}
+                onClick={() =>
+                  action("admin", "credit", "approve_collateral_release")
+                }
+              >
+                Approve debt-free collateral release
+              </button>
+              <button
+                disabled={busy || pending}
+                onClick={() =>
+                  action("admin", "credit", "set_supplier", {
+                    supplier: d.addresses.supplier,
+                    approved: true,
+                  })
+                }
+              >
+                Approve configured supplier
+              </button>
               <h3>Liquidator protocol approval</h3>
               <div className="actions">
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() =>
                     action("admin", "credit", "set_authorized_liquidator", {
                       liquidator: d.addresses.outsider,
@@ -571,7 +730,7 @@ function App() {
                   Approve demo outsider
                 </button>
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() =>
                     action("admin", "credit", "set_authorized_liquidator", {
                       liquidator: d.addresses.outsider,
@@ -592,7 +751,7 @@ function App() {
                 ].map(([label, price, offset]) => (
                   <button
                     key={String(label)}
-                    disabled={busy}
+                    disabled={busy || pending}
                     onClick={() =>
                       action("admin", "oracle", "publish", {
                         price,
@@ -606,13 +765,13 @@ function App() {
                   </button>
                 ))}
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() => action("admin", "credit", "accept_nav")}
                 >
                   Accept latest NAV
                 </button>
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() =>
                     action("admin", "oracle", "set_paused", { paused: true })
                   }
@@ -620,7 +779,7 @@ function App() {
                   Pause oracle
                 </button>
                 <button
-                  disabled={busy}
+                  disabled={busy || pending}
                   onClick={() =>
                     action("admin", "oracle", "set_paused", { paused: false })
                   }
@@ -630,17 +789,30 @@ function App() {
               </div>
               <p className="muted">
                 Publish and accept a fresh NAV separately. Impairment cannot be
-                cleared in this MVP.
+                cleared. After full repayment and restored permissions, admin
+                can approve a borrower withdrawal of the remainder.
               </p>
             </section>
           </div>
         )}
+        <p className="muted">
+          Last fully successful refresh: {lastRefresh || "Not yet available"}.
+          Refreshes every 15 seconds while visible.
+        </p>
         <section className="result" aria-live="polite">
           <b>{busy ? "IN PROGRESS" : "TRANSACTION / RPC RESULT"}</b>
           <pre>
             {result ||
               "Connect Freighter to execute a signed testnet transaction."}
           </pre>
+          {pending && (
+            <button
+              disabled={busy}
+              onClick={() => work(() => transactionStatus(d, hash))}
+            >
+              Recheck transaction status
+            </button>
+          )}
           {hash && (
             <a
               target="_blank"
@@ -658,6 +830,62 @@ function App() {
       </main>
     </div>
   );
+}
+function liquidationQuote(
+  input: string,
+  nav: any,
+  risk: any,
+): bigint | undefined {
+  try {
+    if (!nav || !risk || nav.price <= 0n) return;
+    return collateralQuote(
+      amount(input),
+      BigInt(nav.price),
+      Number(risk.liquidation_bonus_bps),
+    );
+  } catch {
+    return;
+  }
+}
+function liquidationEligibility(s: any, nav: any, input: string) {
+  if (
+    !s.position ||
+    s.position.error ||
+    !s.config ||
+    s.config.error ||
+    !s.custody ||
+    s.custody.error ||
+    !s.nav ||
+    !s.liquidator ||
+    s.liquidator.error
+  )
+    return "Unavailable";
+  if (s.config.paused) return "Blocked: paused";
+  if (s.position.impaired) return "Blocked: impaired";
+  if (!s.custody.authorized || s.custody.shortfall > 0n)
+    return "Blocked: custody";
+  if (!s.liquidator.protocol_approved || !s.liquidator.issuer_authorized)
+    return "Blocked: liquidator permissions";
+  if (s.nav.error) return "Blocked: NAV";
+  const p = s.position,
+    n = nav.accepted;
+  if (!n || typeof p.debt_amount !== "bigint") return "Unavailable";
+  if (
+    p.debt_amount <= 0n ||
+    ((BigInt(p.collateral_amount) * BigInt(n.price)) / 10000000n) *
+      BigInt(s.config.risk.liquidation_threshold_bps) >
+      p.debt_amount * 10000n
+  )
+    return "Blocked: healthy or no debt";
+  try {
+    const d = amount(input),
+      out = liquidationQuote(input, n, s.config.risk);
+    if (d > p.debt_amount || out === undefined || out > p.collateral_amount)
+      return "Blocked: amount";
+  } catch {
+    return "Blocked: amount";
+  }
+  return "Eligible by current reads; simulation and liquidator funds required";
 }
 function randomRef() {
   return Array.from(crypto.getRandomValues(new Uint8Array(32)), (x) =>

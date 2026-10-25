@@ -1,3 +1,4 @@
+import { waitForConfirmation } from "../../lib/confirmation.mjs";
 import { assemble, bump } from "../../lib/assemble.mjs";
 import * as S from "@stellar/stellar-sdk";
 import {
@@ -48,6 +49,9 @@ export const names = [
   "NavTimestampRegression",
   "TokenInvocationFailed",
   "NavPaused",
+  "OutstandingDebt",
+  "ReleaseNotApproved",
+  "PositionNotImpaired",
 ];
 export function format(value: unknown) {
   if (typeof value !== "bigint") return String(value ?? "—");
@@ -73,9 +77,14 @@ export const short = (v: string) =>
 export const pretty = (v: unknown) =>
   JSON.stringify(v, (_, x) => (typeof x === "bigint" ? x.toString() : x), 2);
 const explanations: Record<string, string> = {
+  OutstandingDebt:
+    "Repay all outstanding debt before requesting recovery release.",
+  ReleaseNotApproved:
+    "Admin approval is required for this debt-free recovery release.",
+  PositionNotImpaired: "Use ordinary withdrawal for an unimpaired position.",
   ContractPaused: "The credit line is paused. Repayment remains available.",
   PositionImpaired:
-    "This position is impaired. New borrowing and collateral transfers are blocked.",
+    "This position is impaired. Ordinary collateral operations and new borrowing are blocked; debt-free release requires restored permissions and admin approval.",
   InvoiceAlreadyUsed:
     "This invoice reference has already funded a supplier payment.",
   ExceedsMaxLtv:
@@ -161,7 +170,45 @@ export async function read(
   if (!sim.result) throw new Error("RPC returned no result");
   return unwrap(specs[kind].funcResToNative(method, sim.result.retval));
 }
-export type TxResult = { hash: string; stage: "confirmed" };
+export type TxResult = {
+  hash: string;
+  stage: "confirmed" | "pending" | "failed";
+};
+export async function transactionStatus(
+  d: Deployment,
+  hash: string,
+): Promise<TxResult> {
+  const result = await new S.rpc.Server(d.rpcUrl).getTransaction(hash);
+  return {
+    hash,
+    stage:
+      result.status === "SUCCESS"
+        ? "confirmed"
+        : result.status === "FAILED"
+          ? "failed"
+          : "pending",
+  };
+}
+export async function debtLiquidity(d: Deployment): Promise<bigint> {
+  const server = new S.rpc.Server(d.rpcUrl);
+  const account = await server.getAccount(d.addresses.admin);
+  const tx = new S.TransactionBuilder(account, {
+    fee: "100",
+    networkPassphrase: d.networkPassphrase,
+  })
+    .addOperation(
+      new S.Contract(d.contracts.debt).call(
+        "balance",
+        S.nativeToScVal(d.contracts.credit, { type: "address" }),
+      ),
+    )
+    .setTimeout(60)
+    .build();
+  const sim = await server.simulateTransaction(tx);
+  if (S.rpc.Api.isSimulationError(sim) || !sim.result)
+    throw new Error("Vault liquidity unavailable");
+  return S.scValToNative(sim.result.retval);
+}
 export async function transact(
   d: Deployment,
   signer: string,
@@ -170,6 +217,7 @@ export async function transact(
   method: string,
   args: object = {},
   raw?: S.xdr.ScVal[],
+  onSubmitted?: (hash: string) => void,
 ): Promise<TxResult> {
   if (signer !== expectedSigner)
     throw new Error(
@@ -223,20 +271,24 @@ export async function transact(
       d.networkPassphrase,
     );
   }
-  const sent = await server.sendTransaction(signedTx);
+  const hash = Array.from(signedTx.hash(), (b) =>
+    b.toString(16).padStart(2, "0"),
+  ).join("");
+  let sent;
+  try {
+    sent = await server.sendTransaction(signedTx);
+  } catch {
+    onSubmitted?.(hash);
+    return { hash, stage: "pending" };
+  }
   if (sent.status === "ERROR")
     throw new Error(
       `Submission rejected: ${sent.errorResult?.toXDR("base64")}`,
     );
-  for (let i = 0; i < 80; i++) {
-    const result = await server.getTransaction(sent.hash);
-    if (result.status === "SUCCESS")
-      return { hash: sent.hash, stage: "confirmed" };
-    if (result.status === "FAILED")
-      throw new Error(`Submitted transaction failed: ${sent.hash}`);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-  }
-  throw new Error(
-    `Confirmation pending: ${sent.hash}. Check the transaction before retrying.`,
+  onSubmitted?.(hash);
+  return waitForConfirmation(
+    hash,
+    (hash) => transactionStatus(d, hash),
+    () => new Promise((resolve) => setTimeout(resolve, 1500)),
   );
 }

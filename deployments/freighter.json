@@ -3,7 +3,7 @@
   "networkPassphrase": "Test SDF Network ; September 2015",
   "rpcUrl": "https://soroban-testnet.stellar.org",
   "fixture": "freighter",
-  "createdAt": "2026-10-25T15:55:03.016Z",
+  "createdAt": "2026-10-25T16:47:48.647Z",
   "protocolVersion": 29,
   "addresses": {
     "admin": "GBDLIMCSQ5TLZVZDTIQAPMQ4E7ALEPRGB3OKSFKETMWZZT3PH5UJSUEN",
@@ -17,8 +17,8 @@
   "contracts": {
     "collateral": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
     "debt": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
-    "oracle": "CBHZAKDKGLDZ2KSYW7UYMRTWNVS6Y44KSB37J6TG7F3YQFT4TLB3DAUE",
-    "credit": "CAMUV57CCCKM23CTFQMLGWHZIJJE25TR3E3EHEGZGS6POPKSY4YUM4QE"
+    "oracle": "CC2SAJUGYFFFKM5VCSD3FFOKDAHZH3CTYXZPM5XVWNOHRA3VPGTSI4TR",
+    "credit": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE"
   },
   "risk": {
     "max_ltv_bps": 8000,
@@ -28,5 +28,6 @@
     "nav_max_deviation_bps": 2000,
     "nav_decimals": 7,
     "initial_nav_anchor": "10000000"
-  }
+  },
+  "externalAdminSetupRequired": false
 }

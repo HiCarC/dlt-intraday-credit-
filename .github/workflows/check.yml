@@ -28,6 +28,7 @@ jobs:
           echo "$RUNNER_TEMP/stellar-cli" >> "$GITHUB_PATH"
       - run: pnpm contracts:build
       - run: pnpm bindings
+      - run: pnpm test:ui-logic
       - run: pnpm build
       - name: Verify dev-server file protections
         run: |

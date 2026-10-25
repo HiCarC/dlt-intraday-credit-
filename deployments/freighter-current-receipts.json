@@ -1,0 +1,31 @@
+[
+  {
+    "method": "deposit_collateral",
+    "hash": "a145d0e22e8ba116a77a8268c4ffe6c7cb7a1fa69f0e1b020759876ff91e1152",
+    "amount": "10000000000"
+  },
+  {
+    "method": "draw_to_supplier",
+    "hash": "0b67f73e060ae6670276c272553dcd99105ff5598a602536ddd014421928573a",
+    "amount": "1000000000"
+  },
+  {
+    "method": "repay",
+    "hash": "469534df534cc30da57ec68c82c95cd4e33dbe80b62e38fc752fdb27c12e85df",
+    "amount": "1000000000"
+  },
+  {
+    "method": "withdraw_collateral",
+    "hash": "9b5b592cb111e926b197de25956f35e7076d6d307440d0f7f036090739c0b922",
+    "amount": "10000000000"
+  },
+  {
+    "method": "deposit_collateral",
+    "hash": "7a1208fea69916a3c416055474fa5467cead621f7229d62c4f6c517a065b6b14",
+    "amount": "10000000000"
+  },
+  {
+    "method": "withdraw_recovered_collateral",
+    "hash": "a5c75a14dc918673058e3a8946da97971daca8591d0dd9b233968d15f703b684"
+  }
+]

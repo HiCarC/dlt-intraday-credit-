@@ -37,6 +37,9 @@ export const errorNames = [
   "NavTimestampRegression",
   "TokenInvocationFailed",
   "NavPaused",
+  "OutstandingDebt",
+  "ReleaseNotApproved",
+  "PositionNotImpaired",
 ];
 export function decodeError(message) {
   const text = String(message);

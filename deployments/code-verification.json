@@ -1,29 +1,210 @@
 {
-  "verifiedAt": "2026-10-25T15:53:40.026Z",
+  "verifiedAt": "2026-10-25T16:48:41.019Z",
   "network": "testnet",
+  "fixtures": [
+    "interactive",
+    "payments",
+    "freeze",
+    "clawback",
+    "oracle",
+    "browser",
+    "freighter"
+  ],
   "executables": [
     {
+      "fixture": "interactive",
       "component": "collateral",
       "address": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
       "type": "contractExecutableStellarAsset"
     },
     {
+      "fixture": "interactive",
       "component": "debt",
       "address": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
       "type": "contractExecutableStellarAsset"
     },
     {
+      "fixture": "interactive",
       "component": "oracle",
-      "address": "CA663FDLD7NAPACPWWPE3MMABAYU365LIWD6VP4DMDNZKPXVRWWH4QPX",
+      "address": "CBOKNQLUTWUCJ76L73CQBPDDY5FBABWFQRPVCOZXUVPXRDK3C24QCKWP",
       "type": "contractExecutableWasm",
-      "wasmSha256": "308c93428b8bd80a37c8416a64813852dd8f3e70e137bb62ccb97f8f8030c36f",
+      "wasmSha256": "0dff12f8d05a66186723303a22408b7a4dae919963e3231f853c6d5889d3efb6",
       "localBuildMatches": true
     },
     {
+      "fixture": "interactive",
       "component": "credit",
-      "address": "CDTJ5ABMFS4U5AUCDDBEEZ2R6T44HDJ3CV7WZZRO6X3GO4VIDGYGSQFU",
+      "address": "CCX2SEIDXEXLNL6IQG62CFEZZUTSDOPOUALJ6X342ORW5HHPP3JNBSDJ",
       "type": "contractExecutableWasm",
-      "wasmSha256": "187a46833792ceda6325ee356351fe82d33f3b280ea2940ae206b51aeecca426",
+      "wasmSha256": "6f610427629ff250ea8738a7f3dd85ff509ca0f21ac7c23653374d18b00e2c05",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "payments",
+      "component": "collateral",
+      "address": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "payments",
+      "component": "debt",
+      "address": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "payments",
+      "component": "oracle",
+      "address": "CCZ6K42EEPCVN256JQF4CVPYISCOVPGT22CNRMORILBREDC2IZHP47GA",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "0dff12f8d05a66186723303a22408b7a4dae919963e3231f853c6d5889d3efb6",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "payments",
+      "component": "credit",
+      "address": "CDQDJBWLKX4JI6Z44ESHKRQHSTNHCGUXVF6CFZRJXDPXFBWERIGPDDWU",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "6f610427629ff250ea8738a7f3dd85ff509ca0f21ac7c23653374d18b00e2c05",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "freeze",
+      "component": "collateral",
+      "address": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "freeze",
+      "component": "debt",
+      "address": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "freeze",
+      "component": "oracle",
+      "address": "CALJNCL65I6VF6L7WORWYYZNVS4L33KQH7KFXR6K3SYUYZ24SPHY6TLX",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "0dff12f8d05a66186723303a22408b7a4dae919963e3231f853c6d5889d3efb6",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "freeze",
+      "component": "credit",
+      "address": "CDXHZ7X6W3QV2VX7WNWYBWDOKDB73GO6IZNKFOXLGLJEIHJ2TUHFAQUJ",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "6f610427629ff250ea8738a7f3dd85ff509ca0f21ac7c23653374d18b00e2c05",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "clawback",
+      "component": "collateral",
+      "address": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "clawback",
+      "component": "debt",
+      "address": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "clawback",
+      "component": "oracle",
+      "address": "CAQAUOOWQMMRNS3CYL4LRRRCAG3OGDRWVX7RP7RJAO4PNU3PYMTFCHE6",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "0dff12f8d05a66186723303a22408b7a4dae919963e3231f853c6d5889d3efb6",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "clawback",
+      "component": "credit",
+      "address": "CAXROOHLGYSZ3ZCY5GVOV4LMPJIY4OVF7LP7AJZQ6IKGPTZCLJ2HVHGI",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "6f610427629ff250ea8738a7f3dd85ff509ca0f21ac7c23653374d18b00e2c05",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "oracle",
+      "component": "collateral",
+      "address": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "oracle",
+      "component": "debt",
+      "address": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "oracle",
+      "component": "oracle",
+      "address": "CDYNQ5VMKDQDWRPO72MOVMIAFU3W2NYNP63ZZYMOXMQKILWUYS2KRBC6",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "0dff12f8d05a66186723303a22408b7a4dae919963e3231f853c6d5889d3efb6",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "oracle",
+      "component": "credit",
+      "address": "CBIFEVZOCAI32WVCOQFVTI275QMKD7L7PASRLWHFUVNJAIBBOEKNO5S5",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "6f610427629ff250ea8738a7f3dd85ff509ca0f21ac7c23653374d18b00e2c05",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "browser",
+      "component": "collateral",
+      "address": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "browser",
+      "component": "debt",
+      "address": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "browser",
+      "component": "oracle",
+      "address": "CAAXGZ2AHQJLVVMK6UE7ZKPTNU5NFNRWN54LQPH6OM7I3CIZ5TQZJ2F4",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "0dff12f8d05a66186723303a22408b7a4dae919963e3231f853c6d5889d3efb6",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "browser",
+      "component": "credit",
+      "address": "CDNXXXRLQ4GPUUTC4HVACD765WSBJJLN65QGZFQIBMX2OJIPINFSZV22",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "6f610427629ff250ea8738a7f3dd85ff509ca0f21ac7c23653374d18b00e2c05",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "freighter",
+      "component": "collateral",
+      "address": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "freighter",
+      "component": "debt",
+      "address": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
+      "type": "contractExecutableStellarAsset"
+    },
+    {
+      "fixture": "freighter",
+      "component": "oracle",
+      "address": "CC2SAJUGYFFFKM5VCSD3FFOKDAHZH3CTYXZPM5XVWNOHRA3VPGTSI4TR",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "0dff12f8d05a66186723303a22408b7a4dae919963e3231f853c6d5889d3efb6",
+      "localBuildMatches": true
+    },
+    {
+      "fixture": "freighter",
+      "component": "credit",
+      "address": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+      "type": "contractExecutableWasm",
+      "wasmSha256": "6f610427629ff250ea8738a7f3dd85ff509ca0f21ac7c23653374d18b00e2c05",
       "localBuildMatches": true
     }
   ]

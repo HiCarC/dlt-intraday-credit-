@@ -348,14 +348,68 @@ async function payments() {
   await call(keys.liquidator, c, "liquidate", {
     liquidator: addresses.liquidator,
     borrower: addresses.borrower,
-    debt_amount: 50n * U,
+    debt_amount: 500n * U,
   });
   const p = await view(keys.admin, c, "position", {
     borrower: addresses.borrower,
   });
-  assert.equal(p.debt_amount, 750n * U);
-  assert.equal(p.collateral_amount, 940n * U);
+  assert.equal(p.debt_amount, 300n * U);
+  assert.equal(p.collateral_amount, 400n * U);
+  assert.equal(
+    await view(keys.admin, c, "health_factor_bps", {
+      borrower: addresses.borrower,
+    }),
+    10200n,
+  );
   save("deployments/payments-result.json", p);
+}
+async function recover(d, debt, collateral, loss) {
+  const c = d.contracts.credit;
+  await expected("recovery with outstanding debt", "OutstandingDebt", () =>
+    call(keys.admin, c, "approve_collateral_release"),
+  );
+  await call(keys.borrower, c, "repay", {
+    borrower: addresses.borrower,
+    amount: debt,
+  });
+  await sac(keys.rwaIssuer, d.contracts.collateral, "set_authorized", [
+    addr(c),
+    S.nativeToScVal(true),
+  ]);
+  await call(keys.admin, c, "approve_collateral_release");
+  const before = await tokenBalance(
+    keys.admin,
+    d.contracts.collateral,
+    addresses.borrower,
+  );
+  await call(keys.borrower, c, "withdraw_recovered_collateral", {
+    borrower: addresses.borrower,
+  });
+  assert.equal(
+    await tokenBalance(keys.admin, d.contracts.collateral, addresses.borrower),
+    before + collateral,
+  );
+  const p = await view(keys.admin, c, "position", {
+    borrower: addresses.borrower,
+  });
+  assert.equal(p.debt_amount, 0n);
+  assert.equal(p.collateral_amount, 0n);
+  assert.equal(p.collateral_loss_amount, loss);
+  assert.equal(p.impaired, true);
+  assert.equal(await view(keys.admin, c, "release_approved"), false);
+  await expected("recovery does not reopen borrowing", "PositionImpaired", () =>
+    call(keys.borrower, c, "draw_to_supplier", {
+      borrower: addresses.borrower,
+      supplier: addresses.supplier,
+      invoice_ref: invoice(),
+      amount: U,
+    }),
+  );
+  await expected("release cannot repeat", "ReleaseNotApproved", () =>
+    call(keys.borrower, c, "withdraw_recovered_collateral", {
+      borrower: addresses.borrower,
+    }),
+  );
 }
 async function freeze() {
   const d = await setup("freeze"),
@@ -373,9 +427,7 @@ async function freeze() {
       amount: 1n,
     }),
   );
-  await call(keys.admin, c, "mark_impaired", {
-    reason: { tag: "VaultAuthorizationRevoked" },
-  });
+  await call(keys.admin, c, "reconcile_collateral");
   await expected("recorded impairment", "PositionImpaired", () =>
     call(keys.borrower, c, "draw_to_supplier", {
       borrower: addresses.borrower,
@@ -393,7 +445,11 @@ async function freeze() {
   });
   assert.equal(p.impaired, true);
   assert.equal(p.debt_amount, 799n * U);
-  save("deployments/freeze-result.json", p);
+  await recover(d, 799n * U, 1000n * U, 0n);
+  save(
+    "deployments/freeze-result.json",
+    await view(keys.admin, c, "position", { borrower: addresses.borrower }),
+  );
 }
 async function clawback() {
   const d = await setup("clawback"),
@@ -423,6 +479,7 @@ async function clawback() {
     borrower: addresses.borrower,
     amount: U,
   });
+  await recover(d, 799n * U, 900n * U, 100n * U);
   save(
     "deployments/clawback-result.json",
     await view(keys.admin, c, "position", { borrower: addresses.borrower }),

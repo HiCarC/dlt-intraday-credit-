@@ -1,72 +1,170 @@
 {
-  "verifiedAt": "2026-10-25T16:11:35.303072+00:00",
+  "verifiedAt": "2026-10-25T16:54:30.836Z",
   "network": "testnet",
+  "localChecks": "deployments/local-checks.json",
   "nativeTests": {
-    "passed": 20,
+    "passed": 24,
     "failed": 0
   },
-  "frontendProductionBuild": "passed",
-  "testnetScenarios": [
-    "supplier payment",
-    "protocol and issuer liquidation gates",
-    "authorized liquidation",
-    "vault freeze and impairment",
-    "clawback reconciliation",
-    "stale/abnormal/future/nonpositive/paused oracle",
-    "direct SAC unauthorized recipient rejection",
-    "instance TTL maintenance"
-  ],
-  "browser": {
-    "adapter": "local Freighter protocol test adapter",
-    "confirmedTransactions": 8,
-    "pageErrors": 0,
-    "realExtensionSession": "passed: installed Freighter 5.49.0 in Brave; deposit, supplier payment, repay, withdrawal, cancellation, invoice replay rejection",
-    "realExtensionEvidence": "deployments/freighter-evidence.json",
-    "realExtensionContractTransactions": 4
-  },
-  "executables": [
-    {
-      "component": "collateral",
-      "address": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
-      "type": "contractExecutableStellarAsset"
-    },
-    {
-      "component": "debt",
-      "address": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
-      "type": "contractExecutableStellarAsset"
-    },
-    {
-      "component": "oracle",
-      "address": "CA663FDLD7NAPACPWWPE3MMABAYU365LIWD6VP4DMDNZKPXVRWWH4QPX",
-      "type": "contractExecutableWasm",
-      "wasmSha256": "308c93428b8bd80a37c8416a64813852dd8f3e70e137bb62ccb97f8f8030c36f",
-      "localBuildMatches": true
-    },
-    {
-      "component": "credit",
-      "address": "CDTJ5ABMFS4U5AUCDDBEEZ2R6T44HDJ3CV7WZZRO6X3GO4VIDGYGSQFU",
-      "type": "contractExecutableWasm",
-      "wasmSha256": "187a46833792ceda6325ee356351fe82d33f3b280ea2940ae206b51aeecca426",
-      "localBuildMatches": true
-    }
-  ],
-  "ci": {
-    "status": "blocked before any steps",
-    "reason": "GitHub account payments/spending limit restriction",
-    "run": "https://github.com/Ynyesto/hack-meridian-2026/actions/runs/40206854854"
+  "uiLogicTests": {
+    "passed": 5,
+    "failed": 0
   },
   "fullDemoRun": {
     "completed": true,
-    "evidence": "deployments/evidence-all-1792943478442.json",
-    "confirmedTransactions": 94,
-    "expectedRejections": 14
+    "evidence": "deployments/evidence-all-1792946368285.json",
+    "confirmedTransactions": 104,
+    "expectedSimulationRejections": 20
   },
-  "devServerSecurity": {
-    "passed": true,
-    "checks": 8,
-    "evidence": "deployments/dev-server-security.json",
-    "fix": "Explicitly deny ignored demo credentials and repository metadata through Vite filesystem routes",
-    "uiSmokePassed": true,
-    "uiSmokeEvidence": "deployments/dev-server-ui-smoke.json"
+  "codeVerification": "deployments/code-verification.json",
+  "interactiveContracts": {
+    "collateral": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
+    "debt": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
+    "oracle": "CBOKNQLUTWUCJ76L73CQBPDDY5FBABWFQRPVCOZXUVPXRDK3C24QCKWP",
+    "credit": "CCX2SEIDXEXLNL6IQG62CFEZZUTSDOPOUALJ6X342ORW5HHPP3JNBSDJ"
+  },
+  "sacAuthorizationCheck": "deployments/sac-authorization-check.json",
+  "devServerSecurity": "deployments/dev-server-security.json",
+  "scenarioResults": [
+    "deployments/payments-result.json",
+    "deployments/freeze-result.json",
+    "deployments/clawback-result.json",
+    "deployments/oracle-result.json"
+  ],
+  "wasmSha256": {
+    "rwa_credit_line": "6f610427629ff250ea8738a7f3dd85ff509ca0f21ac7c23653374d18b00e2c05",
+    "mock_nav_oracle": "0dff12f8d05a66186723303a22408b7a4dae919963e3231f853c6d5889d3efb6"
+  },
+  "browser": {
+    "completed": true,
+    "evidence": "deployments/browser-evidence.json",
+    "confirmedTransactions": 12,
+    "pageErrors": 0,
+    "transport": "Local Freighter protocol adapter; separate from real extension evidence",
+    "faultInjection": {
+      "failedReadsShowUnavailable": true,
+      "pendingTimeoutAndRecheck": true,
+      "hiddenConfirmationReads": 80
+    }
+  },
+  "realWallet": {
+    "status": "partial: borrower and recovery withdrawal passed; real-extension admin approval pending",
+    "evidence": "deployments/freighter-recovery-evidence.json",
+    "verifiedAt": "2026-10-25T16:53:28.733Z",
+    "completed": false,
+    "borrowerFlowCompleted": true,
+    "borrowerRecoveryCompleted": true,
+    "adminExtensionCompleted": false,
+    "remaining": "Real extension admin approval awaits the user's second account. Admin/issuer incident actions in this fixture were signed through the local CLI, not Freighter.",
+    "contracts": {
+      "collateral": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
+      "debt": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
+      "oracle": "CC2SAJUGYFFFKM5VCSD3FFOKDAHZH3CTYXZPM5XVWNOHRA3VPGTSI4TR",
+      "credit": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE"
+    },
+    "creditWasmSha256": "6f610427629ff250ea8738a7f3dd85ff509ca0f21ac7c23653374d18b00e2c05",
+    "wallet": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+    "receipts": [
+      {
+        "method": "deposit_collateral",
+        "hash": "a145d0e22e8ba116a77a8268c4ffe6c7cb7a1fa69f0e1b020759876ff91e1152",
+        "amount": "10000000000",
+        "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+        "contract": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+        "ledger": 5384664,
+        "status": "SUCCESS",
+        "signingMode": "Installed Freighter 5.49.0 in Brave; native UI confirmation"
+      },
+      {
+        "method": "draw_to_supplier",
+        "hash": "0b67f73e060ae6670276c272553dcd99105ff5598a602536ddd014421928573a",
+        "amount": "1000000000",
+        "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+        "contract": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+        "ledger": 5384671,
+        "status": "SUCCESS",
+        "signingMode": "Installed Freighter 5.49.0 in Brave; native UI confirmation"
+      },
+      {
+        "method": "repay",
+        "hash": "469534df534cc30da57ec68c82c95cd4e33dbe80b62e38fc752fdb27c12e85df",
+        "amount": "1000000000",
+        "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+        "contract": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+        "ledger": 5384679,
+        "status": "SUCCESS",
+        "signingMode": "Installed Freighter 5.49.0 in Brave; native UI confirmation"
+      },
+      {
+        "method": "withdraw_collateral",
+        "hash": "9b5b592cb111e926b197de25956f35e7076d6d307440d0f7f036090739c0b922",
+        "amount": "10000000000",
+        "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+        "contract": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+        "ledger": 5384693,
+        "status": "SUCCESS",
+        "signingMode": "Installed Freighter 5.49.0 in Brave; native UI confirmation"
+      },
+      {
+        "method": "deposit_collateral",
+        "hash": "7a1208fea69916a3c416055474fa5467cead621f7229d62c4f6c517a065b6b14",
+        "amount": "10000000000",
+        "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+        "contract": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+        "ledger": 5384700,
+        "status": "SUCCESS",
+        "signingMode": "Installed Freighter 5.49.0 in Brave; native UI confirmation"
+      },
+      {
+        "method": "withdraw_recovered_collateral",
+        "hash": "a5c75a14dc918673058e3a8946da97971daca8591d0dd9b233968d15f703b684",
+        "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+        "contract": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+        "ledger": 5384719,
+        "status": "SUCCESS",
+        "signingMode": "Installed Freighter 5.49.0 in Brave; native UI confirmation"
+      }
+    ],
+    "adminCliEvidence": "deployments/freighter-recovery-admin-cli.json",
+    "scenario": "Real-wallet deposit, supplier payment 100, repay 100, normal withdrawal; a separate deposit then vault revocation, CLI reconciliation/reauthorization/approval, and real-wallet recovery withdrawal. Debt was zero before this incident. Repayment during impairment is separately verified in the combined CLI and browser-adapter suites.",
+    "before": {
+      "borrowerDebtBalance": "59000000000",
+      "supplierDebtBalance": "109000000000"
+    },
+    "after": {
+      "borrowerDebtBalance": "58000000000",
+      "supplierDebtBalance": "110000000000",
+      "borrowerCollateralBalance": "20000000000"
+    },
+    "finalPosition": {
+      "collateral_amount": "0",
+      "collateral_loss_amount": "0",
+      "debt_amount": "0",
+      "impaired": true,
+      "impaired_at": "1792947112",
+      "impairment_reason": {
+        "tag": "VaultAuthorizationRevoked"
+      }
+    }
+  },
+  "ci": {
+    "conclusion": "failure",
+    "databaseId": 40210505315,
+    "headSha": "0d1225e72cef4c7308bec13d4ee6477391a53af4",
+    "status": "completed",
+    "url": "https://github.com/Ynyesto/hack-meridian-2026/actions/runs/40210505315",
+    "annotations": [
+      "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+      "\"The ubuntu-latest label will migrate to Ubuntu 26 beginning October 19, 2026. For more information, see https://github.com/actions/runner-images/issues/14748\""
+    ]
+  },
+  "releasePolicy": "Debt-free exit only. Impairment and cumulative loss remain; borrowing does not resume.",
+  "refreshUiCheck": "deployments/ui-refresh-check.json",
+  "externalDeliverables": {
+    "video": "Narration and recording checklist prepared; no completed video claimed",
+    "deck": "Markdown narrative prepared; no exported deck claimed",
+    "reviewerAccess": "Owner must arrange and verify private repository access",
+    "customerValidation": "No interviews, partnerships, or traction claimed",
+    "hosting": "Not published"
   }
 }

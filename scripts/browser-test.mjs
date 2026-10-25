@@ -4,11 +4,15 @@
 import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { S, view, save } from "./network.mjs";
+import { S, view, save, call, evidence } from "./network.mjs";
 const d = JSON.parse(readFileSync("deployments/browser.json", "utf8"));
 const secrets = JSON.parse(readFileSync(".demo-secrets/keys.json", "utf8"));
 let role = "borrower";
+let cancelNext = false;
 const hashes = [];
+let hideConfirmations = false;
+let failReads = false;
+let hiddenConfirmationReads = 0;
 const browser = await chromium.launch({
   headless: true,
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
@@ -19,6 +23,40 @@ const context = await browser.newContext({
 await context.route("**/deployment.json", (route) =>
   route.fulfill({ json: d }),
 );
+// Explicit fault injection tests UI uncertainty; settlement still executes on testnet.
+await context.route(/soroban-testnet\.stellar\.org/, async (route) => {
+  const request = route.request();
+  if (request.method() !== "POST") return route.continue();
+  const body = request.postDataJSON();
+  if (hideConfirmations && body.method === "getTransaction") {
+    hiddenConfirmationReads++;
+    return route.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: {
+        jsonrpc: "2.0",
+        id: body.id,
+        result: {
+          status: "NOT_FOUND",
+          latestLedger: 1,
+          latestLedgerCloseTime: "1",
+          oldestLedger: 1,
+          oldestLedgerCloseTime: "1",
+        },
+      },
+    });
+  }
+  if (failReads && body.method === "simulateTransaction") {
+    return route.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: {
+        jsonrpc: "2.0",
+        id: body.id,
+        result: { error: "Injected read outage", latestLedger: 1 },
+      },
+    });
+  }
+  return route.continue();
+});
 await context.exposeBinding("walletBridge", async (_, request) => {
   const key = S.Keypair.fromSecret(secrets[role]);
   if (
@@ -38,6 +76,10 @@ await context.exposeBinding("walletBridge", async (_, request) => {
       },
     };
   if (request.type === "SUBMIT_TRANSACTION") {
+    if (cancelNext) {
+      cancelNext = false;
+      throw new Error("User declined test signature");
+    }
     assert.equal(request.accountToSign, key.publicKey());
     assert.equal(request.networkPassphrase, S.Networks.TESTNET);
     const tx = S.TransactionBuilder.fromXDR(
@@ -99,6 +141,7 @@ async function screen(name) {
 }
 async function confirmed(button) {
   await button.click();
+  await page.locator(".result a").waitFor({ timeout: 120000 });
   await page
     .locator(".result")
     .getByText("Confirmed on Stellar Testnet.", { exact: true })
@@ -119,11 +162,73 @@ async function rejected(button, error) {
 try {
   await page.goto(process.env.DEMO_UI_URL ?? "http://127.0.0.1:5173");
   await page.getByRole("heading", { name: "Treasury", exact: true }).waitFor();
+  failReads = true;
+  await page.getByRole("button", { name: "Refresh ↻", exact: true }).click();
+  await page
+    .locator(".metric")
+    .filter({ hasText: "Available credit" })
+    .getByText("Unavailable", { exact: true })
+    .waitFor({ timeout: 30000 });
+  failReads = false;
+  await page.getByRole("button", { name: "Refresh ↻", exact: true }).click();
   await connected("borrower");
   await page.getByLabel("Amount", { exact: true }).fill("1000");
-  await confirmed(
+  cancelNext = true;
+  await rejected(
     page.getByRole("button", { name: "Deposit RWA", exact: true }),
+    "User declined test signature",
   );
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Deposit RWA", exact: true })
+      .isEnabled(),
+    true,
+  );
+  hideConfirmations = true;
+  await page.getByRole("button", { name: "Deposit RWA", exact: true }).click();
+  await page.locator(".result a").waitFor({ timeout: 60000 });
+  const submittedHash = await page.locator(".result a").textContent();
+  await page
+    .locator(".result pre")
+    .filter({ hasText: "Confirmation pending / unknown" })
+    .waitFor({ timeout: 180000 });
+  assert.ok(hiddenConfirmationReads >= 80);
+  assert.equal(
+    await page
+      .getByRole("button", { name: "Deposit RWA", exact: true })
+      .isEnabled(),
+    false,
+  );
+  await page.reload();
+  await page
+    .locator(".result pre")
+    .filter({ hasText: "Confirmation pending / unknown" })
+    .waitFor({ timeout: 30000 });
+  assert.equal(await page.locator(".result a").textContent(), submittedHash);
+  hideConfirmations = false;
+  await confirmed(
+    page.getByRole("button", {
+      name: "Recheck transaction status",
+      exact: true,
+    }),
+  );
+  assert.equal(await page.locator(".result a").textContent(), submittedHash);
+  await connected("borrower");
+  // An external transaction must become visible without pressing Refresh.
+  await call(
+    S.Keypair.fromSecret(secrets.admin),
+    d.contracts.credit,
+    "set_paused",
+    { paused: true },
+  );
+  await page.getByText("Paused", { exact: true }).waitFor({ timeout: 30000 });
+  await call(
+    S.Keypair.fromSecret(secrets.admin),
+    d.contracts.credit,
+    "set_paused",
+    { paused: false },
+  );
+  await page.getByText("Unpaused", { exact: true }).waitFor({ timeout: 30000 });
   await screen("Supplier payment");
   await page.getByLabel("Mock USD amount", { exact: true }).fill("800");
   await confirmed(
@@ -144,7 +249,7 @@ try {
   await connected("outsider");
   await screen("Liquidation");
   await page.getByLabel("Intended liquidator").selectOption("outsider");
-  await page.getByLabel("Debt to repay").fill("50");
+  await page.getByLabel("Debt to repay").fill("500");
   await rejected(
     page.getByRole("button", { name: "Liquidate ↗", exact: true }),
     "UnauthorizedLiquidator",
@@ -171,8 +276,8 @@ try {
     "position",
     { borrower: d.addresses.borrower },
   );
-  assert.equal(p.debt_amount, 7500000000n);
-  assert.equal(p.collateral_amount, 9400000000n);
+  assert.equal(p.debt_amount, 3000000000n);
+  assert.equal(p.collateral_amount, 4000000000n);
   await page.screenshot({
     path: "deployments/browser-liquidation.png",
     fullPage: true,
@@ -185,7 +290,10 @@ try {
   );
   await connected("admin");
   await confirmed(
-    page.getByRole("button", { name: "Mark impaired", exact: true }),
+    page.getByRole("button", {
+      name: "Reconcile custody / record incident",
+      exact: true,
+    }),
   );
   await connected("borrower");
   await screen("Supplier payment");
@@ -202,6 +310,51 @@ try {
     path: "deployments/browser-treasury.png",
     fullPage: true,
   });
+  await page.getByLabel("Amount", { exact: true }).fill("300");
+  await confirmed(
+    page.getByRole("button", { name: "Repay Mock USD", exact: true }),
+  );
+  await connected("rwaIssuer");
+  await screen("Issuer / admin");
+  await confirmed(
+    page.getByRole("button", { name: "Authorize holder", exact: true }),
+  );
+  await connected("admin");
+  await confirmed(
+    page.getByRole("button", {
+      name: "Approve debt-free collateral release",
+      exact: true,
+    }),
+  );
+  await connected("borrower");
+  await screen("Treasury");
+  await confirmed(
+    page.getByRole("button", {
+      name: "Withdraw recovered collateral",
+      exact: true,
+    }),
+  );
+  const released = await view(
+    S.Keypair.fromSecret(secrets.admin),
+    d.contracts.credit,
+    "position",
+    { borrower: d.addresses.borrower },
+  );
+  assert.equal(released.collateral_amount, 0n);
+  assert.equal(released.debt_amount, 0n);
+  assert.equal(released.impaired, true);
+  assert.equal(
+    await view(
+      S.Keypair.fromSecret(secrets.admin),
+      d.contracts.credit,
+      "release_approved",
+    ),
+    false,
+  );
+  await page.screenshot({
+    path: "deployments/browser-recovery.png",
+    fullPage: true,
+  });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({
     path: "deployments/browser-mobile.png",
@@ -212,7 +365,18 @@ try {
     wallet:
       "Local Freighter protocol test adapter; not a real extension session",
     network: "Stellar testnet",
+    completed: true,
+    contracts: d.contracts,
+    completedAt: new Date().toISOString(),
+    finalPosition: released,
+    cancellationAndExternalRefreshPassed: true,
+    faultInjection: {
+      failedReadsShowUnavailable: true,
+      pendingTimeoutAndRecheck: true,
+      hiddenConfirmationReads,
+    },
     confirmedTransactions: hashes,
+    externalStateTransactions: evidence,
     positionBeforeImpairment: p,
     browserErrors,
   });

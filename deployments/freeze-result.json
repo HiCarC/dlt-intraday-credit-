@@ -1,9 +1,9 @@
 {
-  "collateral_amount": "10000000000",
+  "collateral_amount": "0",
   "collateral_loss_amount": "0",
-  "debt_amount": "7990000000",
+  "debt_amount": "0",
   "impaired": true,
-  "impaired_at": "1792943157",
+  "impaired_at": "1792946007",
   "impairment_reason": {
     "tag": "VaultAuthorizationRevoked"
   }

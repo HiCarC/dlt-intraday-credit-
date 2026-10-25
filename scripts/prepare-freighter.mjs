@@ -18,6 +18,26 @@ const borrower = process.argv[2];
 if (!S.StrKey.isValidEd25519PublicKey(borrower ?? ""))
   throw Error("Provide the public G-address connected in Freighter.");
 const base = JSON.parse(readFileSync("deployments/interactive.json", "utf8"));
+const admin = process.argv[3] ?? base.addresses.admin;
+if (
+  !S.StrKey.isValidEd25519PublicKey(admin) ||
+  admin === borrower ||
+  Object.entries(base.addresses).some(
+    ([role, address]) => role !== "admin" && address === admin,
+  )
+)
+  throw Error("Provide a distinct public admin G-address");
+const externalAdmin = admin !== base.addresses.admin;
+if (externalAdmin) {
+  try {
+    await server.getAccount(admin);
+  } catch {
+    const response = await fetch(
+      `https://friendbot.stellar.org/?addr=${admin}`,
+    );
+    if (!response.ok) throw Error(`Fund testnet admin: ${response.status}`);
+  }
+}
 const secrets = JSON.parse(readFileSync(".demo-secrets/keys.json", "utf8"));
 const key = (role) => S.Keypair.fromSecret(secrets[role]);
 const U = 10_000_000n;
@@ -47,10 +67,10 @@ for (const [code, issuer] of [
 let completed = false;
 try {
   const oracle = await deploy(key("admin"), "oracle", {
-    admin: base.addresses.admin,
+    admin,
   });
   const credit = await deploy(key("admin"), "credit", {
-    admin: base.addresses.admin,
+    admin,
     borrower,
     collateral_asset: base.contracts.collateral,
     debt_asset: base.contracts.debt,
@@ -77,22 +97,24 @@ try {
       addr(holder),
       amt(3000n * U),
     ]);
-  await call(key("admin"), credit, "set_supplier", {
-    supplier: base.addresses.supplier,
-    approved: true,
-  });
-  await call(key("admin"), credit, "set_authorized_liquidator", {
-    liquidator: base.addresses.liquidator,
-    approved: true,
-  });
-  await call(
-    key("admin"),
-    oracle,
-    "publish",
-    { price: U, timestamp: BigInt(Math.floor(Date.now() / 1000) - 10) },
-    "oracle",
-  );
-  await call(key("admin"), credit, "accept_nav");
+  if (!externalAdmin) {
+    await call(key("admin"), credit, "set_supplier", {
+      supplier: base.addresses.supplier,
+      approved: true,
+    });
+    await call(key("admin"), credit, "set_authorized_liquidator", {
+      liquidator: base.addresses.liquidator,
+      approved: true,
+    });
+    await call(
+      key("admin"),
+      oracle,
+      "publish",
+      { price: U, timestamp: BigInt(Math.floor(Date.now() / 1000) - 10) },
+      "oracle",
+    );
+    await call(key("admin"), credit, "accept_nav");
+  }
   const d = {
     ...base,
     fixture: "freighter",
@@ -100,7 +122,8 @@ try {
     protocolVersion: (await server.getLatestLedger()).protocolVersion,
     rpcUrl,
     networkPassphrase,
-    addresses: { ...base.addresses, borrower },
+    addresses: { ...base.addresses, borrower, admin },
+    externalAdminSetupRequired: externalAdmin,
     contracts: { ...base.contracts, oracle, credit },
   };
   save("deployments/freighter.json", d);
@@ -118,6 +141,10 @@ try {
   });
   save("frontend/public/deployment.json", d);
   completed = true;
+  if (externalAdmin)
+    console.log(
+      "External admin must sign supplier approval, publish Normal NAV, and accept NAV in the frontend before borrowing. No admin secrets were requested.",
+    );
   console.log(
     "Prepared separate Freighter fixture; reload the local app. Restore deployments/interactive.json to frontend/public/deployment.json after verification.",
   );

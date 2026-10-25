@@ -1,0 +1,11 @@
+{
+  "completed": false,
+  "actions": [
+    {
+      "label": "deploy oracle",
+      "hash": "77f7013fe1107d1fa4881b7805426b48f63d1e58f24cb108fb7e7cba3ddc3974",
+      "ledger": 5384409,
+      "at": "2026-10-25T16:27:13.102Z"
+    }
+  ]
+}

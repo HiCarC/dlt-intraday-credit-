@@ -610,3 +610,157 @@ fn collateral_transfer_failure_rolls_back_liquidator_payment() {
     assert_eq!(f.db(&f.vault), vault_debt);
     assert_eq!(f.cb(&f.liquidator), i128::MAX);
 }
+
+#[test]
+fn recovery_release_guards_and_history() {
+    let f = Fixture::new();
+    f.borrowed();
+    assert_eq!(
+        f.credit().try_approve_collateral_release(),
+        Err(Ok(Error::PositionNotImpaired))
+    );
+    f.ca().clawback(&f.vault, &(100 * U));
+    f.credit().reconcile_collateral();
+    let at = f.p().impaired_at;
+    f.e.ledger().with_mut(|l| l.timestamp += 10);
+    f.credit().reconcile_collateral();
+    assert_eq!(f.p().impaired_at, at);
+    assert_eq!(f.p().collateral_loss_amount, 100 * U);
+    assert_eq!(
+        f.credit().try_approve_collateral_release(),
+        Err(Ok(Error::OutstandingDebt))
+    );
+    f.credit().repay(&f.borrower, &(800 * U));
+    assert_eq!(
+        f.credit().try_withdraw_recovered_collateral(&f.borrower),
+        Err(Ok(Error::ReleaseNotApproved))
+    );
+    f.ca().set_authorized(&f.borrower, &false);
+    assert_eq!(
+        f.credit().try_approve_collateral_release(),
+        Err(Ok(Error::IssuerUnauthorized))
+    );
+    f.ca().set_authorized(&f.borrower, &true);
+    f.credit().approve_collateral_release();
+    f.credit().set_paused(&true);
+    assert_eq!(
+        f.credit().try_withdraw_recovered_collateral(&f.borrower),
+        Err(Ok(Error::ContractPaused))
+    );
+    f.credit().set_paused(&false);
+    f.ca().set_authorized(&f.vault, &false);
+    assert_eq!(
+        f.credit().try_withdraw_recovered_collateral(&f.borrower),
+        Err(Ok(Error::IssuerUnauthorized))
+    );
+    f.credit().reconcile_collateral();
+    assert!(!f.credit().release_approved());
+    let freeze_at = f.p().impaired_at;
+    f.e.ledger().with_mut(|l| l.timestamp += 10);
+    f.credit().reconcile_collateral();
+    assert_eq!(f.p().impaired_at, freeze_at);
+    f.ca().set_authorized(&f.vault, &true);
+    f.credit().approve_collateral_release();
+    f.ca().clawback(&f.vault, &U);
+    assert_eq!(
+        f.credit().try_withdraw_recovered_collateral(&f.borrower),
+        Err(Ok(Error::CollateralShortfall))
+    );
+    f.credit().reconcile_collateral();
+    assert!(!f.credit().release_approved());
+    assert_eq!(f.p().collateral_loss_amount, 101 * U);
+    f.credit().approve_collateral_release();
+    f.ca().set_authorized(&f.borrower, &false);
+    assert_eq!(
+        f.credit().try_withdraw_recovered_collateral(&f.borrower),
+        Err(Ok(Error::IssuerUnauthorized))
+    );
+    f.ca().set_authorized(&f.borrower, &true);
+    // Debt-free recovery must not depend on an available or fresh NAV.
+    f.feed().set_paused(&true);
+    let before = f.cb(&f.borrower);
+    f.credit().withdraw_recovered_collateral(&f.borrower);
+    assert_eq!(f.cb(&f.borrower) - before, 899 * U);
+    assert_eq!(f.p().collateral_amount, 0);
+    assert_eq!(f.p().collateral_loss_amount, 101 * U);
+    assert!(f.p().impaired);
+    assert!(!f.credit().release_approved());
+    assert_eq!(
+        f.credit().try_withdraw_recovered_collateral(&f.borrower),
+        Err(Ok(Error::ReleaseNotApproved))
+    );
+    assert_eq!(
+        f.credit().try_deposit_collateral(&f.borrower, &U),
+        Err(Ok(Error::PositionImpaired))
+    );
+    assert_eq!(
+        f.credit()
+            .try_draw_to_supplier(&f.borrower, &f.supplier, &f.invoice(9), &U),
+        Err(Ok(Error::PositionImpaired))
+    );
+    assert_eq!(
+        f.credit().try_liquidate(&f.liquidator, &f.borrower, &U),
+        Err(Ok(Error::PositionImpaired))
+    );
+}
+
+#[test]
+fn recovery_requires_real_actor_authorization() {
+    let f = Fixture::new();
+    f.deposit();
+    f.credit().mark_impaired(&ImpairmentReason::AdminDecision);
+    f.e.set_auths(&[]);
+    assert!(f.credit().try_approve_collateral_release().is_err());
+    f.e.mock_all_auths();
+    f.credit().approve_collateral_release();
+    f.e.set_auths(&[]);
+    assert!(f
+        .credit()
+        .try_withdraw_recovered_collateral(&f.borrower)
+        .is_err());
+}
+
+#[test]
+fn liquidation_restores_health() {
+    let f = Fixture::new();
+    f.borrowed();
+    f.unhealthy();
+    assert_eq!(
+        f.credit().liquidate(&f.liquidator, &f.borrower, &(500 * U)),
+        600 * U
+    );
+    assert_eq!(f.p().collateral_amount, 400 * U);
+    assert_eq!(f.p().debt_amount, 300 * U);
+    assert_eq!(f.credit().health_factor_bps(&f.borrower), Some(10_200));
+}
+
+#[test]
+fn release_approval_pause_and_repeated_impairment_events() {
+    let f = Fixture::new();
+    f.deposit();
+    f.credit().mark_impaired(&ImpairmentReason::AdminDecision);
+    let at = f.p().impaired_at;
+    f.credit().set_paused(&true);
+    assert_eq!(
+        f.credit().try_approve_collateral_release(),
+        Err(Ok(Error::ContractPaused))
+    );
+    f.credit().set_paused(&false);
+    f.credit().approve_collateral_release();
+    f.e.ledger().with_mut(|l| l.timestamp += 30);
+    f.credit().mark_impaired(&ImpairmentReason::AdminDecision);
+    assert_eq!(f.p().impaired_at, at);
+    assert!(!f.credit().release_approved());
+    f.ca().set_authorized(&f.vault, &false);
+    assert_eq!(
+        f.credit().try_approve_collateral_release(),
+        Err(Ok(Error::IssuerUnauthorized))
+    );
+    f.ca().set_authorized(&f.vault, &true);
+    f.credit().approve_collateral_release();
+    f.credit().withdraw_recovered_collateral(&f.borrower);
+    assert!(f.e.events().all().filter_by_contract(&f.vault).events().iter().any(|event| {
+        let soroban_sdk::xdr::ContractEventBody::V0(body) = &event.body;
+        matches!(body.topics.first(), Some(soroban_sdk::xdr::ScVal::Symbol(s)) if s.0.as_slice() == b"recovered")
+    }));
+}

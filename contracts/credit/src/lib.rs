@@ -16,6 +16,7 @@ enum Key {
     Config,
     Position,
     AcceptedNav,
+    ReleaseApproved,
     Supplier(Address),
     Liquidator(Address),
     Invoice(BytesN<32>),
@@ -147,6 +148,23 @@ fn check_custody(e: &Env, c: &Config, p: &Position) -> Result<(), Error> {
     }
     Ok(())
 }
+fn release_checks(e: &Env, c: &Config, p: &Position) -> Result<(), Error> {
+    if c.paused {
+        return Err(Error::ContractPaused);
+    }
+    if !p.impaired {
+        return Err(Error::PositionNotImpaired);
+    }
+    if p.debt_amount != 0 {
+        return Err(Error::OutstandingDebt);
+    }
+    positive(p.collateral_amount)?;
+    check_custody(e, c, p)?;
+    if !authorized(e, &c.collateral_asset, &c.borrower)? {
+        return Err(Error::IssuerUnauthorized);
+    }
+    Ok(())
+}
 fn latest(e: &Env, c: &Config) -> Result<OracleObservation, Error> {
     match OracleClient::new(e, &c.oracle).try_latest() {
         Ok(Ok(v)) => Ok(v),
@@ -217,9 +235,12 @@ fn borrower_view(c: &Config, borrower: &Address) -> Result<(), Error> {
     }
 }
 fn impair(e: &Env, p: &mut Position, reason: ImpairmentReason) {
+    e.storage().persistent().remove(&Key::ReleaseApproved);
+    if !p.impaired || p.impairment_reason != reason {
+        p.impaired_at = Some(e.ledger().timestamp());
+    }
     p.impaired = true;
     p.impairment_reason = reason.clone();
-    p.impaired_at = Some(e.ledger().timestamp());
     e.events()
         .publish((symbol_short!("impaired"),), (reason, p.impaired_at));
 }
@@ -372,9 +393,50 @@ impl RwaCreditLine {
             p.collateral_loss_amount = add(p.collateral_loss_amount, s.shortfall)?;
             impair(&e, &mut p, ImpairmentReason::CollateralShortfall);
         }
+        if !s.authorized && s.shortfall == 0 {
+            impair(&e, &mut p, ImpairmentReason::VaultAuthorizationRevoked);
+        }
         save_position(&e, &p);
         e.events().publish((symbol_short!("reconcile"),), s.clone());
         Ok(s)
+    }
+    pub fn release_approved(e: Env) -> bool {
+        approved(&e, &Key::ReleaseApproved)
+    }
+    pub fn approve_collateral_release(e: Env) -> Result<(), Error> {
+        let c = cfg(&e)?;
+        c.admin.require_auth();
+        let p = pos(&e);
+        release_checks(&e, &c, &p)?;
+        e.storage().persistent().set(&Key::ReleaseApproved, &true);
+        touch_key(&e, &Key::ReleaseApproved);
+        save_position(&e, &p);
+        e.events()
+            .publish((symbol_short!("releaseok"),), p.collateral_amount);
+        Ok(())
+    }
+    pub fn withdraw_recovered_collateral(e: Env, borrower: Address) -> Result<(), Error> {
+        let c = cfg(&e)?;
+        actor(&c, &borrower)?;
+        if !approved(&e, &Key::ReleaseApproved) {
+            return Err(Error::ReleaseNotApproved);
+        }
+        let mut p = pos(&e);
+        release_checks(&e, &c, &p)?;
+        let amount = p.collateral_amount;
+        transfer(
+            &e,
+            &c.collateral_asset,
+            &e.current_contract_address(),
+            &borrower,
+            amount,
+        )?;
+        p.collateral_amount = 0;
+        e.storage().persistent().remove(&Key::ReleaseApproved);
+        save_position(&e, &p);
+        e.events()
+            .publish((symbol_short!("recovered"), borrower), amount);
+        Ok(())
     }
     pub fn deposit_collateral(e: Env, borrower: Address, amount: i128) -> Result<(), Error> {
         let c = cfg(&e)?;

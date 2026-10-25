@@ -4,6 +4,12 @@ A Stellar Soroban **testnet demonstration** of credit backed by issuer-controlle
 
 > **PermissionedRWA Credit is a testnet demonstration. It uses mock assets and a mock NAV oracle. It does not integrate BENJI, USTBL, Franklin Templeton, Spiko, or any real issuer. It does not claim issuer approval, real liquidity, production-grade liquidation, or regulatory compliance.**
 
+## Start here for judging
+
+Read the [three-minute walkthrough](docs/judge-walkthrough.md), [pitch/submission draft](docs/pitch-and-submission.md), and [current verification manifest](deployments/verification.json). Native Stellar restrictions and settlement are real; asset backing, NAV, invoices, and liquidator demand are mocked. The repository is private: reviewer access must be arranged. A demo video and exported deck are not claimed complete.
+
+Recovery is a debt-free exit: reconcile the issuer incident, repay all debt, restore vault and borrower permissions, obtain admin `approve_collateral_release`, then sign `withdraw_recovered_collateral` as the borrower. The entire recorded remainder is returned without NAV dependence. Impairment and recorded losses remain; credit never reopens. Release approval is invalidated by subsequent recorded incidents, and permissions and balances are checked again at withdrawal. Global pause blocks release; repayment stays available.
+
 ## Implementation boundaries
 
 | Implemented in the contracts / testnet fixtures | Mocked | Production dependency |
@@ -11,7 +17,7 @@ A Stellar Soroban **testnet demonstration** of credit backed by issuer-controlle
 | SAC custody and issuer transfer restrictions | MOCKRWA collateral and MOCKUSD debt asset | Actual issuer onboarding and contract authorization |
 | Direct supplier payment and invoice-ID replay protection | Manually approved suppliers and fabricated invoice IDs | Invoice validation and commercial/legal controls |
 | Protocol + issuer liquidation gates | Prefunded demonstration liquidators | Liquidation demand, exit liquidity, and transfer eligibility |
-| Explicit impairment and collateral reconciliation | Admin initiates incident recording | Monitoring, incident response, issuer coordination, and recovery |
+| Explicit impairment and collateral reconciliation | Admin initiates incident recording | Monitoring, incident response, issuer coordination, and production workouts |
 | Freshness, deviation, acceptance checks | One admin-operated NAV feed | Reliable pricing, liquidity haircuts, audit, and compliance review |
 
 **One fixed borrower per vault.** Deposited tokens are held under the vault address. Issuer clawback debits that address, not a borrower's internal position. Multiple borrower pooling would require a separately designed loss-attribution mechanism. This MVP avoids that ambiguity. The credit deployment does not accept a second borrower or change the fixed borrower.
@@ -81,9 +87,9 @@ pnpm demo refresh
 pnpm demo status
 ```
 
-The payment scenario deposits 1000 RWA at NAV 1.00 and pays the supplier 800 Mock USD. Full withdrawal and invoice reuse fail. Healthy liquidation fails. NAV 0.85 is published and accepted, making the position liquidatable. Protocol-unapproved and issuer-unauthorized liquidators fail separately. An approved liquidator repays 50 Mock USD and receives 60 RWA, leaving debt 750 and collateral 940.
+The payment scenario deposits 1000 RWA at NAV 1.00 and pays the supplier 800 Mock USD. Full withdrawal and invoice reuse fail. Healthy liquidation fails. NAV 0.85 is published and accepted, making the position liquidatable. Protocol-unapproved and issuer-unauthorized liquidators fail separately. An approved liquidator repays 500 Mock USD and receives 600 RWA, leaving debt 300 and collateral 400 with health factor 1.02.
 
-Freeze and clawback use fresh vaults so previous impairment cannot mask oracle or authorization errors. **Freeze the vault** to freeze deposited collateral; freezing only the borrower does not freeze tokens already in vault custody. Clawback burns 100 RWA at the vault. Reconciliation records the 100 RWA loss and leaves debt unchanged. Repayment remains available.
+Freeze and clawback use fresh vaults so previous impairment cannot mask oracle or authorization errors. **Freeze the vault** to freeze deposited collateral; freezing only the borrower does not freeze tokens already in vault custody. Clawback burns 100 RWA at the vault. Reconciliation records the 100 RWA loss and leaves debt unchanged. Repayment remains available. Freeze and clawback scenarios now continue through full repayment, restored permissions, admin approval, and borrower release, preserving impairment and any loss history.
 
 ## Current interactive testnet deployment
 
@@ -93,10 +99,10 @@ This is a fresh, unimpaired fixture with no outstanding debt. Asset issuers and 
 |---|---|
 | Mock RWA SAC | `CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP` |
 | Mock USD SAC | `CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ` |
-| Mock NAV oracle | `CA663FDLD7NAPACPWWPE3MMABAYU365LIWD6VP4DMDNZKPXVRWWH4QPX` |
-| Credit line | `CDTJ5ABMFS4U5AUCDDBEEZ2R6T44HDJ3CV7WZZRO6X3GO4VIDGYGSQFU` |
+| Mock NAV oracle | `CBOKNQLUTWUCJ76L73CQBPDDY5FBABWFQRPVCOZXUVPXRDK3C24QCKWP` |
+| Credit line | `CCX2SEIDXEXLNL6IQG62CFEZZUTSDOPOUALJ6X342ORW5HHPP3JNBSDJ` |
 
-Verified locally: **20 passing Rust tests**, successful frontend production build, real testnet payment/liquidation/freeze/clawback/oracle scenarios, direct SAC authorization rejection, and instance TTL maintenance. [Browser evidence](deployments/browser-evidence.json) records eight confirmed real testnet transactions executed through the UI using a local wallet-protocol test adapter, with no browser errors. The actual installed Freighter 5.49.0 extension in Brave also confirmed deposit, supplier payment, repayment, and withdrawal in a separate testnet fixture; see [real-wallet evidence](deployments/freighter-evidence.json).
+Verified locally: **24 passing Rust tests**, successful frontend production build, real testnet payment/liquidation/freeze/clawback/oracle scenarios, direct SAC authorization rejection, and instance TTL maintenance. [Browser evidence](deployments/browser-evidence.json) records confirmed real testnet transactions executed through the UI using a local wallet-protocol test adapter, with no browser errors. Historical installed Freighter 5.49.0 evidence covers deposit, supplier payment, repayment, and withdrawal on the preceding build; see [real-wallet evidence](deployments/freighter-evidence.json). Current-build real-wallet status is recorded separately in the verification manifest.
 
 [Desktop verification screenshot](deployments/browser-treasury.png) · [Mobile verification screenshot](deployments/browser-mobile.png)
 
@@ -107,13 +113,14 @@ All asset and NAV decimals are 7. Token amounts are base-unit integers. NAV is M
 ```text
 collateral_value = floor(collateral_units × NAV / 10^7)
 max_debt = floor(collateral_value × 8000 / 10000)
-available_credit = max(0, max_debt − debt)
+ltv_headroom = max(0, max_debt − debt)
+available_credit = min(ltv_headroom, vault_debt_liquidity), subject to current eligibility
 health_factor_bps = floor(collateral_value × 9000 / debt)
 liquidatable when collateral_value × 9000 <= debt × 10000
 collateral_out = ceil(debt_repaid × 10^7 × 10200 / (NAV × 10000))
 ```
 
-Debt-free health factor is absent and displayed as N/A. Partial withdrawals are allowed if post-withdraw debt respects LTV. Debt-free withdrawals do not need NAV. Liquidation has a fixed 2% bonus; requested payout above recorded collateral fails without charging the liquidator. There is no automatic collateral cap, debt forgiveness, interest, lender shares, liquidity withdrawal, redemption, or recovery mechanism.
+Debt-free health factor is absent and displayed as N/A. Partial withdrawals are allowed if post-withdraw debt respects LTV. Debt-free withdrawals do not need NAV. Liquidation has a fixed 2% bonus; requested payout above recorded collateral fails without charging the liquidator. There is no automatic collateral cap, debt forgiveness, interest, lender shares, liquidity withdrawal, redemption, or resumption of impaired credit. Debt-free recovery release is implemented.
 
 ## NAV policy
 
@@ -129,7 +136,7 @@ NAV failures block draws, indebted withdrawals, and liquidation. They do not pre
 
 `mark_impaired` records reason and ledger timestamp without modifying debt or collateral. `reconcile_collateral` compares actual SAC custody with the fixed borrower's recorded collateral, records any deficit as cumulative loss, reduces recorded collateral, and marks impairment. Debt stays outstanding. Repeated reconciliation does not double-count the same deficit. A shortfall alone is not proof of clawback; inspect issuer transaction evidence to establish cause. Unsolicited surplus does not become borrower collateral.
 
-Paused or impaired positions cannot deposit, draw, withdraw, or liquidate. Repayment remains available if the Mock USD transfer succeeds. There is no impairment-clear operation, even after issuer reauthorization or full repayment. A frozen vault cannot deliver collateral; marking it impaired does not create an exit. Fresh deployments reset demo scenarios.
+Paused or impaired positions cannot deposit, draw, perform ordinary withdrawal, or liquidate. Repayment remains available if the Mock USD transfer succeeds. A separate debt-free recovery path returns remaining collateral only after restored permissions, no shortfall, admin release approval, and borrower authorization. Pause blocks that release. Impairment remains permanent, and a frozen vault still cannot deliver tokens. Fresh deployments reset demo scenarios.
 
 Soroban rolls back application state and successful events on failed invocations. A rejected draw cannot persist impairment, consume an invoice, update accepted NAV, or emit a durable successful rejection event. UI displays typed errors and diagnostics separately from confirmed events.
 
@@ -193,3 +200,25 @@ The latest uninterrupted combined rehearsal completed successfully. Its exact re
 ## Development-server file protection
 
 The Vite server binds to loopback and explicitly denies `.demo-secrets`, `.stellar`, `.git`, environment files, and CRT/PEM files. The regression test uses HEAD requests only: raw, module-import, and URL-encoded paths to the ignored demo-key file must return 403, while the app, ABI, and shared fee helper remain available. Run `pnpm test:dev-security` with `pnpm dev` running after local demo setup. CI creates a disposable non-secret fixture for this check; it does not receive wallet keys. Results are in [dev-server-security.json](deployments/dev-server-security.json).
+
+## Remaining limits after focused fixes
+
+The fixed oracle anchor and freshness rules can block liquidation during large price shocks or outages; there is no emergency valuation route. Synthetic NAV does not prove an executable exit price. No lender shares, lender capital withdrawals, interest, maturity/default workflow, or bad-debt allocation exist. Borrower SAC revocation alone does not disable credit while the vault remains authorized; supplier payment eligibility is a separate protocol policy. No real-asset yield entitlement or distribution handling is implemented.
+
+Incident recording is admin-triggered, with no background keeper. Failed transactions roll back rather than persisting impairment. Reconciliation records vault revocation and actual shortfalls; repeated reconciliation does not count the same loss twice. Existing surplus is not attributed as borrower collateral. Fully impaired positions with no remaining collateral have no release to perform.
+
+The frontend refreshes every 15 seconds while visible and distinguishes read failures from zero balances. Liquidation quotes are indicative; current simulation and token transfers determine execution. Pending/unknown submissions retain their hash and block new transaction actions until a status recheck establishes a terminal outcome.
+
+Previous real-Freighter receipts remain historical evidence for their recorded build. Consult the current verification manifest for whether the new build and recovery sequence were repeated with the real extension.
+
+For two real Freighter signing roles, pass a separate public admin account as the second argument: `node scripts/prepare-freighter.mjs BORROWER_PUBLIC_ADDRESS ADMIN_PUBLIC_ADDRESS`. The script faucet-funds that testnet admin if needed and never obtains its private key. In the app, connect that admin, approve the configured supplier, publish Normal NAV, and accept it before the borrower draws. The same real admin must reconcile and approve recovery release. Issuer actions still use the local demonstration issuer unless separately exercised through a real issuer wallet.
+
+For a machine-generated local check record, keep the development server running and use `pnpm verify:local`. After completed testnet/browser runs and code verification, `node scripts/verification-manifest.mjs` curates the current evidence. These tools assert completion and build identity rather than treating old receipts as proof of new code.
+
+## Current-build real Freighter verification
+
+The installed extension signed six confirmed transactions on the focused-fix build: deposit 1000, pay the supplier 100, repay 100, ordinary withdrawal 1000, another deposit 1000, and recovered withdrawal 1000. Source account, contract address, method, amounts, balances, and deployed WASM identity are checked by `node scripts/verify-freighter-current.mjs`. Public evidence is in [freighter-recovery-evidence.json](deployments/freighter-recovery-evidence.json).
+
+For this particular real-wallet recovery fixture, debt was repaid before the issuer incident. Issuer revocation, admin reconciliation, reauthorization, and release approval were signed by the local CLI. Repayment during impairment and role separation are independently exercised by the full CLI and browser-adapter suites. Real-extension admin approval is **pending the second Freighter account**; it is not claimed complete. The helper accepts a distinct public admin address for that follow-up without accessing either wallet's secrets.
+
+[Recovery UI](deployments/browser-recovery.png) is a read-only screenshot of the browser fixture after settlement. [Refresh check](deployments/ui-refresh-check.json) verifies the timestamp display; screenshots are not substitutes for transaction receipts.

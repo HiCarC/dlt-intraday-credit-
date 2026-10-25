@@ -37,6 +37,9 @@ pub enum Error {
     NavTimestampRegression = 25,
     TokenInvocationFailed = 26,
     NavPaused = 27,
+    OutstandingDebt = 28,
+    ReleaseNotApproved = 29,
+    PositionNotImpaired = 30,
 }
 
 #[contracttype]

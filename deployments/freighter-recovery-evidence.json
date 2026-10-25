@@ -1,0 +1,98 @@
+{
+  "verifiedAt": "2026-10-25T16:53:28.733Z",
+  "completed": false,
+  "borrowerFlowCompleted": true,
+  "borrowerRecoveryCompleted": true,
+  "adminExtensionCompleted": false,
+  "remaining": "Real extension admin approval awaits the user's second account. Admin/issuer incident actions in this fixture were signed through the local CLI, not Freighter.",
+  "contracts": {
+    "collateral": "CASW7MU6IMROJISH4CQ4SLWDJ76VWQP2BZJXFSKXIDEG6T5VHY7E4CIP",
+    "debt": "CAXLBC4VYVUJ7AUGVMO6EY4QXEYCUYUTIDPTJ3HWKZLFLZTYOGDZ4EWJ",
+    "oracle": "CC2SAJUGYFFFKM5VCSD3FFOKDAHZH3CTYXZPM5XVWNOHRA3VPGTSI4TR",
+    "credit": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE"
+  },
+  "creditWasmSha256": "6f610427629ff250ea8738a7f3dd85ff509ca0f21ac7c23653374d18b00e2c05",
+  "wallet": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+  "receipts": [
+    {
+      "method": "deposit_collateral",
+      "hash": "a145d0e22e8ba116a77a8268c4ffe6c7cb7a1fa69f0e1b020759876ff91e1152",
+      "amount": "10000000000",
+      "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+      "contract": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+      "ledger": 5384664,
+      "status": "SUCCESS",
+      "signingMode": "Installed Freighter 5.49.0 in Brave; native UI confirmation"
+    },
+    {
+      "method": "draw_to_supplier",
+      "hash": "0b67f73e060ae6670276c272553dcd99105ff5598a602536ddd014421928573a",
+      "amount": "1000000000",
+      "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+      "contract": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+      "ledger": 5384671,
+      "status": "SUCCESS",
+      "signingMode": "Installed Freighter 5.49.0 in Brave; native UI confirmation"
+    },
+    {
+      "method": "repay",
+      "hash": "469534df534cc30da57ec68c82c95cd4e33dbe80b62e38fc752fdb27c12e85df",
+      "amount": "1000000000",
+      "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+      "contract": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+      "ledger": 5384679,
+      "status": "SUCCESS",
+      "signingMode": "Installed Freighter 5.49.0 in Brave; native UI confirmation"
+    },
+    {
+      "method": "withdraw_collateral",
+      "hash": "9b5b592cb111e926b197de25956f35e7076d6d307440d0f7f036090739c0b922",
+      "amount": "10000000000",
+      "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+      "contract": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+      "ledger": 5384693,
+      "status": "SUCCESS",
+      "signingMode": "Installed Freighter 5.49.0 in Brave; native UI confirmation"
+    },
+    {
+      "method": "deposit_collateral",
+      "hash": "7a1208fea69916a3c416055474fa5467cead621f7229d62c4f6c517a065b6b14",
+      "amount": "10000000000",
+      "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+      "contract": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+      "ledger": 5384700,
+      "status": "SUCCESS",
+      "signingMode": "Installed Freighter 5.49.0 in Brave; native UI confirmation"
+    },
+    {
+      "method": "withdraw_recovered_collateral",
+      "hash": "a5c75a14dc918673058e3a8946da97971daca8591d0dd9b233968d15f703b684",
+      "source": "GAKOUU3TK4VZQEOKAYCGLGXILNXS2TC43KC63CGFIZDJWPYBS2Y7KPTK",
+      "contract": "CABHI7LTSUGIT7NANLGFUJZF3ADXZ7ER7DXF5PIIXT6US3UUINMI74QE",
+      "ledger": 5384719,
+      "status": "SUCCESS",
+      "signingMode": "Installed Freighter 5.49.0 in Brave; native UI confirmation"
+    }
+  ],
+  "adminCliEvidence": "deployments/freighter-recovery-admin-cli.json",
+  "scenario": "Real-wallet deposit, supplier payment 100, repay 100, normal withdrawal; a separate deposit then vault revocation, CLI reconciliation/reauthorization/approval, and real-wallet recovery withdrawal. Debt was zero before this incident. Repayment during impairment is separately verified in the combined CLI and browser-adapter suites.",
+  "before": {
+    "borrowerDebtBalance": "59000000000",
+    "supplierDebtBalance": "109000000000"
+  },
+  "after": {
+    "borrowerDebtBalance": "58000000000",
+    "supplierDebtBalance": "110000000000",
+    "borrowerCollateralBalance": "20000000000"
+  },
+  "finalPosition": {
+    "collateral_amount": "0",
+    "collateral_loss_amount": "0",
+    "debt_amount": "0",
+    "impaired": true,
+    "impaired_at": "1792947112",
+    "impairment_reason": {
+      "tag": "VaultAuthorizationRevoked"
+    }
+  }
+}
