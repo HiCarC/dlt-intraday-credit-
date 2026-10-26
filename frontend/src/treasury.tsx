@@ -473,15 +473,28 @@ function App() {
         } catch {}
       }
     }, "connect");
-  const connectButton = (primary: boolean) => (
-    <button
-      className={cx(primary ? "primary" : "text", "connect", loading("connect"))}
-      disabled={!can}
-      onClick={connectWallet}
-    >
-      Connect<span className="m-sr"> Freighter</span>
-    </button>
-  );
+  // Once connected, the masthead offers it as "Switch wallet"; the accessible
+  // name stays "Connect Freighter" for the browser test's role switch.
+  const connectButton = (primary: boolean) =>
+    primary ? (
+      <button
+        className={cx("primary", "connect", loading("connect"))}
+        disabled={!can}
+        onClick={connectWallet}
+      >
+        Connect Freighter
+      </button>
+    ) : (
+      <button
+        className={cx("text", "connect", "switch", loading("connect"))}
+        disabled={!can}
+        onClick={connectWallet}
+        aria-label="Connect Freighter"
+        title="Connect Freighter to switch wallet"
+      >
+        Switch wallet
+      </button>
+    );
   const nowSec = Math.floor(now / 1000);
   const routeOpen = admissionState === "APPROVED_TESTNET";
   const approverName = short(m?.approver ?? ""),
@@ -591,7 +604,7 @@ function App() {
           <p className="cq-when">
             {p ? (
               <>
-                <span className="countdown">
+                <span className={cx("countdown", expiryTone(left))}>
                   Expires in{" "}
                   {left < 3600
                     ? `${Math.max(1, Math.floor(left / 60))} min`
@@ -693,7 +706,7 @@ function App() {
                   Approve exact onchain payment
                 </button>
                 <p className="sig-cap">
-                  Valid ten minutes; the business then borrows and pays.
+                  The business then borrows and pays.
                 </p>
               </div>
             ) : (
@@ -811,8 +824,39 @@ function App() {
   const debtRows = (["usd", "usdt"] as const).filter(
     (k) => typeof row(k)?.debt === "bigint" && row(k)!.debt > 0n,
   );
+  // Display only: one payee for every row collapses the Payee column.
+  const payees = new Set(payments.map((p) => p.payment?.recipient ?? ""));
+  const onePayee = payees.size === 1 ? [...payees][0] : "";
+  // Display only: expiry colour. Neutral, amber under two minutes, oxblood once expired.
+  const expiryTone = (left: number) =>
+    left <= 0 ? "expired" : left < 120 ? "soon" : undefined;
+  // Display only: the mobile sticky action shows while the presented cheque is
+  // scrolled out of view and the position ledger below it is still on screen.
+  const [stick, setStick] = useState(false);
+  useEffect(() => {
+    const cq = document.querySelector(".cheque"),
+      ov = document.querySelector(".hero .ledger");
+    if (!cq || !ov || typeof IntersectionObserver === "undefined") return;
+    let cqIn = true,
+      ovIn = true;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries)
+          if (e.target === cq) cqIn = e.isIntersecting;
+          else ovIn = e.intersectionRatio >= 0.25;
+        setStick(ovIn && !cqIn);
+      },
+      { rootMargin: "-100px 0px 0px 0px", threshold: [0, 0.25, 0.5, 1] },
+    );
+    io.observe(cq);
+    io.observe(ov);
+    return () => {
+      io.disconnect();
+      setStick(false);
+    };
+  }, [presented?.id, wallet, session]);
   return (
-    <div className="shell">
+    <div className={cx("shell", stick && "stick")}>
       <header className={cx("mast", wallet && "has-who")}>
         <div className={cx("progress", busy && "on")} aria-hidden="true" />
         <div className="mast-in wrap">
@@ -835,7 +879,7 @@ function App() {
             {wallet ? (
               <>
                 <span
-                  className="chip"
+                  className="acct"
                   title={`${wallet} · ${session ? `signed in as ${session.role}` : "not signed in to the private workflow"}`}
                 >
                   <i className={cx("dot", session && "on")} aria-hidden="true" />
@@ -843,7 +887,6 @@ function App() {
                     <span className="sr-only">Wallet role: </span>
                     {role}
                   </span>
-                  <span aria-hidden="true" className="m-hide">·</span>
                   <code>{short(wallet)}</code>
                   <span className="sr-only">
                     {" "}
@@ -867,11 +910,10 @@ function App() {
                     Sign in<span className="sr-only"> to private workflow</span>
                   </button>
                 )}
+                <span className="acct-sep" aria-hidden="true" />
                 {connectButton(false)}
               </>
-            ) : (
-              <span className="chip off">No wallet connected</span>
-            )}
+            ) : null}
           </div>
         </div>
       </header>
@@ -1011,7 +1053,7 @@ function App() {
                 {(
                   [
                     ["Prepare the exact payment", "Either party, signed in"],
-                    ["Approver approves it onchain", "Valid for ten minutes"],
+                    ["Approver approves it onchain", "Exact amount and payee"],
                     ["Business borrows and pays", "One atomic transaction"],
                   ] as const
                 ).map(([what, who], i) => (
@@ -1045,7 +1087,7 @@ function App() {
                     ? "Liquidatable on Blend."
                     : view.health === null
                       ? "No debt. Not liquidatable."
-                      : "Not liquidatable. Blend may auction the position below 1.00."}
+                      : "Liquidation below 1.00"}
               </p>
               <dl className="ledger">
                 <div>
@@ -1130,15 +1172,18 @@ function App() {
           title="Payment register"
         >
           <p className="caption">
-            {allManual && <>Every invoice below is a manual reference. </>}
+            {onePayee && (
+              <>
+                All to <code title={onePayee}>{short(onePayee)}</code>.{" "}
+              </>
+            )}
             Approval expires after ten minutes. Accounting changes require
             explicit onchain revocation; opaque/manual references are
             unverified payables.
           </p>
-          <div className="register">
+          <div className={cx("register", onePayee && "one-payee")}>
             <div className="register-head" aria-hidden="true">
               <span>Invoice</span>
-              <span>Payee</span>
               <span className="num">Amount{regUnit ? `, ${regUnit}` : ""}</span>
               <span>Status</span>
               <span className="num">Action</span>
@@ -1208,11 +1253,14 @@ function App() {
                         <span className="sr-only">{p.id}</span>
                       </code>
                       {!allManual && <small> {sourceLabel(p.source)}</small>}
-                    </div>
-                    <div className="c-payee">
-                      <code title={p.payment?.recipient}>
-                        {short(p.payment?.recipient ?? "")}
-                      </code>
+                      {!onePayee && (
+                        <small className="c-payee">
+                          <span className="sr-only">Payee </span>
+                          <code title={p.payment?.recipient}>
+                            {short(p.payment?.recipient ?? "")}
+                          </code>
+                        </small>
+                      )}
                     </div>
                     <div className="c-amt">
                       {sum !== undefined ? (
@@ -1238,7 +1286,7 @@ function App() {
                       <small
                         className={cx(
                           "when",
-                          !paid && !revoked && expires > nowSec && "soon",
+                          !paid && !revoked && expiryTone(expires - nowSec),
                         )}
                       >
                         {paid
@@ -1557,9 +1605,9 @@ function App() {
                   Withdraw<span className="sr-only"> through Blend health checks</span>
                 </button>
               </div>
-              <p className="note">
+              <div className="simulate">
                 <button
-                  className={cx("text", loading("simulate"))}
+                  className={cx("sm", loading("simulate"))}
                   disabled={!can}
                   onClick={() =>
                     run(async () => {
@@ -1574,10 +1622,13 @@ function App() {
                   }
                 >
                   Simulate requested withdrawal
-                </button>{" "}
-                · Requested withdrawal simulation:{" "}
-                {withdrawQuote ?? "Not requested"}
-              </p>
+                </button>
+                {withdrawQuote && (
+                  <p className="note" role="note">
+                    Requested withdrawal simulation: {withdrawQuote}
+                  </p>
+                )}
+              </div>
               <p className="note">
                 <button
                   className={cx("text", "setup", loading("trust"), !business && "sr-only")}
@@ -1696,6 +1747,10 @@ function App() {
               supplier payments. Interest accrues on Blend.
             </p>
             <p>
+              Health factor: Blend may auction the position below 1.00; the
+              band from 1.00 to 1.20 marks the approach to liquidation.
+            </p>
+            <p>
               Blend handles interest, custody health checks and external
               liquidation; our application pause does not stop auctions. Credit
               estimates include pool cash, utilization limits and risk factors;
@@ -1805,11 +1860,21 @@ function App() {
                 <small>Also recorded as the note on incident resolutions.</small>
               </label>
             ) : (
-              <Locked>
-                Approver <code>{approverName}</code> approves, renews or
-                suspends the route, records incident resolutions (recording does
-                not reactivate the route) and can pause new app borrowing.
-              </Locked>
+              <>
+                <Locked>
+                  Only approver <code>{approverName}</code> can change the
+                  route.
+                </Locked>
+                <details className="how">
+                  <summary>Details</summary>
+                  <p>
+                    Approver <code>{approverName}</code> approves, renews or
+                    suspends the route, records incident resolutions (recording
+                    does not reactivate the route) and can pause new app
+                    borrowing.
+                  </p>
+                </details>
+              </>
             )}
             <div className={cx("actions", !approver && "bare")}>
               <button
@@ -1959,9 +2024,6 @@ function App() {
               <dd>
               {(
                   <div aria-label="RedStone reference prices" className="prices">
-                    <p>
-                      <strong>RedStone reference prices: </strong>
-                    </p>
                     <dl>
                       {(
                         [
@@ -1973,7 +2035,10 @@ function App() {
                         const row = view?.rows.find((r: any) => r.key === key);
                         return (
                           <div key={key}>
-                            <dt>{symbol}:</dt>{" "}
+                            <dt>
+                              {symbol}
+                              <span className="sr-only">:</span>
+                            </dt>{" "}
                             <dd>
                               {row?.price
                                 ? `$${(Number(row.price.price) / 10 ** Number(view.oracleDecimals)).toFixed(7)}`
@@ -1984,7 +2049,8 @@ function App() {
                       })}
                     </dl>
                     <p className="relay">
-                      Relay observation:{" "}
+                      <strong>RedStone reference prices</strong> · Relay
+                      observation:{" "}
                       {view?.rows[0]?.price
                         ? new Date(
                             Number(view.rows[0].price.timestamp) * 1000,

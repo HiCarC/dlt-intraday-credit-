@@ -131,7 +131,7 @@ async function open(name, viewport) {
   await page.getByText("Live reads").first().waitFor();
   if (s.role) {
     await page.getByRole("button", { name: "Connect Freighter", exact: true }).click();
-    await page.waitForFunction((r) => document.querySelector(".chip")?.textContent.includes(`Wallet role: ${r}`), s.role === "business" ? "Business" : "Approver");
+    await page.waitForFunction((r) => document.querySelector(".acct")?.textContent.includes(`Wallet role: ${r}`), s.role === "business" ? "Business" : "Approver");
     await page.getByRole("button", { name: "Sign in to private workflow" }).click();
     await page.waitForFunction(() => document.querySelectorAll("article.payment").length === 4 && !document.querySelector(".progress.on"));
   }
