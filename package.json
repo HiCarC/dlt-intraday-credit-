@@ -22,7 +22,13 @@
     "treasury:incidents": "node scripts/blend-incidents.mjs",
     "treasury:api": "node backend/server.mjs",
     "submission:assets": "node scripts/blend-evidence-assets.mjs",
-    "ui:screenshots": "node scripts/ui-screenshots.mjs"
+    "ui:screenshots": "node scripts/ui-screenshots.mjs",
+    "demo:setup": "node scripts/demo-freighter.mjs setup",
+    "demo:fund": "node scripts/demo-freighter.mjs fund",
+    "demo:status": "node scripts/demo-freighter.mjs status",
+    "demo:refresh": "node scripts/demo-freighter.mjs refresh",
+    "demo:liquidate": "node scripts/demo-freighter.mjs liquidate",
+    "demo:api": "TREASURY_MANIFEST=deployments/demo-testnet.json TREASURY_LOCAL_UPKEEP=0 node backend/server.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.3.0"

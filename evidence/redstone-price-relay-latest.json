@@ -4,11 +4,19 @@
   "sourceNetwork": "mainnet",
   "sourceDecimals": 8,
   "targetDecimals": 7,
-  "readAt": "2026-10-26T00:25:06.610Z",
+  "readAt": "2026-10-26T09:56:08.804Z",
   "timestamp": "1792973460",
   "quotes": [
     {
-      "target": "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
+      "target": "CAUHPMT6DOPE7UXSZOO3C7C2IXV4NXBVSWTFDM26UWEXHS3VNZH5FNNQ",
+      "symbol": "USDT0",
+      "sourceAsset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+      "rawPrice": "99846126",
+      "sourceTimestamp": "1792995160",
+      "publishedPrice": "9984612"
+    },
+    {
+      "target": "CCBW56IUAQSHEMBBEGWVYXTZUOUQ5NTVL2M443PL4XRS5JILBKXRSX34",
       "symbol": "USTRY",
       "sourceAsset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
       "rawPrice": "107820700",
@@ -16,58 +24,197 @@
       "publishedPrice": "10782070"
     },
     {
-      "target": "CCGSA2BYXOFV6XGZA5DBLJUXFO2WOB22WHW736NXRRTQFHGZDGAXR62A",
+      "target": "CDOH7PPJ4UD4BLH3CMPSL3562DHAMW3T6Q55LSJCF7ALUP62W6YF55JR",
       "symbol": "USDC",
       "sourceAsset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
       "rawPrice": "99980356",
       "sourceTimestamp": "1792973470",
       "publishedPrice": "9998035"
-    },
-    {
-      "target": "CDBB3EXMCZP2QMV7XRYHAZ6SO2NSXKLM42PCJ43SX6X2HV2AQIAPQE6A",
-      "symbol": "USDT0",
-      "sourceAsset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
-      "rawPrice": "99887074",
-      "sourceTimestamp": "1792973550",
-      "publishedPrice": "9988707"
     }
   ],
   "trust": "Testnet publisher relays mainnet RPC observations; source signatures are not reverified on testnet. Tokens and backstop remain synthetic.",
   "receipts": [
     {
+      "label": "configure collateral issuer",
+      "stage": "confirmed",
+      "hash": "f63b75d482effa2cfb66e4dbc0e00c9cef984f45c9c6e21426c9fcffcb69c28e",
+      "ledger": 5396972,
+      "at": "2026-10-26T09:54:07.161Z"
+    },
+    {
+      "label": "deploy blendFixture",
+      "stage": "confirmed",
+      "hash": "0f77981b5796e5f222c731fb6c60ccb56adc56fe3cf3eca606574d35180cbcac",
+      "ledger": 5396973,
+      "at": "2026-10-26T09:54:13.258Z"
+    },
+    {
       "label": "blendFixture.set_prices",
       "stage": "confirmed",
-      "hash": "078199e444cb7a72b6a54eb930d4b5d2879ed7732a26f2a2920cc6583e0ba5ac",
-      "ledger": 5390145,
-      "at": "2026-10-26T00:25:12.458Z"
+      "hash": "9c151b76dd35888820fd8417a2847ab3dd96fbd56145130a8c43c09523c69051",
+      "ledger": 5396974,
+      "at": "2026-10-26T09:54:17.599Z"
+    },
+    {
+      "label": "deploy blendPool",
+      "stage": "confirmed",
+      "hash": "5f028dcb7be4c7b298f3cc2d630b3575d590f40b9dadcd89e51c0020cb73d938",
+      "ledger": 5396975,
+      "at": "2026-10-26T09:54:23.393Z"
+    },
+    {
+      "label": "blendPool.queue_set_reserve",
+      "stage": "confirmed",
+      "hash": "c050091f7f82712a3282b6a03b6b1147d1b6cdfca908833423852531bfec24b5",
+      "ledger": 5396976,
+      "at": "2026-10-26T09:54:27.396Z"
+    },
+    {
+      "label": "blendPool.set_reserve",
+      "stage": "confirmed",
+      "hash": "9c143700f37b3f6debf2f6a92664f41652e7e3bcb9339c2cec8d039cba34cc97",
+      "ledger": 5396977,
+      "at": "2026-10-26T09:54:32.910Z"
+    },
+    {
+      "label": "blendPool.queue_set_reserve",
+      "stage": "confirmed",
+      "hash": "902f4624f634b952f79b7e56c8472ff82344d78554c55a1d084be715a6606ce5",
+      "ledger": 5396978,
+      "at": "2026-10-26T09:54:37.354Z"
+    },
+    {
+      "label": "blendPool.set_reserve",
+      "stage": "confirmed",
+      "hash": "c3b1333dbf3651e6b89704ab45ffdb65ae12656f26b025060e5703d3a8eecd1e",
+      "ledger": 5396979,
+      "at": "2026-10-26T09:54:43.561Z"
+    },
+    {
+      "label": "blendPool.queue_set_reserve",
+      "stage": "confirmed",
+      "hash": "cd0b0e1a9a4f7708d27256441a96d6276d921d6badfedeb26832abb1f2267e97",
+      "ledger": 5396980,
+      "at": "2026-10-26T09:54:47.182Z"
+    },
+    {
+      "label": "blendPool.set_reserve",
+      "stage": "confirmed",
+      "hash": "041271824984bac3d96ef372af67fc16e040b672f219d7da26e30c48e2586a50",
+      "ledger": 5396981,
+      "at": "2026-10-26T09:54:53.083Z"
+    },
+    {
+      "label": "blendPool.set_status",
+      "stage": "confirmed",
+      "hash": "dc7d70af71d6eb433b38a5fdf49525fbb979ea616aca7b74b5ff2191fc7e2132",
+      "ledger": 5396982,
+      "at": "2026-10-26T09:54:58.850Z"
+    },
+    {
+      "label": "upload treasury",
+      "stage": "confirmed",
+      "hash": "7dc36aa635dc7b41d39f699e6e61f56c9b142a343fd35f954dcd9a13aac5e0c5",
+      "ledger": 5396983,
+      "at": "2026-10-26T09:55:03.759Z"
+    },
+    {
+      "label": "deploy treasury",
+      "stage": "confirmed",
+      "hash": "57b37946d42491bccd8e5350e1664e35a237a980c7590c9475c404f77e56c3c6",
+      "ledger": 5396984,
+      "at": "2026-10-26T09:55:08.448Z"
+    },
+    {
+      "label": "SAC.set_admin",
+      "stage": "confirmed",
+      "hash": "c676250b8251cce02885ca5fcdb11a00d4574b651b8f1cf93aac68b78fa47997",
+      "ledger": 5396985,
+      "at": "2026-10-26T09:55:12.659Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "448f19f4f32c2257e417db1bbf090ed49b6a48d268946e7dc98a213e0d87fea2",
+      "ledger": 5396986,
+      "at": "2026-10-26T09:55:18.465Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "8cc1d2af515547208607a0542410b0778c54924ada8e4c9a776e8dc369d1966c",
+      "ledger": 5396987,
+      "at": "2026-10-26T09:55:22.442Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "a379f5d0a39fbc48911e6be2f9df54ddefa28423aec8c3d548ba057b960ae6ab",
+      "ledger": 5396988,
+      "at": "2026-10-26T09:55:28.330Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "03e7412ba0b0dd3f886dc2516874760b9644b9f35ec9cc404e996a24515387cb",
+      "ledger": 5396989,
+      "at": "2026-10-26T09:55:34.094Z"
+    },
+    {
+      "label": "SAC.set_authorized",
+      "stage": "confirmed",
+      "hash": "b2794b9e794ab472d0472a898fa5f52e86efc53fbb9d4661cf2ba128761e2dd4",
+      "ledger": 5396990,
+      "at": "2026-10-26T09:55:37.189Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "82b98ab0383a23bda0f1ef30e7190c713aa688e32bbcdf7a264a03a636d195a3",
+      "ledger": 5396991,
+      "at": "2026-10-26T09:55:42.850Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "5c3c34efd4d6ad5a593cd295bec14105dd20a3904aceb0d92be56fedbd84bea1",
+      "ledger": 5396992,
+      "at": "2026-10-26T09:55:47.173Z"
+    },
+    {
+      "label": "blendPool.submit",
+      "stage": "confirmed",
+      "hash": "f84bdb50f1aa2183109a2711999f0cf1341dffd3254a5ea724c13744711ea48c",
+      "ledger": 5396993,
+      "at": "2026-10-26T09:55:52.894Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "039e89e3b54bb3d92a9dd2886b20032c50389f9d6400483db00a0adcad0d887f",
+      "ledger": 5396994,
+      "at": "2026-10-26T09:55:58.580Z"
+    },
+    {
+      "label": "blendPool.submit",
+      "stage": "confirmed",
+      "hash": "9f7504ecfe261a9c79fd7df3e93ac0be66d7c6dc72ab3140aa643a059e897a13",
+      "ledger": 5396995,
+      "at": "2026-10-26T09:56:02.914Z"
+    },
+    {
+      "label": "treasury.approve_route",
+      "stage": "confirmed",
+      "hash": "aabee23b3f84d6b1e38d6d14337575aada9adab5f48ba52b25ba06bcdc7e2141",
+      "ledger": 5396996,
+      "at": "2026-10-26T09:56:08.020Z"
+    },
+    {
+      "label": "blendFixture.set_prices",
+      "stage": "confirmed",
+      "hash": "6450d31b959ba9e89b565fde26d150f85bffc876e16839b94a9535db900ef268",
+      "ledger": 5396997,
+      "at": "2026-10-26T09:56:12.835Z"
     }
-  ],
-  "verification": {
-    "at": "2026-10-26T00:26:30.925Z",
-    "transactionStatus": "SUCCESS",
-    "matchingOnchain": true,
-    "observations": [
-      {
-        "target": "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
-        "reference": "USTRY",
-        "price": "10782070",
-        "usd": 1.078207,
-        "timestamp": "1792973460"
-      },
-      {
-        "target": "CCGSA2BYXOFV6XGZA5DBLJUXFO2WOB22WHW736NXRRTQFHGZDGAXR62A",
-        "reference": "USDC",
-        "price": "9998035",
-        "usd": 0.9998035,
-        "timestamp": "1792973460"
-      },
-      {
-        "target": "CDBB3EXMCZP2QMV7XRYHAZ6SO2NSXKLM42PCJ43SX6X2HV2AQIAPQE6A",
-        "reference": "USDT0",
-        "price": "9988707",
-        "usd": 0.9988707,
-        "timestamp": "1792973460"
-      }
-    ]
-  }
+  ]
 }

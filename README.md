@@ -50,6 +50,8 @@ pnpm treasury:api
 pnpm dev
 ```
 
+To record the demo with three Freighter accounts (business, approver, supplier) and a live Blend liquidation, follow [docs/demo-runbook.md](docs/demo-runbook.md).
+
 `treasury:demo all` provisions funded testnet roles, native SACs, fresh pool/controller and agent delegation, then executes both debt routes. It reads only ignored `.demo-secrets/blend-product-keys.json`. Testnet keys must never be reused for real assets.
 
 The canonical testnet deployment manifest is `deployments/blend-product-testnet.json`; the native-wallet preparation script writes a separate manifest. Actors are fixed at deployment. A connected arbitrary wallet cannot impersonate the business or approver.

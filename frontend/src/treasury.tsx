@@ -406,7 +406,8 @@ function App() {
     return r;
   }
   const business = wallet === m?.business,
-    approver = wallet === m?.approver;
+    approver = wallet === m?.approver,
+    supplier = !!wallet && wallet === m?.supplier;
   const can = !!m && !busy;
   const loading = (key: string) => (active === key ? "loading" : undefined);
   const row = (k: string) => view?.rows.find((r: any) => r.key === k);
@@ -437,7 +438,13 @@ function App() {
       : format(view.health)
     : "Unavailable";
   const custody = ["Pool custody", "Controller custody", "Business receipt"];
-  const role = business ? "Business" : approver ? "Approver" : "Unassigned";
+  const role = business
+    ? "Business"
+    : approver
+      ? "Approver"
+      : supplier
+        ? "Supplier"
+        : "Unassigned";
   const redstone = m?.oraclePricing?.mode === "redstone-mainnet-mirror";
   const txTone: Tone =
     tx?.stage === "confirmed" ? "ok" : tx?.stage === "failed" ? "bad" : "warn";
@@ -1058,7 +1065,7 @@ function App() {
             </span>
           </p>
         </div>
-        {wallet && !business && !approver && (
+        {wallet && !business && !approver && !supplier && (
           <p className="hint wrap">
             This wallet is not assigned to the deployment. Connect the business
             or approver wallet; roles are fixed at deployment.
@@ -1766,8 +1773,8 @@ function App() {
                 )}
                 <p className="note setup-line">
                   <button
-                    className={cx("text", "setup", loading("trust"), !business && "sr-only")}
-                    disabled={!can || !business}
+                    className={cx("text", "setup", loading("trust"), !business && !supplier && "sr-only")}
+                    disabled={!can || (!business && !supplier)}
                     onClick={() =>
                       run(async () => {
                         if (m)
