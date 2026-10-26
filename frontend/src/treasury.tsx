@@ -14,6 +14,7 @@ import {
   type Manifest,
 } from "./treasury-chain";
 import { amount, format, grouped, pretty, short, until, utc } from "./display";
+import { paymentState } from "./payment-state.mjs";
 import "./style.css";
 type Tone = "ok" | "warn" | "bad" | "idle";
 const sections = [
@@ -108,21 +109,6 @@ function Section(props: {
     </section>
   );
 }
-function paymentBadge(state: string): [string, Tone] {
-  const labels: Record<string, [string, Tone]> = {
-    prepared: ["Prepared", "idle"],
-    approve_payment_pending: ["Approval pending", "warn"],
-    approve_payment_confirmed: ["Approved onchain", "ok"],
-    approve_payment_failed: ["Approval failed", "bad"],
-    pending: ["Payment pending", "warn"],
-    confirmed: ["Paid to supplier", "ok"],
-    failed: ["Payment failed", "bad"],
-    revoke_payment_pending: ["Revocation pending", "warn"],
-    revoke_payment_confirmed: ["Approval revoked", "bad"],
-    revoke_payment_failed: ["Revocation failed", "bad"],
-  };
-  return labels[state] ?? [state, "idle"];
-}
 function App() {
   const [m, setM] = useState<Manifest>(),
     [wallet, setWallet] = useState(""),
@@ -154,7 +140,8 @@ function App() {
   const [active, setActive] = useState(""),
     [here, setHere] = useState("overview"),
     [now, setNow] = useState(Date.now());
-  const refreshing = useRef<Promise<void> | null>(null);
+  const refreshing = useRef<Promise<void> | null>(null),
+    navRef = useRef<HTMLElement>(null);
   async function refresh(man = m, force = false) {
     if (!man) return;
     if (refreshing.current) {
@@ -231,21 +218,79 @@ function App() {
   }, [m]);
   useEffect(() => {
     const clock = setInterval(() => setNow(Date.now()), 30000);
-    const spy = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setHere(e.target.id);
-      },
-      { rootMargin: "-15% 0px -75% 0px" },
-    );
-    for (const [id] of sections) {
-      const el = document.getElementById(id);
-      if (el) spy.observe(el);
-    }
+    const root = document.documentElement,
+      nav = navRef.current;
+    let frame = 0,
+      settle = 0,
+      intent = "";
+    const top = (id: string) =>
+      document.getElementById(id)?.getBoundingClientRect().top ?? Infinity;
+    // The section crossing a reading line below the sticky header is current;
+    // at maximum scroll the last section is, since it may never reach the line.
+    const locate = () => {
+      frame = 0;
+      const line = Math.max(
+        innerHeight * 0.25,
+        (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 8,
+      );
+      const bottom = scrollY + innerHeight >= root.scrollHeight - 2;
+      const natural: string = bottom
+        ? sections[sections.length - 1][0]
+        : sections.reduce<string>(
+            (at, [id]) => (top(id) <= line ? id : at),
+            sections[0][0],
+          );
+      if (!intent) return setHere(natural);
+      // A clicked link stays selected while its smooth scroll runs, and
+      // afterwards only if that section was actually reached.
+      clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        const target = intent;
+        intent = "";
+        setHere(
+          top(target) <= line || (bottom && top(target) < innerHeight)
+            ? target
+            : natural,
+        );
+      }, 150);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(locate);
+    };
+    const choose = (e: MouseEvent) => {
+      const id = (e.target as Element)
+        .closest("a")
+        ?.getAttribute("href")
+        ?.slice(1);
+      if (!id) return;
+      intent = id;
+      setHere(id);
+      schedule();
+    };
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    nav?.addEventListener("click", choose);
+    schedule();
     return () => {
       clearInterval(clock);
-      spy.disconnect();
+      cancelAnimationFrame(frame);
+      clearTimeout(settle);
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
+      nav?.removeEventListener("click", choose);
     };
   }, []);
+  useEffect(() => {
+    const nav = navRef.current,
+      link = nav?.querySelector(`a[href="#${here}"]`);
+    if (!nav || !link || nav.scrollWidth <= nav.clientWidth) return;
+    const box = nav.getBoundingClientRect(),
+      item = link.getBoundingClientRect();
+    nav.scrollTo({
+      left:
+        nav.scrollLeft + item.left - box.left - (box.width - item.width) / 2,
+    });
+  }, [here]);
   async function run(fn: () => Promise<any>, key = "") {
     setBusy(true);
     setActive(key);
@@ -326,7 +371,7 @@ function App() {
           Treasury<span>Credit</span>
         </a>
         <p className="eyebrow">Blend V2 · Stellar testnet</p>
-        <nav aria-label="Sections">
+        <nav aria-label="Sections" ref={navRef}>
           {sections.map(([id, name], i) => (
             <a
               key={id}
@@ -1079,15 +1124,10 @@ function App() {
                 Number(a.payment?.expires ?? 0),
             )
             .map((p) => {
-              const [label, tone] = paymentBadge(p.status);
-              const done = (action: string) =>
-                p.history?.some(
-                  (h: any) =>
-                    (h.action ?? "pay") === action && h.status === "confirmed",
-                );
-              const approved = done("approve_payment"),
-                paid = done("pay") || p.status === "confirmed",
-                revoked = done("revoke_payment");
+              const state = paymentState(p),
+                { paid, next } = state,
+                approved = paid || state.authorization === "approved",
+                revoked = !paid && state.authorization === "revoked";
               const expires = Number(p.payment?.expires ?? 0);
               const lastTx = p.history?.filter((h: any) => h.hash).at(-1);
               return (
@@ -1105,8 +1145,15 @@ function App() {
                         </code>
                       </span>
                     </div>
-                    <span className={cx("badge", tone)} title={p.status}>
-                      {label}
+                    <span className="badges" title={p.status}>
+                      {state.attempt && (
+                        <span className={cx("badge", state.attempt[1])}>
+                          {state.attempt[0]}
+                        </span>
+                      )}
+                      <span className={cx("badge", state.badge[1])}>
+                        {state.badge[0]}
+                      </span>
                     </span>
                   </header>
                   <ol className="steps">
@@ -1139,7 +1186,7 @@ function App() {
                     {!paid && (
                       <button
                         className={cx(
-                          !approved && !revoked && "primary",
+                          next === "approve" && "primary",
                           loading(`approve:${p.id}`),
                         )}
                         disabled={!can || !approver}
@@ -1165,7 +1212,7 @@ function App() {
                     {!paid && (
                       <button
                         className={cx(
-                          approved && !paid && !revoked && "primary",
+                          next === "pay" && "primary",
                           loading(`pay:${p.id}`),
                         )}
                         disabled={!can || !business}
@@ -1197,7 +1244,10 @@ function App() {
                       .map((h: any) => (
                         <button
                           key={h.hash}
-                          className={cx("ghost", loading(`reconcile:${p.id}`))}
+                          className={cx(
+                            next === "reconcile" ? "primary" : "ghost",
+                            loading(`reconcile:${p.id}`),
+                          )}
                           disabled={!can || !session}
                           onClick={() =>
                             run(
