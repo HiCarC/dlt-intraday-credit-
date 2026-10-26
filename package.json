@@ -21,7 +21,8 @@
     "treasury:rollback": "node scripts/treasury-rollback.mjs",
     "treasury:incidents": "node scripts/blend-incidents.mjs",
     "treasury:api": "node backend/server.mjs",
-    "submission:assets": "node scripts/blend-evidence-assets.mjs"
+    "submission:assets": "node scripts/blend-evidence-assets.mjs",
+    "ui:screenshots": "node scripts/ui-screenshots.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.3.0"
