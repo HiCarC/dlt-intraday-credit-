@@ -39,3 +39,24 @@ export function until(seconds: bigint | string | number, now = Date.now()) {
         : `${Math.max(1, Math.floor(span / 60))}m`;
   return left > 0 ? `in ${text}` : `${text} ago`;
 }
+// Display-only rounding of a 7-decimal amount to `dp` places (half away from zero),
+// with digit grouping. Show `grouped()` alongside, e.g. in a title, for full precision.
+export function fixed(value: unknown, dp = 2) {
+  if (typeof value !== "bigint") return "—";
+  const negative = value < 0n,
+    magnitude = negative ? -value : value,
+    step = 10n ** BigInt(7 - dp),
+    digits = ((magnitude + step / 2n) / step).toString().padStart(dp + 1, "0"),
+    whole = digits
+      .slice(0, digits.length - dp)
+      .replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+    text = dp ? `${whole}.${digits.slice(-dp)}` : whole;
+  return negative && /[1-9]/.test(digits) ? `-${text}` : text;
+}
+// Blend rates use seven decimals; 99998 is 0.99998%.
+export const rate = (value: unknown) =>
+  value === undefined || value === null ? "—" : `${Number(value) / 100000}%`;
+export const ratePct = (value: unknown) =>
+  value === undefined || value === null
+    ? "—"
+    : `${(Number(value) / 100000).toFixed(2)}%`;
