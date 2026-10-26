@@ -71,7 +71,7 @@ Read `evidence/blend-product-release.json` first. It links every evidence file w
 
 ## Private repository access
 
-Repository: https://github.com/Ynyesto/hack-meridian-2026 — branch `main`.
+Repository: https://github.com/HiCarC/hackmeridian-idea-2 — branch `main`.
 
 The repository is private. The owner must grant reviewer access through the submission process and test it from the reviewer's account. Don't put access tokens, signing keys or credentials in submission text. No hosted application is claimed; running it locally is the review path.
 

@@ -94,7 +94,7 @@ These details remain unverified until WP0 checks access.
 
 | Field | Intended value |
 |---|---|
-| Owner | `ynyesto` |
+| Owner | `HiCarC` |
 | Repository | `hackmeridian-idea-2` |
 | Visibility | Private |
 | Feature branch | `feat/permissioned-rwa-credit` |
