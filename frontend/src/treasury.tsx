@@ -818,6 +818,13 @@ function App() {
       month: "short",
       timeZone: "UTC",
     });
+  // Display only: the public monitor's count, else the signed-in incident list.
+  const openIncidents: number | undefined =
+    typeof connector?.monitor?.openIncidents === "number"
+      ? connector.monitor.openIncidents
+      : session
+        ? incidents.filter((i) => i.status !== "RESOLVED").length
+        : undefined;
   const checks = [
     {
       label: "Route admission",
@@ -871,6 +878,27 @@ function App() {
         : view?.auctionError
           ? "auction read unavailable"
           : undefined,
+    },
+    {
+      label: "Issuer custody",
+      bad: !!view && !view.custodyAuthorization.every(Boolean),
+      value: view
+        ? view.custodyAuthorization.every(Boolean)
+          ? "Authorized"
+          : "Revoked"
+        : "Unavailable",
+      note: undefined,
+    },
+    {
+      label: "Incidents",
+      bad: !!openIncidents,
+      value:
+        openIncidents === undefined
+          ? "Unknown"
+          : openIncidents
+            ? `${openIncidents} open`
+            : "None open",
+      note: undefined,
     },
   ];
   const abnormal = checks.filter((c) => c.bad);
@@ -1211,7 +1239,7 @@ function App() {
                 </div>
               </dl>
               {/* System status closes the ledger: abnormal checks as ruled
-                  rows, then one expandable row with all five checks. */}
+                  rows, then one expandable row with every check. */}
               <section className="checks" aria-label="System status">
                 {abnormal.length > 0 && (
                   <dl className="cells abnormal">
