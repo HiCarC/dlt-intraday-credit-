@@ -341,8 +341,9 @@ export async function trustSyntheticAssets(
   onSubmitted: (hash: string) => void,
 ) {
   await network(m);
-  if (signer !== m.business)
-    throw new Error("Connect the configured business wallet");
+  // The supplier needs the debt-asset trustlines to receive payments.
+  if (signer !== m.business && signer !== m.supplier)
+    throw new Error("Connect the configured business or supplier wallet");
   const rpc = new S.rpc.Server(m.rpcUrl),
     account = await rpc.getAccount(signer);
   const horizon = await fetch(

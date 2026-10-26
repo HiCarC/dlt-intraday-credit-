@@ -4,7 +4,10 @@ A business supplies synthetic collateral to an official Blend V2 pool. A separat
 
 **This is a testnet prototype.** SIMRWA, SIMUSDC and SIMUSDT0 have no security backing and are not real USDC/USDT0. The interactive deployment relays RedStone mainnet reference prices; backstop responses and liquidity remain fixtures. No institutional identity verification, regulatory acceptance, real capital route or production readiness is claimed.
 
-The `redstone-mainnet-mirror` pricing mode maps SIMRWA to mainnet USTRY, SIMUSDC to mainnet USDC and SIMUSDT0 to mainnet USDT0. It reads RedStone's published SEP-40 contract `CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF`, checks the source network and USD base, reads its current decimals, and converts to the demo oracle's seven decimals. Missing, nonpositive, future-dated or older-than-one-hour quotes stop publication; no $1 fallback is used in this mode. The shared timestamp is the oldest source timestamp, never the refresh time. This is a trusted testnet publisher relay of mainnet RPC observations, not cryptographic RedStone verification on testnet and not valuation/backing of provider sandbox tokens. The pool's existing oracle address remains pinned to the testnet relay contract; its lending logic is unchanged. Historical destructive fixtures keep their explicitly synthetic pricing.
+The demo UI labels SIMRWA as **SIMTBILL**.
+Freighter, trustlines, manifests, and transactions retain the actual asset code, SIMRWA.
+
+The `redstone-mainnet-mirror` pricing mode maps SIMRWA to mainnet USTRY, SIMUSDC to mainnet USDC and SIMUSDT0 to mainnet USDT0. It reads RedStone's published SEP-40 contract `CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF`, checks the source network and USD base, reads its current decimals, and converts to the demo oracle's seven decimals. Missing, nonpositive, future-dated or older-than-24-hour quotes stop publication; no $1 fallback is used in this mode. The shared timestamp is the oldest source timestamp, never the refresh time. This is a trusted testnet publisher relay of mainnet RPC observations, not cryptographic RedStone verification on testnet and not valuation/backing of provider sandbox tokens. The pool's existing oracle address remains pinned to the testnet relay contract; its lending logic is unchanged. Historical destructive fixtures keep their explicitly synthetic pricing.
 
 Run `node scripts/treasury-demo.mjs refresh` for a confirmed local refresh. The local API invokes existing maintenance every 15 minutes while its process runs, using transaction persistence and overlap protection. `TREASURY_LOCAL_UPKEEP=0` disables the local timer. This does not provide hosted upkeep after the computer or API stops. Stop the local API before a CLI refresh to avoid concurrent use of the publisher account. See `evidence/redstone-price-relay-latest.json` for source observations and transaction receipts. Existing payment recordings predate this pricing change and are historical evidence, not proof of a fresh two-wallet run.
 
@@ -50,9 +53,11 @@ pnpm treasury:api
 pnpm dev
 ```
 
+To record the demo with three Freighter accounts (business, approver, supplier) and a live Blend liquidation, follow [docs/demo-runbook.md](docs/demo-runbook.md).
+
 `treasury:demo all` provisions funded testnet roles, native SACs, fresh pool/controller and agent delegation, then executes both debt routes. It reads only ignored `.demo-secrets/blend-product-keys.json`. Testnet keys must never be reused for real assets.
 
-The canonical testnet deployment manifest is `deployments/blend-product-testnet.json`; the native-wallet preparation script writes a separate manifest. Actors are fixed at deployment. A connected arbitrary wallet cannot impersonate the business or approver.
+The canonical testnet deployment manifest is `deployments/blend-product-testnet.json`; the native-wallet preparation script writes a separate manifest. The local API uses `frontend/public/deployment.json` by default, so its controller and wallets match the frontend. `TREASURY_MANIFEST` overrides this default. Restart the API after you change the frontend manifest. Actors are fixed at deployment. A connected arbitrary wallet cannot impersonate the business or approver.
 
 The optional future hosting application is under `hosting/`, using the Sites Workers/D1 wrapper. Install/build with the Sites skill helpers. D1 migrations are tracked under `hosting/drizzle/`. No business, approver, issuer or agent private key belongs on the host. Only dedicated testnet guardian/oracle-publisher secrets are permitted. Public source exports must come from committed files, excluding all local keys and databases.
 

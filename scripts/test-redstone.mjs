@@ -8,7 +8,7 @@ test('RedStone precision conversion uses integer arithmetic and retains observat
   assert.equal(normalizeQuote({price:12n,timestamp:BigInt(now)},2,now).price,1200000n);
 });
 test('unavailable, stale, future, nonpositive and invalid precision quotes never fall back',()=>{
-  for(const [value,decimals] of [[null,8],[{price:0,timestamp:now},8],[{price:-1,timestamp:now},8],[{price:100,timestamp:now-3601},8],[{price:100,timestamp:now+61},8],[{price:1,timestamp:now},19]]) assert.throws(()=>normalizeQuote(value,decimals,now));
+  for(const [value,decimals] of [[null,8],[{price:0,timestamp:now},8],[{price:-1,timestamp:now},8],[{price:100,timestamp:now-86401},8],[{price:100,timestamp:now+61},8],[{price:1,timestamp:now},19]]) assert.throws(()=>normalizeQuote(value,decimals,now));
 });
 const m={...JSON.parse(readFileSync('deployments/blend-product-testnet.json')),oraclePricing:{mode:REDSTONE.mode}};
 test('relay maps only configured demo assets and publishes oldest source timestamp',async()=>{

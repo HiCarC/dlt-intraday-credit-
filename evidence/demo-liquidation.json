@@ -1,0 +1,61 @@
+{
+  "at": "2026-10-26T10:14:19.183Z",
+  "scope": "Real Blend V2 auction on testnet against the demo controller; collateral price markdown set by the synthetic fixture oracle; team-funded liquidator.",
+  "controller": "CDATV3WLZTF4TFVARRTN5FVKI3VL6DM7GL25BOABP2SYMHQN3WNQ2Y56",
+  "pool": "CDVS5HVNAXENJ5RJMSOX2AAAAS5MZYEBNAGCYN2ML5BPT67MB35BCHTC",
+  "markdown": {
+    "from": "10782070",
+    "to": "9234296"
+  },
+  "percent": 50,
+  "fillDelayLedgers": 179,
+  "before": {
+    "health": "1.109",
+    "liquidatable": false,
+    "collateral": "1000.00",
+    "debt": {
+      "SIMUSDC": "700.00",
+      "SIMUSDT0": "0.00"
+    }
+  },
+  "after": {
+    "health": "1.153",
+    "liquidatable": false,
+    "collateral": "606.88",
+    "debt": {
+      "SIMUSDC": "350.00",
+      "SIMUSDT0": "0.00"
+    }
+  },
+  "liquidator": "GBCF55RVXGKJH24OZO6VJY4G4DNU7XJUEWWWF6RN5XWGIHBKYRK3E6WQ",
+  "receipts": [
+    {
+      "label": "blendFixture.set_prices",
+      "stage": "confirmed",
+      "hash": "ce113cac15f4748f9c256a00a796c7d9dfa054cc9220f1560907116e35185faf",
+      "ledger": 5397029,
+      "at": "2026-10-26T09:58:52.643Z"
+    },
+    {
+      "label": "blendPool.new_auction",
+      "stage": "confirmed",
+      "hash": "dd87853105a12e65efe3c681560cca8b1a879ef0ff06b086fe8e54837ced94bc",
+      "ledger": 5397031,
+      "at": "2026-10-26T09:59:03.286Z"
+    },
+    {
+      "label": "SAC.mint",
+      "stage": "confirmed",
+      "hash": "1c5e4354681e6573f63934ae99f9e30b77ba25dd7f552d4a3a2530b2a6dea067",
+      "ledger": 5397213,
+      "at": "2026-10-26T10:14:13.251Z"
+    },
+    {
+      "label": "blendPool.submit",
+      "stage": "confirmed",
+      "hash": "a0f05ba491578c81df777e08cc816384bb8ccc39d8ec5d35c874691fc2e8487b",
+      "ledger": 5397214,
+      "at": "2026-10-26T10:14:17.274Z"
+    }
+  ]
+}

@@ -4,7 +4,8 @@ export const REDSTONE = Object.freeze({
   mode: 'redstone-mainnet-mirror',
   contract: 'CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF',
   rpcUrl: 'https://soroban-rpc.mainnet.stellar.gateway.fm',
-  maxAgeSeconds: 3600,
+  // RedStone's Stellar feeds update every few hours; match the pinned Blend V2 24h price-age limit.
+  maxAgeSeconds: 86400,
   source: 'https://github.com/redstone-finance/redstone-oracles-monorepo/blob/main/packages/stellar-connector/deployments/stellarMultiFeed/redstone_sep_40-id.mainnet',
 });
 export const REFERENCES = Object.freeze({

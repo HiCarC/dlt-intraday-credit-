@@ -1,3 +1,7 @@
+// Demo label only. Transactions and wallet trustlines retain the SIMRWA code.
+export const assetLabel = (value: string) =>
+  value.replace(/^SIMRWA(?=$| — )/, "SIMTBILL");
+
 export function format(value: unknown) {
   if (typeof value !== "bigint") return String(value ?? "—");
   const magnitude = value < 0n ? -value : value;

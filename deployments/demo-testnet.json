@@ -1,0 +1,74 @@
+{
+  "interfaceVersion": "blend-product-v1",
+  "agent": "GCDAZ72S4YQ47EF7BBFR4EZAYKGJABVJKNMN4BABJST3XWMB4XV5UVWQ",
+  "guardian": "GD67R6ORPP2LI5SB62DRKAWCDRHUQ3BDCRTIN32BN2UGH2BIZOQNB5SE",
+  "oraclePublisher": "GBDRDQTT5GX2BBYQCCV76TQWPPLBLOUVQSYXLMSJKOOFOX6M6VMGBYDQ",
+  "monitorStartLedger": 5397493,
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "createdAt": "2026-10-26T10:37:32.200Z",
+  "business": "GBPD52W4XGG72WGRHSULBBDSD3JJFHK6S4BIMTIGBM6CONWYROXOZKP7",
+  "approver": "GBDOU2QBPICPBNEQCPA2LHXCCDUZHKSQYZ5YVS5J55M6B2MEHAVF5KDB",
+  "supplier": "GAHVKZEEVD2CUVT67NCU4QEREHUPPYJLZPN7OMDA2TKJILJ3SU5SVEM4",
+  "contracts": {
+    "collateral": "CCBW56IUAQSHEMBBEGWVYXTZUOUQ5NTVL2M443PL4XRS5JILBKXRSX34",
+    "usd": "CDOH7PPJ4UD4BLH3CMPSL3562DHAMW3T6Q55LSJCF7ALUP62W6YF55JR",
+    "usdt": "CAUHPMT6DOPE7UXSZOO3C7C2IXV4NXBVSWTFDM26UWEXHS3VNZH5FNNQ",
+    "services": "CD6DIRUE6L5C73LCBNRP6NOBBFAKWFVBIKQDUU34D7UTT3QEU2XCQAEN",
+    "pool": "CDVS5HVNAXENJ5RJMSOX2AAAAS5MZYEBNAGCYN2ML5BPT67MB35BCHTC",
+    "controller": "CBDVHH2C2Y77IA6PSO2VNAGHBF4SJ63UDIFAPERH2AQZWSTYSCJ7GNQR"
+  },
+  "assets": {
+    "collateral": {
+      "label": "SIMRWA — synthetic, no security backing",
+      "code": "SIMRWA",
+      "issuer": "GALCN4RNOJZTQKAZ75ON7M3JQJO6WWL3ODY6E2H7TUHAVK6HQP5QB7MY"
+    },
+    "usd": {
+      "label": "SIMUSDC — synthetic, not Circle USDC",
+      "code": "SIMUSDC",
+      "issuer": "GAJXPGUAF6SCAKTTSLMFYKVIXQKCFVRNR4XEVI7LZYED5OOBRR3AP6GE"
+    },
+    "usdt": {
+      "label": "SIMUSDT0 — synthetic, not USDT0",
+      "code": "SIMUSDT0",
+      "issuer": "GAJXPGUAF6SCAKTTSLMFYKVIXQKCFVRNR4XEVI7LZYED5OOBRR3AP6GE"
+    }
+  },
+  "productionEnabled": false,
+  "oraclePricing": {
+    "mode": "redstone-mainnet-mirror",
+    "contract": "CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF",
+    "rpcUrl": "https://soroban-rpc.mainnet.stellar.gateway.fm",
+    "maxAgeSeconds": 86400,
+    "source": "https://github.com/redstone-finance/redstone-oracles-monorepo/blob/main/packages/stellar-connector/deployments/stellarMultiFeed/redstone_sep_40-id.mainnet",
+    "label": "RedStone mainnet reference prices relayed to synthetic testnet assets",
+    "references": {
+      "collateral": {
+        "symbol": "USTRY",
+        "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
+      },
+      "usd": {
+        "symbol": "USDC",
+        "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
+      },
+      "usdt": {
+        "symbol": "USDT0",
+        "asset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF"
+      }
+    }
+  },
+  "synthetic": [
+    "all tokens",
+    "testnet publisher relay of RedStone mainnet prices; not direct provider verification",
+    "backstop pool_data response",
+    "team-funded lending liquidity"
+  ],
+  "wasm": {
+    "pool": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+    "controller": "1bb53380b74784e358140b8eea5064350a3abf4a24251bc943672d0f86bc2068",
+    "services": "0d087ea94ba84136cb2ae3705e8436d63f4a24b0a09dfedcbaa219f8869279a2"
+  },
+  "fixture": "freighter-demo"
+}

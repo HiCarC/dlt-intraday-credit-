@@ -13,7 +13,7 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "verify:local": "node scripts/verify-local.mjs",
     "deploy:testnet": "node scripts/treasury-demo.mjs setup",
-    "test:treasury": "node --test scripts/test-treasury-backend.mjs scripts/test-network-config.mjs scripts/test-redstone.mjs scripts/test-payment-state.mjs",
+    "test:treasury": "node --test scripts/test-treasury-backend.mjs scripts/test-network-config.mjs scripts/test-redstone.mjs scripts/test-payment-state.mjs scripts/test-local-manifest.mjs scripts/test-demo-recovery.mjs",
     "test:browser": "node scripts/treasury-browser-test.mjs",
     "test:ui": "node scripts/test-ui-regressions.mjs",
     "treasury:demo": "node scripts/treasury-demo.mjs",
@@ -22,7 +22,14 @@
     "treasury:incidents": "node scripts/blend-incidents.mjs",
     "treasury:api": "node backend/server.mjs",
     "submission:assets": "node scripts/blend-evidence-assets.mjs",
-    "ui:screenshots": "node scripts/ui-screenshots.mjs"
+    "ui:screenshots": "node scripts/ui-screenshots.mjs",
+    "demo:setup": "node scripts/demo-freighter.mjs setup",
+    "demo:fund": "node scripts/demo-freighter.mjs fund",
+    "demo:status": "node scripts/demo-freighter.mjs status",
+    "demo:refresh": "node scripts/demo-freighter.mjs refresh",
+    "demo:restore": "node scripts/demo-freighter.mjs restore",
+    "demo:liquidate": "node scripts/demo-freighter.mjs liquidate",
+    "demo:api": "TREASURY_MANIFEST=deployments/demo-testnet.json TREASURY_LOCAL_UPKEEP=0 node backend/server.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.3.0"
