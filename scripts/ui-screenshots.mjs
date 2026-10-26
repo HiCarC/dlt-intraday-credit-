@@ -166,10 +166,13 @@ try {
     for (const name of ["Withdraw through Blend health checks", "Repay accrued debt (amount is debit limit)", "Supply to Blend", "Borrow and pay supplier atomically"])
       if ((await page.getByRole("button", { name, exact: name !== "Borrow and pay supplier atomically" }).count()) < 1) problems.push(`business: button "${name}" not found`);
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
-    const step = desktop.height - 120; // overlap so nothing hides under the sticky masthead
-    const slices = Math.ceil((height - desktop.height) / step) + 1;
+    console.log(`business desktop page height: ${height}px (${(height / desktop.height).toFixed(2)} viewports)`);
+    // At least five evenly spaced slices, overlapping so nothing hides under the sticky
+    // masthead; the file names stay stable across rounds as the page gets shorter.
+    const slices = Math.max(5, Math.ceil((height - desktop.height) / (desktop.height - 120)) + 1);
+    const step = (height - desktop.height) / (slices - 1);
     for (let i = 0; i < slices; i++) {
-      const y = Math.min(i * step, height - desktop.height);
+      const y = Math.round(Math.min(i * step, height - desktop.height));
       const shown = await page.evaluate((y) => {
         const names = { overview: "hero and status strip", payments: "payment register", position: "collateral and debt", route: "route and incidents", monitoring: "monitoring" };
         const seen = Object.entries(names).filter(([id]) => {

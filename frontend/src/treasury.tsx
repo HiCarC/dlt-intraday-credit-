@@ -94,22 +94,40 @@ function Amount({ value, unit }: { value: unknown; unit?: string }) {
     </span>
   );
 }
+const Check = () => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" className="check">
+    <path
+      d="M2.5 8.6l3.6 3.4L13.5 4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+// Display only: the cheque's machine line prints the full seven-decimal amount.
+const micr = (v: bigint) =>
+  `${v / 10_000_000n}.${(v % 10_000_000n).toString().padStart(7, "0")}`;
+// Health factor scale: liquidation zone below 1.00, approach band to 1.20,
+// hairline ticks at exact positions and a slim pointer for the current value.
 function Gauge({ value, danger }: { value: number | null; danger?: boolean }) {
   const min = 0.9,
     max = 2.6;
   const at = (v: number) =>
     `${((Math.min(Math.max(v, min), max) - min) / (max - min)) * 100}%`;
+  const ticks = [1, 1.5, 2, 2.5];
   return (
-    <div className="gauge" aria-hidden="true">
+    <div className={cx("gauge", danger && "danger")} aria-hidden="true">
       <div className="track">
         <span className="zone liq" style={{ width: at(1) }} />
         <span
           className="zone risk"
           style={{ left: at(1), width: `calc(${at(1.2)} - ${at(1)})` }}
         />
-        {value !== null && danger && (
-          <span className="zone fill" style={{ width: at(value) }} />
-        )}
+        {ticks.map((t) => (
+          <span key={t} className="tick" style={{ left: at(t) }} />
+        ))}
         {value !== null && (
           <span
             className={cx("marker", value < 1.2 && "bad")}
@@ -118,8 +136,8 @@ function Gauge({ value, danger }: { value: number | null; danger?: boolean }) {
         )}
       </div>
       <div className="ticks">
-        {[1, 1.5, 2, 2.5].map((t) => (
-          <span key={t} style={{ left: at(t) }}>
+        {ticks.map((t) => (
+          <span key={t} className={cx(t === 1 && "liq")} style={{ left: at(t) }}>
             {t.toFixed(2)}
           </span>
         ))}
@@ -155,12 +173,13 @@ function Section(props: {
   id: string;
   title: string;
   lede?: ReactNode;
+  className?: string;
   children: ReactNode;
 }) {
   return (
     <section
       id={props.id}
-      className="block wrap"
+      className={props.className ?? "block wrap"}
       aria-labelledby={`${props.id}-title`}
     >
       <header className="block-head">
@@ -571,6 +590,8 @@ function App() {
       : presentedState.next === "approve"
         ? 2
         : 0;
+  // The presented payment, drawn as a specimen cheque: a pure document. The
+  // action for the connected role sits below it (.cq-act), never on the face.
   const cheque = (p: any | undefined) => {
     const s = presentedState;
     // Before sign-in the cheque shows a labelled example, never user data.
@@ -583,166 +604,220 @@ function App() {
       p &&
       suppliers.some((x) => x.address === p.payment?.recipient && x.active);
     const left = expires - nowSec;
+    const revoked = !!p && s?.authorization === "revoked";
+    const signed = sample || (!!p && s?.authorization === "approved");
+    const stamp = !p
+      ? ""
+      : routeBlocked
+        ? `Blocked · route ${admissionState === "EXPIRED" ? "expired" : "suspended"}`
+        : revoked
+          ? "Revoked · approval withdrawn"
+          : "";
+    const invoice = p ? hashShort(p.id) : sample ? "specimen" : "—";
+    const payable = !!p && !!s && !routeBlocked && s.next === "pay";
+    const approvable = !!p && !!s && !routeBlocked && s.next === "approve";
     return (
       <>
-      <section
-        className={cx(
-          "cheque",
-          sample && "sample",
-          !p && !sample && "blank",
-          p && routeBlocked && "muted",
-        )}
-        aria-label={
-          p
-            ? "Presented supplier payment"
-            : sample
-              ? "Example supplier payment"
-              : "Specimen supplier payment"
-        }
-      >
-        <div className="cq-head">
-          <p className="cq-when">
-            {p ? (
-              <>
-                <span className={cx("countdown", expiryTone(left))}>
-                  Expires in{" "}
-                  {left < 3600
-                    ? `${Math.max(1, Math.floor(left / 60))} min`
-                    : until(expires, now).replace(/^in /, "")}
-                </span>{" "}
-                · {clock(expires)} · No.{" "}
-                <code title={p.id}>{hashShort(p.id)}</code>
-              </>
-            ) : sample ? (
-              "Example · how an approved payment is presented"
-            ) : (
-              "No payment presented"
-            )}
-          </p>
-          {sample ? (
-            <p className="cq-mark" aria-label="Specimen, testnet, no value">
-              Specimen
+        <section
+          className={cx(
+            "cheque",
+            sample && "sample",
+            !p && !sample && "blank",
+            stamp && "stamped",
+          )}
+          aria-label={
+            p
+              ? "Presented supplier payment"
+              : sample
+                ? "Example supplier payment"
+                : "Specimen supplier payment"
+          }
+        >
+          <div className="cq-face">
+            <div className="cq-stub">
+              <p className="void">
+                {sample ? "Example" : "Specimen"} · testnet · no value
+              </p>
+              <dl>
+                <div className="cq-exp">
+                  <dt className="sc">{sample ? "Approval lasts" : "Expires in"}</dt>
+                  <dd className={cx("countdown", p && expiryTone(left))}>
+                    {p
+                      ? left < 3600
+                        ? `${Math.max(1, Math.floor(left / 60))} min`
+                        : until(expires, now).replace(/^in /, "")
+                      : sample
+                        ? "10 min"
+                        : "—"}
+                  </dd>
+                  {p && <dd className="cq-at">{clock(expires)}</dd>}
+                </div>
+                <div>
+                  <dt className="sc">Amount</dt>
+                  <dd className="cq-mono">
+                    {sum !== undefined ? fixed(sum) : "—"} {asset}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="sc">Reference</dt>
+                  <dd>
+                    {p
+                      ? sourceLabel(p.source)
+                      : sample
+                        ? "Example, not a payment"
+                        : "—"}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div className="cq-body">
+              <div className="cq-top">
+                <p className="issuer">
+                  Blend Treasury Credit
+                  <span className="sc">
+                    Supplier payment authorization · Stellar testnet
+                  </span>
+                </p>
+                <p className="cq-no">
+                  <span className="sc">No.</span>{" "}
+                  <code title={p?.id}>{invoice}</code>
+                </p>
+              </div>
+              <div className="cq-payee">
+                <span className="sc">Pay to the order of</span>
+                <span className="cq-line">
+                  {payee ? (
+                    <code title={payee}>{short(payee)}</code>
+                  ) : (
+                    <span className="ph">An attested supplier</span>
+                  )}
+                </span>
+                {attested && (
+                  <span className="cq-cap sc">
+                    <Check />
+                    Attested supplier
+                  </span>
+                )}
+                <p className="cq-amount">
+                  <b
+                    title={
+                      sum !== undefined ? `${grouped(sum)} ${asset}` : undefined
+                    }
+                  >
+                    {sum !== undefined ? fixed(sum) : "—"}
+                  </b>
+                  <small>{asset}</small>
+                </p>
+              </div>
+              <div className="cq-foot">
+              <p className="cq-drawn">
+                <span className="sc">Drawn on</span>
+                <span>
+                  Blend V2 pool <code>{short(m?.contracts.pool ?? "")}</code>
+                </span>
+                <span>
+                  New {asset} borrow against {code("collateral")} collateral
+                </span>
+              </p>
+              <div className={cx("attest", signed ? "signed" : "open")}>
+                <p className="attest-line">
+                  {signed ? (
+                    <>
+                      <Check />
+                      <span className="sc">Approved onchain</span>
+                    </>
+                  ) : (
+                    <span className="sr-only">
+                      {revoked ? "Approval revoked" : "Not yet approved"}
+                    </span>
+                  )}
+                </p>
+                <p className="attest-cap">
+                  <span className="sc">
+                    {signed ? "Attested by approver" : "Awaiting approver"}
+                  </span>{" "}
+                  <code>{approverName}</code>
+                </p>
+              </div>
+              </div>
+              <p className="micr" aria-hidden="true">
+                <i>⑆</i>
+                <span>{invoice}</span>
+                <i className="ctl">⑆</i>
+                <span className="ctl">{short(m?.contracts.controller ?? "")}</span>
+                <i>⑆</i>
+                <span>{sum !== undefined ? micr(sum) : "—"}</span>
+                <i>⑆</i>
+                <span>{asset}</span>
+                <i>⑈</i>
+              </p>
+            </div>
+          </div>
+          {stamp && (
+            <p className="stamp">
+              <span>{stamp}</span>
             </p>
-          ) : p && s ? (
-            <p
-              className={cx(
-                "cq-status",
-                (routeBlocked || s.authorization === "revoked") && "bad",
-                s.authorization === "approved" && !routeBlocked && "ok",
-              )}
-            >
-              {routeBlocked
-                ? "Blocked"
-                : s.authorization === "approved"
-                  ? "Approved onchain"
-                  : s.authorization === "revoked"
-                    ? "Approval revoked"
-                    : "Awaiting approval"}
+          )}
+          {sample && (
+            <p className="stamp specimen" aria-hidden="true">
+              <span>Specimen</span>
+            </p>
+          )}
+        </section>
+        <div className="cq-act">
+          {!wallet ? (
+            <div className="cq-cta first">
+              {connectButton(true)}
+              <p className="cq-note">
+                Freighter on Stellar testnet; nothing is signed until you
+                confirm.
+              </p>
+            </div>
+          ) : payable && business ? (
+            <div className="cq-cta">
+              <button
+                className={cx("primary", "present", loading(`pay:${p.id}`))}
+                disabled={!can || !business}
+                onClick={() => payPayment(p)}
+              >
+                Borrow and pay supplier atomically
+              </button>
+              <p className="cq-note">
+                Blend lends {sum !== undefined ? fixed(sum) : ""} {asset}; the
+                supplier is paid in the same transaction.
+              </p>
+            </div>
+          ) : approvable && approver ? (
+            <div className="cq-cta">
+              <button
+                className={cx("primary", "present", loading(`approve:${p.id}`))}
+                disabled={!can || !approver}
+                onClick={() => approvePayment(p)}
+              >
+                Approve exact onchain payment
+              </button>
+              <p className="cq-note">The business then borrows and pays.</p>
+            </div>
+          ) : payable ? (
+            <Locked>
+              Business <code>{businessName}</code> borrows and pays in one
+              atomic transaction
+            </Locked>
+          ) : approvable ? (
+            <Locked>
+              Approver <code>{approverName}</code> approves the exact amount
+            </Locked>
+          ) : p && routeBlocked ? (
+            <Locked>
+              The business signs once the approver renews the route.
+            </Locked>
+          ) : !p && session ? (
+            <p className="cq-note">
+              Prepare an exact payment below; it is presented here.{" "}
+              <a href="#new-payment">New payment</a>
             </p>
           ) : null}
         </div>
-        <div className="cq-main">
-          <div className="cq-payee">
-            <span className="sc">Pay to the order of</span>
-            <span className="cq-line">
-              {payee ? (
-                <>
-                  <code title={payee}>{short(payee)}</code>
-                  {attested && <small>attested supplier</small>}
-                </>
-              ) : (
-                <span className="ph">An attested supplier</span>
-              )}
-            </span>
-            <span className="cq-drawn">
-              Drawn on Blend V2 pool{" "}
-              <code>{short(m?.contracts.pool ?? "")}</code> · new {asset}{" "}
-              borrow against {code("collateral")} collateral
-              {p && <span className="cq-source"> · {sourceLabel(p.source)}</span>}
-            </span>
-          </div>
-          <p className="cq-amount">
-            <b title={sum !== undefined ? `${grouped(sum)} ${asset}` : undefined}>
-              {sum !== undefined ? fixed(sum) : "—"}
-            </b>
-            <small>{asset}</small>
-          </p>
-        </div>
-        <div className="cq-sigs">
-          <div className="sig">
-            <div className="sig-slot">
-              {sample || s?.authorization === "approved" ? (
-                <span className="signature">Signed onchain</span>
-              ) : (
-                <span className="ph">Not yet signed</span>
-              )}
-            </div>
-            <p className="sig-cap">
-              Approver <code>{approverName}</code>
-            </p>
-          </div>
-          <div className="sig act">
-            {p && s && !routeBlocked && s.next === "pay" && business ? (
-              <div className="cq-cta">
-                <button
-                  className={cx("primary", "present", loading(`pay:${p.id}`))}
-                  disabled={!can || !business}
-                  onClick={() => payPayment(p)}
-                >
-                  Borrow and pay supplier atomically
-                </button>
-                <p className="sig-cap">
-                  Blend lends {sum !== undefined ? fixed(sum) : ""} {asset}; the
-                  supplier is paid in the same transaction.
-                </p>
-              </div>
-            ) : p && s && !routeBlocked && s.next === "approve" && approver ? (
-              <div className="cq-cta">
-                <button
-                  className={cx("primary", "present", loading(`approve:${p.id}`))}
-                  disabled={!can || !approver}
-                  onClick={() => approvePayment(p)}
-                >
-                  Approve exact onchain payment
-                </button>
-                <p className="sig-cap">
-                  The business then borrows and pays.
-                </p>
-              </div>
-            ) : (
-              <>
-                <div className="sig-slot">
-                  {p && s && !routeBlocked && s.next === "pay" ? (
-                    <Locked>
-                      Business <code>{businessName}</code> borrows and pays
-                    </Locked>
-                  ) : p && s && !routeBlocked && s.next === "approve" ? (
-                    <Locked>
-                      Approver <code>{approverName}</code> approves the exact
-                      amount
-                    </Locked>
-                  ) : (
-                    <span className="ph">
-                      {routeBlocked && p
-                        ? "Signs once the route is renewed"
-                        : "Borrows and pays on signing"}
-                    </span>
-                  )}
-                </div>
-                <p className="sig-cap">
-                  Business <code>{businessName}</code> · one atomic transaction
-                </p>
-              </>
-            )}
-          </div>
-        </div>
-      </section>
-        {!p && !sample && (
-          <p className="cq-act note">
-            Prepare an exact payment below; it is presented here.{" "}
-            <a href="#new-payment">New payment</a>
-          </p>
-        )}
       </>
     );
   };
@@ -855,6 +930,13 @@ function App() {
       setStick(false);
     };
   }, [presented?.id, wallet, session]);
+  const hfNote = !view?.oracleUsable
+    ? "Oracle or pool reads unavailable."
+    : view.liquidatable
+      ? "Liquidatable on Blend."
+      : view.health === null
+        ? "No debt. Not liquidatable."
+        : "Liquidation below 1.00";
   return (
     <div className={cx("shell", stick && "stick")}>
       <header className={cx("mast", wallet && "has-who")}>
@@ -1028,8 +1110,18 @@ function App() {
           )}
         </div>
 
+        {/* Tier 1, the desk: the presented payment, the position and the register. */}
         <section id="overview" aria-labelledby="overview-title">
           <div className={cx("hero wrap", hfBad && "danger")}>
+            <div className="hf-mini">
+              <p>
+                Health factor{" "}
+                <b className={cx(hfBad && "bad")} title={health}>
+                  {hfValue !== null ? fixed(view.health) : "—"}
+                </b>
+              </p>
+              <p className={cx(view?.liquidatable && "bad")}>{hfNote}</p>
+            </div>
             <div className="present">
               <p className="kicker-row">
                 <span className={cx("kicker", hero.tone)}>{hero.kicker}</span>
@@ -1041,37 +1133,31 @@ function App() {
                 )}
               </p>
               <h1 id="overview-title">{hero.title}</h1>
-              {!wallet && (
-                <div className="cta">
-                  {connectButton(true)}
-                  <span>Freighter on Stellar testnet; nothing is signed until you confirm.</span>
-                </div>
-              )}
               {cheque(presented)}
               {!session && (
-              <ol className="flow" aria-label="How a payment moves">
-                {(
-                  [
-                    ["Prepare the exact payment", "Either party, signed in"],
-                    ["Approver approves it onchain", "Exact amount and payee"],
-                    ["Business borrows and pays", "One atomic transaction"],
-                  ] as const
-                ).map(([what, who], i) => (
-                  <li
-                    key={what}
-                    className={cx(
-                      step > i + 1 && "done",
-                      step === i + 1 && "current",
-                    )}
-                  >
-                    <span className="n">{i + 1}</span>
-                    <span>
-                      {what}
-                      <small>{who}</small>
-                    </span>
-                  </li>
-                ))}
-              </ol>
+                <ol className="flow" aria-label="How a payment moves">
+                  {(
+                    [
+                      ["Prepare the exact payment", "Either party, signed in"],
+                      ["Approver approves it onchain", "Exact amount and payee"],
+                      ["Business borrows and pays", "One atomic transaction"],
+                    ] as const
+                  ).map(([what, who], i) => (
+                    <li
+                      key={what}
+                      className={cx(
+                        step > i + 1 && "done",
+                        step === i + 1 && "current",
+                      )}
+                    >
+                      <span className="n">{i + 1}</span>
+                      <span>
+                        {what}
+                        <small>{who}</small>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
               )}
             </div>
             <aside className="statement" aria-label="Position">
@@ -1081,13 +1167,7 @@ function App() {
               </p>
               <Gauge value={hfValue} danger={hfBad} />
               <p className={cx("hf-note", view?.liquidatable && "bad")}>
-                {!view?.oracleUsable
-                  ? "Oracle or pool reads unavailable."
-                  : view.liquidatable
-                    ? "Liquidatable on Blend."
-                    : view.health === null
-                      ? "No debt. Not liquidatable."
-                      : "Liquidation below 1.00"}
+                {hfNote}
               </p>
               <dl className="ledger">
                 <div>
@@ -1128,7 +1208,14 @@ function App() {
                   <dt>Borrow APR</dt>
                   <dd>
                     <span className="amt" title={rate(row(debt)?.apr)}>
-                      {ratePct(row(debt)?.apr)}
+                      {row(debt)?.apr === undefined ? (
+                        "—"
+                      ) : (
+                        <>
+                          {ratePct(row(debt)?.apr).replace(/%$/, "")}
+                          <small>%</small>
+                        </>
+                      )}
                     </span>
                   </dd>
                 </div>
@@ -1145,6 +1232,9 @@ function App() {
             )}
             <details className="status">
               <summary>
+                {!abnormal.length && view && (
+                  <Check />
+                )}
                 {statusLine}
                 <span className="sr-only">
                   {" "}
@@ -1170,17 +1260,14 @@ function App() {
         <Section
           id="payments"
           title="Payment register"
-        >
-          <p className="caption">
-            {onePayee && (
+          lede={
+            onePayee ? (
               <>
-                All to <code title={onePayee}>{short(onePayee)}</code>.{" "}
+                All to <code title={onePayee}>{short(onePayee)}</code>
               </>
-            )}
-            Approval expires after ten minutes. Accounting changes require
-            explicit onchain revocation; opaque/manual references are
-            unverified payables.
-          </p>
+            ) : undefined
+          }
+        >
           <div className={cx("register", onePayee && "one-payee")}>
             <div className="register-head" aria-hidden="true">
               <span>Invoice</span>
@@ -1210,7 +1297,7 @@ function App() {
                   <button
                     key={h.hash}
                     className={cx(
-                      next === "reconcile" ? "primary inline" : "sm",
+                      next === "reconcile" ? "primary sm" : "sm",
                       loading(`reconcile:${p.id}`),
                     )}
                     disabled={!can || !session}
@@ -1227,7 +1314,6 @@ function App() {
                     }
                   >
                     Reconcile<span className="sr-only"> submitted payment</span>
-                    {next === "reconcile" && <span aria-hidden="true"> →</span>}
                   </button>
                 ));
               const awaiting =
@@ -1236,6 +1322,27 @@ function App() {
                   : !paid && next === "pay" && !business
                     ? "Awaiting business"
                     : "";
+              // Display only: one visible action per row; the explorer link
+              // takes the slot when there is nothing to do, else moves to details.
+              const acting =
+                (next === "approve" && approver) ||
+                (next === "pay" && business) ||
+                next === "reconcile";
+              const txLink = lastTx && (
+                <a
+                  className="txlink"
+                  href={`${explorer}/tx/${lastTx.hash}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {{
+                    approve_payment: "Approval",
+                    revoke_payment: "Revocation",
+                  }[lastTx.action as string] ?? "Payment"}
+                  <span className="sr-only"> transaction</span>{" "}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              );
               return (
                 <article
                   key={p.id}
@@ -1279,7 +1386,7 @@ function App() {
                             {state.attempt[0]}
                           </span>
                         )}
-                        <span className={cx("badge", state.badge[1])}>
+                        <span className={cx("badge", state.badge[1], paid && "paid")}>
                           {state.badge[0]}
                         </span>
                       </span>
@@ -1316,11 +1423,16 @@ function App() {
                     </li>
                   </ol>
                   <div className="c-next">
-                    {awaiting && <span className="awaiting">{awaiting}</span>}
+                    {awaiting && (
+                      <span className="awaiting">
+                        <Lock />
+                        {awaiting}
+                      </span>
+                    )}
                     {!paid && (
                       <button
                         className={cx(
-                          next === "approve" && "primary inline",
+                          next === "approve" && "primary sm",
                           loading(`approve:${p.id}`),
                           (!approver || next !== "approve") && "sr-only",
                         )}
@@ -1329,13 +1441,12 @@ function App() {
                         onClick={() => approvePayment(p)}
                       >
                         Approve<span className="sr-only"> exact onchain payment</span>
-                        <span aria-hidden="true"> →</span>
                       </button>
                     )}
                     {!paid && (
                       <button
                         className={cx(
-                          next === "pay" && "primary inline",
+                          next === "pay" && "primary sm",
                           loading(`pay:${p.id}`),
                           (!business || next !== "pay") && "sr-only",
                         )}
@@ -1344,24 +1455,10 @@ function App() {
                         onClick={() => payPayment(p)}
                       >
                         Borrow and pay<span className="sr-only"> supplier atomically</span>
-                        <span aria-hidden="true"> →</span>
                       </button>
                     )}
                     {next === "reconcile" && reconcile}
-                    {lastTx && (
-                      <a
-                        className="txlink"
-                        href={`${explorer}/tx/${lastTx.hash}`}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {{
-                          approve_payment: "Approval",
-                          revoke_payment: "Revocation",
-                        }[lastTx.action as string] ?? "Payment"}
-                        <span className="sr-only"> transaction</span> ↗
-                      </a>
-                    )}
+                    {!acting && !awaiting && txLink}
                   </div>
                   <details className="more">
                     <summary title="Exact payment fields">
@@ -1372,6 +1469,7 @@ function App() {
                     <div className="more-in">
                       <pre aria-label="Exact payment fields">{pretty(p.payment)}</pre>
                       <div className="actions">
+                        {(acting || awaiting) && txLink}
                         {next !== "reconcile" && reconcile}
                         {!paid && (
                           <button
@@ -1406,12 +1504,27 @@ function App() {
               );
             })}
           </div>
-          <div className="forms">
-            <div className="form">
-              <div className="form-head">
-                <h3>Supplier verification</h3>
-                <span className="who-tag">Approver attests</span>
-              </div>
+          <details className="how">
+            <summary>How approvals work</summary>
+            <p>
+              Approval expires after ten minutes. Accounting changes require
+              explicit onchain revocation; opaque/manual references are
+              unverified payables.
+            </p>
+          </details>
+        </Section>
+
+        {/* Tier 2, operations: denser, quieter, two columns where it helps. */}
+        <div className="operations wrap">
+          <p className="tier">
+            <span>Operations</span>
+          </p>
+          <div className="pair">
+            <section className="unit" aria-labelledby="suppliers-title">
+              <header className="block-head">
+                <h2 id="suppliers-title">Supplier verification</h2>
+                <p>Approver attests</p>
+              </header>
               <label className="field">
                 Supplier wallet
                 <input
@@ -1483,12 +1596,16 @@ function App() {
                 {suppliers.length ? "" : "No supplier records. "}A wallet attestation does not automatically prove invoice
                 delivery.
               </p>
-            </div>
-            <div className="form" id="new-payment">
-              <div className="form-head">
-                <h3>New payment</h3>
-                <span className="who-tag">Either party, signed in</span>
-              </div>
+            </section>
+            <section
+              className="unit"
+              id="new-payment"
+              aria-labelledby="new-payment-title"
+            >
+              <header className="block-head">
+                <h2 id="new-payment-title">New payment</h2>
+                <p>Either party, signed in</p>
+              </header>
               <div className="field-row">
                 <label className="field">
                   Payment amount
@@ -1510,10 +1627,6 @@ function App() {
                   />
                 </label>
               </div>
-              <p className="note">
-                Pays <code>{short(recipient)}</code> in {code(debt)}.{" "}
-                <a href="#debt-asset">Change debt asset</a>
-              </p>
               <div className="actions">
                 <button
                   className={cx("primary", loading("prepare"))}
@@ -1535,674 +1648,697 @@ function App() {
                   Prepare exact payment
                 </button>
               </div>
-            </div>
+              <p className="note">
+                Pays <code>{short(recipient)}</code> in {code(debt)}.{" "}
+                <a href="#debt-asset">Change debt asset</a>
+              </p>
+            </section>
           </div>
-        </Section>
 
-        <Section
-          id="position"
-          title="Collateral and debt"
-          lede="Blend health-checks every withdrawal."
-        >
-          {!business && (
-            <Locked>
-              Business <code>{businessName}</code> supplies, withdraws and
-              repays.
-            </Locked>
-          )}
-          <div className="forms">
-            <div className="form">
-              <div className="form-head">
-                <h3>Collateral</h3>
-              </div>
-              <label className="field">
-                Collateral amount
-                <span className="unit-input">
-                  <input
-                    inputMode="decimal"
-                    value={value}
-                    onChange={(e) => {
-                      setValue(e.target.value);
-                      setWithdrawQuote(undefined);
-                    }}
-                  />
-                  <span>{code("collateral")}</span>
-                </span>
-                <small>Also used as the debit limit when repaying.</small>
-              </label>
-              <dl className="kv">
-                <dt>Indicative withdrawable</dt>
-                <dd>
-                  <Amount
-                    value={row("collateral")?.indicativeWithdrawable ?? undefined}
-                    unit={code("collateral")}
-                  />
-                </dd>
-              </dl>
-              <div className={cx("actions", !business && "bare")}>
-                <button
-                  className={cx("primary", loading("supply"), !business && "sr-only")}
-                  disabled={!can || !business}
-                  onClick={() =>
-                    run(
-                      () => send("supply", { amount: amount(value) }),
-                      "supply",
-                    )
-                  }
-                >
-                  Supply to Blend
-                </button>
-                <button
-                  className={cx(loading("withdraw"), !business && "sr-only")}
-                  disabled={!can || !business}
-                  onClick={() =>
-                    run(
-                      () => send("withdraw", { amount: amount(value) }),
-                      "withdraw",
-                    )
-                  }
-                >
-                  Withdraw<span className="sr-only"> through Blend health checks</span>
-                </button>
-              </div>
-              <div className="simulate">
-                <button
-                  className={cx("sm", loading("simulate"))}
-                  disabled={!can}
-                  onClick={() =>
-                    run(async () => {
-                      setWithdrawQuote(undefined);
-                      const received = await read(m!, "treasury", "withdraw", {
-                        amount: amount(value),
-                      });
-                      setWithdrawQuote(
-                        `${format(received)} SIMRWA would be returned at ${new Date().toISOString()}; no transaction submitted. Re-simulate before signing.`,
-                      );
-                    }, "simulate")
-                  }
-                >
-                  Simulate requested withdrawal
-                </button>
+          <Section
+            id="position"
+            className="block t2"
+            title="Collateral and debt"
+          >
+            {!business && (
+              <Locked>
+                Business <code>{businessName}</code> supplies, withdraws and
+                repays.
+              </Locked>
+            )}
+            <div className="panels">
+              <div className="panel">
+                <div className="panel-head">
+                  <h3>Collateral</h3>
+                  <span className="tag">{code("collateral")}</span>
+                </div>
+                <div className="fill">
+                  <label className="field">
+                    Collateral amount
+                    <span className="unit-input">
+                      <input
+                        inputMode="decimal"
+                        value={value}
+                        onChange={(e) => {
+                          setValue(e.target.value);
+                          setWithdrawQuote(undefined);
+                        }}
+                      />
+                      <span>{code("collateral")}</span>
+                    </span>
+                  </label>
+                  <div className={cx("actions", !business && "bare")}>
+                    <button
+                      className={cx("primary", loading("supply"), !business && "sr-only")}
+                      disabled={!can || !business}
+                      onClick={() =>
+                        run(
+                          () => send("supply", { amount: amount(value) }),
+                          "supply",
+                        )
+                      }
+                    >
+                      Supply to Blend
+                    </button>
+                    <button
+                      className={cx(loading("withdraw"), !business && "sr-only")}
+                      disabled={!can || !business}
+                      onClick={() =>
+                        run(
+                          () => send("withdraw", { amount: amount(value) }),
+                          "withdraw",
+                        )
+                      }
+                    >
+                      Withdraw<span className="sr-only"> through Blend health checks</span>
+                    </button>
+                  </div>
+                </div>
+                <p className="field-hint">Also used as the debit limit when repaying.</p>
+                <div className="simulate">
+                  <span className="kv-line">
+                    Indicative withdrawable{" "}
+                    <Amount
+                      value={row("collateral")?.indicativeWithdrawable ?? undefined}
+                      unit={code("collateral")}
+                    />
+                  </span>
+                  <button
+                    className={cx("text", loading("simulate"))}
+                    disabled={!can}
+                    onClick={() =>
+                      run(async () => {
+                        setWithdrawQuote(undefined);
+                        const received = await read(m!, "treasury", "withdraw", {
+                          amount: amount(value),
+                        });
+                        setWithdrawQuote(
+                          `${format(received)} SIMRWA would be returned at ${new Date().toISOString()}; no transaction submitted. Re-simulate before signing.`,
+                        );
+                      }, "simulate")
+                    }
+                  >
+                    Simulate requested withdrawal
+                  </button>
+                </div>
                 {withdrawQuote && (
                   <p className="note" role="note">
                     Requested withdrawal simulation: {withdrawQuote}
                   </p>
                 )}
-              </div>
-              <p className="note">
-                <button
-                  className={cx("text", "setup", loading("trust"), !business && "sr-only")}
-                  disabled={!can || !business}
-                  onClick={() =>
-                    run(async () => {
-                      if (m)
-                        record(
-                          await trustSyntheticAssets(m, wallet, (h) =>
-                            record({ hash: h, stage: "pending" }),
-                          ),
-                        );
-                    }, "trust")
-                  }
-                >
-                  Add synthetic test asset trustlines
-                </button>
-              </p>
-            </div>
-            <div className="form">
-              <div className="form-head">
-                <h3>Debt</h3>
-                <label className="field inline">
-                  Debt asset
-                  <select
-                    id="debt-asset"
-                    aria-label="Debt asset"
-                    value={debt}
-                    onChange={(e) => setDebt(e.target.value)}
-                  >
-                    <option value="usd">SIMUSDC</option>
-                    <option value="usdt">SIMUSDT0</option>
-                  </select>
-                </label>
-              </div>
-              <dl className="kv">
-                <dt>Repayment debit limit</dt>
-                <dd>
-                  <span className="amt">
-                    {value || "—"} <small>{code(debt)}</small>
-                  </span>
-                </dd>
-              </dl>
-              <div className={cx("actions", !business && "bare")}>
-                <button
-                  className={cx("primary", loading("repay"), !business && "sr-only")}
-                  disabled={!can || !business}
-                  onClick={() =>
-                    run(
-                      () =>
-                        send("repay", {
-                          asset: m!.contracts[debt],
-                          max_amount: amount(value),
-                          close: true,
-                        }),
-                      "repay",
-                    )
-                  }
-                >
-                  Repay accrued debt
-                  <span className="sr-only"> (amount is debit limit)</span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <div className="table-wrap">
-            <table className="assets">
-              <caption>Assets in this deployment</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Asset</th>
-                  <th scope="col" className="num">Business wallet</th>
-                  <th scope="col" className="num">Committed collateral</th>
-                  <th scope="col" className="num">Accrued debt</th>
-                  <th scope="col" className="num">Pool cash</th>
-                  <th scope="col" className="num">Borrow APR</th>
-                </tr>
-              </thead>
-              <tbody>
-                {["collateral", "usd", "usdt"].map((k) => {
-                  const r = row(k);
-                  const [name, note] = (m?.assets[k]?.label ?? k).split(" — ");
-                  return (
-                    <tr key={k}>
-                      <th scope="row">
-                        <b>{name}</b>
-                        {note && <small>{note}</small>}
-                      </th>
-                      <td className="num">
-                        <Amount value={r?.wallet} />
-                      </td>
-                      <td className="num">
-                        <Amount value={r?.col} />
-                      </td>
-                      <td className="num">
-                        <Amount value={r?.debt} />
-                      </td>
-                      <td className="num">
-                        <Amount value={r?.cash} />
-                      </td>
-                      <td className="num">
-                        <span className="amt" title={r ? rate(r.apr) : "Unavailable"}>
-                          {r ? ratePct(r.apr) : "—"}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <details className="how">
-            <summary>How these estimates work</summary>
-            <p>
-              The debt asset applies to repayment and to newly prepared
-              supplier payments. Interest accrues on Blend.
-            </p>
-            <p>
-              Health factor: Blend may auction the position below 1.00; the
-              band from 1.00 to 1.20 marks the approach to liquidation.
-            </p>
-            <p>
-              Blend handles interest, custody health checks and external
-              liquidation; our application pause does not stop auctions. Credit
-              estimates include pool cash, utilization limits and risk factors;
-              rounding, auctions, minimum collateral and execution-time changes
-              can reduce the executable amount. Simulation is authoritative.
-              Committed collateral is encumbered and cannot be counted toward
-              another pool or pledge. Withdrawable collateral includes the pool’s
-              minimum effective collateral and health margin, pool cash and
-              integer rounding. It is an estimate; simulate the exact requested
-              withdrawal.
-            </p>
-          </details>
-        </Section>
-
-        <Section
-          id="route"
-          title="Route and incidents"
-        >
-          <dl className="facts ops">
-            <dt>Route admission</dt>
-            <dd>
-              <b className={cx(admissionTone === "bad" && "bad")} title={admissionState}>
-                {(
-                  {
-                    APPROVED_TESTNET: "Approved for testnet",
-                    EXPIRED: "Expired",
-                    "SUSPENDED / NOT APPROVED": "Suspended",
-                  } as Record<string, string>
-                )[admissionState] ?? "Unavailable"}
-              </b>
-              {admission && BigInt(admission.expires_at) > 0n && (
-                <span className="sub">
-                  {" "}
-                  · {admission.active ? "expires" : "last expiry"}{" "}
-                  {utc(Number(admission.expires_at) * 1000)} (
-                  {until(admission.expires_at, now)})
-                </span>
-              )}
-            </dd>
-            <dt>Token agent</dt>
-            <dd>
-              <code>{short(m?.agent ?? "")}</code>
-              <span className="sub"> · native token-admin powers</span>
-            </dd>
-            <dt>Issuer custody</dt>
-            <dd>
-              {view && view.custodyAuthorization.every(Boolean) ? (
-                <b>Authorized ×3</b>
-              ) : (
-                <span className="inline-list">
-                  {custody.map((name, i) => (
-                    <span key={name}>
-                      {name}:{" "}
-                      <b className={cx(view && !view.custodyAuthorization[i] && "bad")}>
-                        {view
-                          ? view.custodyAuthorization[i]
-                            ? "authorized"
-                            : "revoked"
-                          : "Unavailable"}
-                      </b>
-                    </span>
-                  ))}
-                </span>
-              )}
-              {view && view.custodyAuthorization.every(Boolean) && (
-                <span className="sub"> · {custody.join(", ").toLowerCase()}</span>
-              )}
-            </dd>
-          </dl>
-          <details className="how">
-            <summary>Details</summary>
-            <p>
-              Expiring route admission gates supply, approval and payment
-              onchain. Technical testnet admission:{" "}
-              {(
-                {
-                  APPROVED_TESTNET: "approved for testnet",
-                  EXPIRED: "expired",
-                  "SUSPENDED / NOT APPROVED": "suspended or not approved",
-                } as Record<string, string>
-              )[admissionState] ?? "unavailable"}
-              . This is not legal or institutional approval.
-            </p>
-            <p>
-              Authorized token agent <code>{short(m?.agent ?? "")}</code>.
-              Original issuer remains part of the asset identity. The agent has
-              native token-admin powers.
-            </p>
-            <p>
-              Current issuer custody permissions. Revoked custody blocks new app
-              borrowing; business receipt revocation blocks withdrawals. The
-              pinned release accepts prices up to 24 hours old.
-            </p>
-          </details>
-          <div className="form controls">
-            <div className="form-head">
-              <h3>Approver controls</h3>
-            </div>
-            {approver ? (
-              <label className="field">
-                Route evidence note
-                <textarea
-                  rows={2}
-                  value={routeEvidence}
-                  onChange={(e) => setRouteEvidence(e.target.value)}
-                />
-                <small>Also recorded as the note on incident resolutions.</small>
-              </label>
-            ) : (
-              <>
-                <Locked>
-                  Only approver <code>{approverName}</code> can change the
-                  route.
-                </Locked>
-                <details className="how">
-                  <summary>Details</summary>
-                  <p>
-                    Approver <code>{approverName}</code> approves, renews or
-                    suspends the route, records incident resolutions (recording
-                    does not reactivate the route) and can pause new app
-                    borrowing.
-                  </p>
-                </details>
-              </>
-            )}
-            <div className={cx("actions", !approver && "bare")}>
-              <button
-                className={cx("primary", loading("approve-route"), !approver && "sr-only")}
-                disabled={!can || !approver || !session}
-                title={reason(approver && !session && "Sign in to the private workflow first")}
-                onClick={() =>
-                  run(async () => {
-                    await api("/routes", {
-                      state: "EVIDENCE_PENDING",
-                      evidence: routeEvidence,
-                    });
-                    const activation = await api("/routes/activation", {});
-                    return send("approve_route", {
-                      expires_at: BigInt(activation.expires_at),
-                      evidence_hash: Uint8Array.from(
-                        activation.evidence_hash
-                          .match(/../g)
-                          .map((x: string) => parseInt(x, 16)),
-                      ),
-                    });
-                  }, "approve-route")
-                }
-              >
-                Approve or renew<span className="sr-only"> testnet route</span>
-              </button>
-              <button
-                className={cx("destructive", loading("suspend"), !approver && "sr-only")}
-                disabled={!can || !approver}
-                onClick={() =>
-                  run(
-                    () =>
-                      send("suspend_route", {
-                        actor: wallet,
-                        reason_ref: S.hash(
-                          new TextEncoder().encode("Manual route suspension"),
-                        ),
-                      }),
-                    "suspend",
-                  )
-                }
-              >
-                Suspend route
-              </button>
-            </div>
-          </div>
-          <h3 className="list-title">
-            Issuer incidents
-          </h3>
-          {!incidents.length && (
-            <p className="empty">
-              {session
-                ? "No issuer freeze or clawback observed."
-                : "Sign in to the private workflow to see incident records."}
-            </p>
-          )}
-          {incidents.map((i) => (
-            <article key={i.id} className={cx("incident", i.status !== "RESOLVED" && "open")}>
-              <header>
-                <strong>{kindLabel(i.kind)}</strong>
-                <span className={cx("badge", i.status === "RESOLVED" ? "ok" : "bad")}>
-                  {i.status === "RESOLVED" ? "Resolved" : i.status === "OPEN" ? "Open" : i.status}
-                </span>
-                {i.openedAt && <small>Observed {utc(i.openedAt)}</small>}
-                {i.ledger && (
-                  <small>
-                    Ledger {Number(i.ledger).toLocaleString("en-US")}
-                  </small>
-                )}
-                {i.amount && (
-                  <small>
-                    {units(i.amount)} SIMRWA
-                  </small>
-                )}
-              </header>
-              <p>
-                Pool loss attribution: <b>{i.lossAttribution}</b>.{" "}
-                <span className="sub">
-                  Recording an incident does not forgive debt or repair Blend
-                  accounting.
-                </span>
-              </p>
-              <div className={cx("actions", !approver && !i.hash && "bare")}>
-                {i.status !== "RESOLVED" && (
+                <p className="note setup-line">
                   <button
-                    className={cx(loading(`resolve:${i.id}`), !approver && "sr-only")}
-                    disabled={!can || !approver || !session}
+                    className={cx("text", "setup", loading("trust"), !business && "sr-only")}
+                    disabled={!can || !business}
+                    onClick={() =>
+                      run(async () => {
+                        if (m)
+                          record(
+                            await trustSyntheticAssets(m, wallet, (h) =>
+                              record({ hash: h, stage: "pending" }),
+                            ),
+                          );
+                      }, "trust")
+                    }
+                  >
+                    Add synthetic test asset trustlines
+                  </button>
+                </p>
+              </div>
+              <div className="panel">
+                <div className="panel-head">
+                  <h3>Debt</h3>
+                  <label className="field inline">
+                    Debt asset
+                    <select
+                      id="debt-asset"
+                      aria-label="Debt asset"
+                      value={debt}
+                      onChange={(e) => setDebt(e.target.value)}
+                    >
+                      <option value="usd">SIMUSDC</option>
+                      <option value="usdt">SIMUSDT0</option>
+                    </select>
+                  </label>
+                </div>
+                <p className="fig">
+                  <span className="fig-label">Accrued debt</span>
+                  <Amount value={row(debt)?.debt} unit={code(debt)} />
+                </p>
+                <dl className="kv">
+                  <dt>Repayment debit limit</dt>
+                  <dd>
+                    <span className="amt" title={value || undefined}>
+                      {(() => {
+                        // Display only: the typed limit, grouped to 2 dp when it parses.
+                        try {
+                          return fixed(amount(value));
+                        } catch {
+                          return value || "—";
+                        }
+                      })()}
+                      <small>{code(debt)}</small>
+                    </span>
+                  </dd>
+                  <dt>Indicative available credit</dt>
+                  <dd>
+                    <Amount
+                      value={row(debt)?.indicativeAvailable ?? undefined}
+                      unit={code(debt)}
+                    />
+                  </dd>
+                </dl>
+                <div className={cx("actions", !business && "bare")}>
+                  <button
+                    className={cx("primary", loading("repay"), !business && "sr-only")}
+                    disabled={!can || !business}
                     onClick={() =>
                       run(
                         () =>
-                          api("/incidents/resolve", {
-                            id: i.id,
-                            note: routeEvidence,
+                          send("repay", {
+                            asset: m!.contracts[debt],
+                            max_amount: amount(value),
+                            close: true,
                           }),
-                        `resolve:${i.id}`,
+                        "repay",
                       )
                     }
                   >
-                    Record incident resolution
-                    <span className="sr-only"> (does not reactivate)</span>
+                    Repay accrued debt
+                    <span className="sr-only"> (amount is debit limit)</span>
                   </button>
-                )}
-                {i.status !== "RESOLVED" && approver && (
-                  <small>Does not reactivate the route.</small>
-                )}
-                {i.hash && (
-                  <a
-                    className="txlink"
-                    href={`${explorer}/tx/${i.hash}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Issuer transaction ↗
-                  </a>
-                )}
+                </div>
               </div>
-              <details>
-                <summary>Incident record and snapshots</summary>
-                <pre>{pretty(i)}</pre>
-              </details>
-            </article>
-          ))}
-        </Section>
+            </div>
+            <div className="table-wrap">
+              <table className="assets">
+                <caption>Assets in this deployment</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Asset</th>
+                    <th scope="col" className="num">Business wallet</th>
+                    <th scope="col" className="num">Committed collateral</th>
+                    <th scope="col" className="num">Accrued debt</th>
+                    <th scope="col" className="num">Pool cash</th>
+                    <th scope="col" className="num">Borrow APR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {["collateral", "usd", "usdt"].map((k) => {
+                    const r = row(k);
+                    const [name, note] = (m?.assets[k]?.label ?? k).split(" — ");
+                    return (
+                      <tr key={k}>
+                        <th scope="row">
+                          <b>{name}</b>
+                          {note && <small>{note}</small>}
+                        </th>
+                        <td className="num">
+                          <Amount value={r?.wallet} />
+                        </td>
+                        <td className="num">
+                          <Amount value={r?.col} />
+                        </td>
+                        <td className="num">
+                          <Amount value={r?.debt} />
+                        </td>
+                        <td className="num">
+                          <Amount value={r?.cash} />
+                        </td>
+                        <td className="num">
+                          <span className="amt" title={r ? rate(r.apr) : "Unavailable"}>
+                            {r ? ratePct(r.apr) : "—"}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <details className="how">
+              <summary>How these estimates work</summary>
+              <p>Blend health-checks every withdrawal.</p>
+              <p>
+                The debt asset applies to repayment and to newly prepared
+                supplier payments. Interest accrues on Blend.
+              </p>
+              <p>
+                Health factor: Blend may auction the position below 1.00; the
+                band from 1.00 to 1.20 marks the approach to liquidation.
+              </p>
+              <p>
+                Blend handles interest, custody health checks and external
+                liquidation; our application pause does not stop auctions. Credit
+                estimates include pool cash, utilization limits and risk factors;
+                rounding, auctions, minimum collateral and execution-time changes
+                can reduce the executable amount. Simulation is authoritative.
+                Committed collateral is encumbered and cannot be counted toward
+                another pool or pledge. Withdrawable collateral includes the pool’s
+                minimum effective collateral and health margin, pool cash and
+                integer rounding. It is an estimate; simulate the exact requested
+                withdrawal.
+              </p>
+            </details>
+          </Section>
 
-        <Section
-          id="monitoring"
-          title="Monitoring"
-        >
-          <dl className="facts ops">
-            <dt>Auction</dt>
-            <dd>
-              {view?.auction ? (
-                <b className="bad">Active on Blend</b>
-              ) : view?.auctionError ? (
-                <>
-                  Read unavailable
-                  <span className="sub"> · {view.auctionError}</span>
-                </>
-              ) : view ? (
-                "None"
-              ) : (
-                "Unavailable"
-              )}
-            </dd>
-            {redstone && <dt>Reference prices</dt>}
-            {redstone && (
-              <dd>
-              {(
-                  <div aria-label="RedStone reference prices" className="prices">
-                    <dl>
+          <Section id="route" className="block t2" title="Route and incidents">
+            <div className="split">
+              <div className="split-main">
+                <dl className="facts ops">
+                  <dt>Route admission</dt>
+                  <dd>
+                    <b className={cx(admissionTone === "bad" && "bad")} title={admissionState}>
                       {(
-                        [
-                          ["collateral", "USTRY"],
-                          ["usd", "USDC"],
-                          ["usdt", "USDT0"],
-                        ] as const
-                      ).map(([key, symbol]) => {
-                        const row = view?.rows.find((r: any) => r.key === key);
-                        return (
-                          <div key={key}>
-                            <dt>
-                              {symbol}
-                              <span className="sr-only">:</span>
-                            </dt>{" "}
-                            <dd>
-                              {row?.price
-                                ? `$${(Number(row.price.price) / 10 ** Number(view.oracleDecimals)).toFixed(7)}`
+                        {
+                          APPROVED_TESTNET: "Approved for testnet",
+                          EXPIRED: "Expired",
+                          "SUSPENDED / NOT APPROVED": "Suspended",
+                        } as Record<string, string>
+                      )[admissionState] ?? "Unavailable"}
+                    </b>
+                    {admission && BigInt(admission.expires_at) > 0n && (
+                      <span className="sub">
+                        {" "}
+                        · {admission.active ? "expires" : "last expiry"}{" "}
+                        {utc(Number(admission.expires_at) * 1000)} (
+                        {until(admission.expires_at, now)})
+                      </span>
+                    )}
+                  </dd>
+                  <dt>Token agent</dt>
+                  <dd>
+                    <code>{short(m?.agent ?? "")}</code>
+                    <span className="sub"> · native token-admin powers</span>
+                  </dd>
+                  <dt>Issuer custody</dt>
+                  <dd>
+                    {view && view.custodyAuthorization.every(Boolean) ? (
+                      <b>Authorized ×3</b>
+                    ) : (
+                      <span className="inline-list">
+                        {custody.map((name, i) => (
+                          <span key={name}>
+                            {name}:{" "}
+                            <b className={cx(view && !view.custodyAuthorization[i] && "bad")}>
+                              {view
+                                ? view.custodyAuthorization[i]
+                                  ? "authorized"
+                                  : "revoked"
                                 : "Unavailable"}
-                            </dd>
-                          </div>
-                        );
-                      })}
-                    </dl>
-                    <p className="relay">
-                      <strong>RedStone reference prices</strong> · Relay
-                      observation:{" "}
-                      {view?.rows[0]?.price
-                        ? new Date(
-                            Number(view.rows[0].price.timestamp) * 1000,
-                          ).toISOString()
-                        : "Unavailable"}
-                      .
+                            </b>
+                          </span>
+                        ))}
+                      </span>
+                    )}
+                    {view && view.custodyAuthorization.every(Boolean) && (
+                      <span className="sub"> · {custody.join(", ").toLowerCase()}</span>
+                    )}
+                  </dd>
+                </dl>
+                <details className="how">
+                  <summary>Details</summary>
+                  <p>
+                    Expiring route admission gates supply, approval and payment
+                    onchain. Technical testnet admission:{" "}
+                    {(
+                      {
+                        APPROVED_TESTNET: "approved for testnet",
+                        EXPIRED: "expired",
+                        "SUSPENDED / NOT APPROVED": "suspended or not approved",
+                      } as Record<string, string>
+                    )[admissionState] ?? "unavailable"}
+                    . This is not legal or institutional approval.
+                  </p>
+                  <p>
+                    Authorized token agent <code>{short(m?.agent ?? "")}</code>.
+                    Original issuer remains part of the asset identity. The agent has
+                    native token-admin powers.
+                  </p>
+                  <p>
+                    Current issuer custody permissions. Revoked custody blocks new app
+                    borrowing; business receipt revocation blocks withdrawals. The
+                    pinned release accepts prices up to 24 hours old.
+                  </p>
+                </details>
+                <h3 className="list-title">Issuer incidents</h3>
+                {!incidents.length && (
+                  <p className="empty">
+                    {session
+                      ? "No issuer freeze or clawback observed."
+                      : "Sign in to the private workflow to see incident records."}
+                  </p>
+                )}
+                {incidents.map((i) => (
+                  <article key={i.id} className={cx("incident", i.status !== "RESOLVED" && "open")}>
+                    <header>
+                      <strong>{kindLabel(i.kind)}</strong>
+                      <span className={cx("badge", i.status === "RESOLVED" ? "ok" : "bad")}>
+                        {i.status === "RESOLVED" ? "Resolved" : i.status === "OPEN" ? "Open" : i.status}
+                      </span>
+                      {i.openedAt && <small>Observed {utc(i.openedAt)}</small>}
+                      {i.ledger && (
+                        <small>
+                          Ledger {Number(i.ledger).toLocaleString("en-US")}
+                        </small>
+                      )}
+                      {i.amount && (
+                        <small>
+                          {units(i.amount)} SIMRWA
+                        </small>
+                      )}
+                    </header>
+                    <p>
+                      Pool loss attribution: <b>{i.lossAttribution}</b>.{" "}
+                      <span className="sub">
+                        Recording an incident does not forgive debt or repair Blend
+                        accounting.
+                      </span>
                     </p>
-                  </div>
+                    <div className={cx("actions", !approver && !i.hash && "bare")}>
+                      {i.status !== "RESOLVED" && (
+                        <button
+                          className={cx(loading(`resolve:${i.id}`), !approver && "sr-only")}
+                          disabled={!can || !approver || !session}
+                          onClick={() =>
+                            run(
+                              () =>
+                                api("/incidents/resolve", {
+                                  id: i.id,
+                                  note: routeEvidence,
+                                }),
+                              `resolve:${i.id}`,
+                            )
+                          }
+                        >
+                          Record incident resolution
+                          <span className="sr-only"> (does not reactivate)</span>
+                        </button>
+                      )}
+                      {i.status !== "RESOLVED" && approver && (
+                        <small>Does not reactivate the route.</small>
+                      )}
+                      {i.hash && (
+                        <a
+                          className="txlink"
+                          href={`${explorer}/tx/${i.hash}`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Issuer transaction <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
+                    </div>
+                    <details>
+                      <summary>Incident record and snapshots</summary>
+                      <pre>{pretty(i)}</pre>
+                    </details>
+                  </article>
+                ))}
+              </div>
+              <div className="panel controls">
+                <div className="panel-head">
+                  <h3>Approver controls</h3>
+                </div>
+                {approver ? (
+                  <label className="field">
+                    Route evidence note
+                    <textarea
+                      rows={2}
+                      value={routeEvidence}
+                      onChange={(e) => setRouteEvidence(e.target.value)}
+                    />
+                    <small>Also recorded as the note on incident resolutions.</small>
+                  </label>
+                ) : (
+                  <>
+                    <Locked>
+                      Only approver <code>{approverName}</code> can change the
+                      route.
+                    </Locked>
+                    <details className="how">
+                      <summary>Details</summary>
+                      <p>
+                        Approver <code>{approverName}</code> approves, renews or
+                        suspends the route, records incident resolutions (recording
+                        does not reactivate the route) and can pause new app
+                        borrowing.
+                      </p>
+                    </details>
+                  </>
                 )}
-              </dd>
-            )}
-            <dt>Unattended monitoring</dt>
-            <dd>
-              <b>
-                {connector?.monitor?.available
-                  ? "Available"
-                  : "Unavailable / not yet run"}
-              </b>
-              <span className="sub">
-                {" "}
-                · last success{" "}
-                {connector?.monitor?.lastSuccess
-                  ? Number.isNaN(Date.parse(connector.monitor.lastSuccess))
-                    ? String(connector.monitor.lastSuccess)
-                    : utc(connector.monitor.lastSuccess)
-                  : "not yet run"}{" "}
-                · open incidents {connector?.monitor?.openIncidents ?? "unknown"}
-              </span>
-            </dd>
-            <dt>Backend monitoring</dt>
-            <dd>
-              <b>{monitor?.available ? "Available" : "Unavailable"}</b>
-              {monitor?.lastSuccess &&
-                monitor.lastSuccess !== connector?.monitor?.lastSuccess && (
-                  <span className="sub"> · last success {monitor.lastSuccess}</span>
+                <div className={cx("actions", !approver && "bare")}>
+                  <button
+                    className={cx("primary", loading("approve-route"), !approver && "sr-only")}
+                    disabled={!can || !approver || !session}
+                    title={reason(approver && !session && "Sign in to the private workflow first")}
+                    onClick={() =>
+                      run(async () => {
+                        await api("/routes", {
+                          state: "EVIDENCE_PENDING",
+                          evidence: routeEvidence,
+                        });
+                        const activation = await api("/routes/activation", {});
+                        return send("approve_route", {
+                          expires_at: BigInt(activation.expires_at),
+                          evidence_hash: Uint8Array.from(
+                            activation.evidence_hash
+                              .match(/../g)
+                              .map((x: string) => parseInt(x, 16)),
+                          ),
+                        });
+                      }, "approve-route")
+                    }
+                  >
+                    Approve or renew<span className="sr-only"> testnet route</span>
+                  </button>
+                  <button
+                    className={cx("destructive", loading("suspend"), !approver && "sr-only")}
+                    disabled={!can || !approver}
+                    onClick={() =>
+                      run(
+                        () =>
+                          send("suspend_route", {
+                            actor: wallet,
+                            reason_ref: S.hash(
+                              new TextEncoder().encode("Manual route suspension"),
+                            ),
+                          }),
+                        "suspend",
+                      )
+                    }
+                  >
+                    Suspend route
+                  </button>
+                </div>
+              </div>
+            </div>
+          </Section>
+
+          <div className="pair">
+            <Section id="monitoring" className="block t2" title="Monitoring">
+              <dl className="facts ops">
+                <dt>Auction</dt>
+                <dd>
+                  {view?.auction ? (
+                    <b className="bad">Active on Blend</b>
+                  ) : view?.auctionError ? (
+                    <>
+                      Read unavailable
+                      <span className="sub"> · {view.auctionError}</span>
+                    </>
+                  ) : view ? (
+                    "None"
+                  ) : (
+                    "Unavailable"
+                  )}
+                </dd>
+                {redstone && <dt>Reference prices</dt>}
+                {redstone && (
+                  <dd>
+                    <div aria-label="RedStone reference prices" className="prices">
+                      <dl>
+                        {(
+                          [
+                            ["collateral", "USTRY"],
+                            ["usd", "USDC"],
+                            ["usdt", "USDT0"],
+                          ] as const
+                        ).map(([key, symbol]) => {
+                          const row = view?.rows.find((r: any) => r.key === key);
+                          return (
+                            <div key={key}>
+                              <dt>
+                                {symbol}
+                                <span className="sr-only">:</span>
+                              </dt>{" "}
+                              <dd>
+                                {row?.price
+                                  ? `$${(Number(row.price.price) / 10 ** Number(view.oracleDecimals)).toFixed(7)}`
+                                  : "Unavailable"}
+                              </dd>
+                            </div>
+                          );
+                        })}
+                      </dl>
+                      <p className="relay">
+                        <strong>RedStone reference prices</strong> · Relay
+                        observation:{" "}
+                        <span className="ts">
+                          {view?.rows[0]?.price
+                            ? new Date(
+                                Number(view.rows[0].price.timestamp) * 1000,
+                              ).toISOString()
+                            : "Unavailable"}
+                          .
+                        </span>
+                      </p>
+                    </div>
+                  </dd>
                 )}
-            </dd>
-          </dl>
-          {connector?.maintenanceFailure && (
-            <p role="note" className="warnline">
-              Last monitoring failure: {connector.maintenanceFailure.at} —{" "}
-              {connector.maintenanceFailure.error}
-            </p>
-          )}
-          <div className="actions">
-            <button
-              className={loading("tick")}
-              disabled={!can}
-              onClick={() =>
-                run(async () => {
-                  const response = await fetch(
-                    "/api/treasury/maintenance/tick",
-                    {
-                      method: "POST",
-                    },
-                  );
-                  const result = await response.json();
-                  if (!response.ok || result.status === "unavailable")
-                    throw Error(result.error ?? "Monitoring unavailable");
-                  return result;
-                }, "tick")
-              }
-            >
-              Observe and maintain<span className="sr-only"> demo now</span>
-            </button>
-            <button
-              className={cx("destructive", loading("pause"), !approver && "sr-only")}
-              disabled={!can || !approver}
-              onClick={() =>
-                run(
-                  () => send("set_paused", { paused: !view?.config.paused }),
-                  "pause",
-                )
-              }
-            >
-              Toggle application borrowing pause
-            </button>
+                <dt>Unattended monitoring</dt>
+                <dd>
+                  <b>
+                    {connector?.monitor?.available
+                      ? "Available"
+                      : "Unavailable / not yet run"}
+                  </b>
+                  <span className="sub">
+                    {" "}
+                    · last success{" "}
+                    {connector?.monitor?.lastSuccess
+                      ? Number.isNaN(Date.parse(connector.monitor.lastSuccess))
+                        ? String(connector.monitor.lastSuccess)
+                        : utc(connector.monitor.lastSuccess)
+                      : "not yet run"}{" "}
+                    · open incidents {connector?.monitor?.openIncidents ?? "unknown"}
+                  </span>
+                </dd>
+                <dt>Backend monitoring</dt>
+                <dd>
+                  <b>{monitor?.available ? "Available" : "Unavailable"}</b>
+                  {monitor?.lastSuccess &&
+                    monitor.lastSuccess !== connector?.monitor?.lastSuccess && (
+                      <span className="sub"> · last success {monitor.lastSuccess}</span>
+                    )}
+                </dd>
+              </dl>
+              {connector?.maintenanceFailure && (
+                <p role="note" className="warnline">
+                  Last monitoring failure: {connector.maintenanceFailure.at} —{" "}
+                  {connector.maintenanceFailure.error}
+                </p>
+              )}
+              <div className="actions">
+                <button
+                  className={loading("tick")}
+                  disabled={!can}
+                  onClick={() =>
+                    run(async () => {
+                      const response = await fetch(
+                        "/api/treasury/maintenance/tick",
+                        {
+                          method: "POST",
+                        },
+                      );
+                      const result = await response.json();
+                      if (!response.ok || result.status === "unavailable")
+                        throw Error(result.error ?? "Monitoring unavailable");
+                      return result;
+                    }, "tick")
+                  }
+                >
+                  Observe and maintain<span className="sr-only"> demo now</span>
+                </button>
+                <button
+                  className={cx("destructive", loading("pause"), !approver && "sr-only")}
+                  disabled={!can || !approver}
+                  onClick={() =>
+                    run(
+                      () => send("set_paused", { paused: !view?.config.paused }),
+                      "pause",
+                    )
+                  }
+                >
+                  Toggle application borrowing pause
+                </button>
+              </div>
+              <details className="how">
+                <summary>Details</summary>
+                <p>
+                  Auctions are externally created and filled on Blend. This
+                  controller cannot restrict pool-wide liquidators or override an
+                  auction. A liquidator may acquire pool positions before any
+                  withdrawal; issuer permission requirements remain an admission
+                  blocker.
+                </p>
+                {view?.auction && <pre aria-label="Auction record">{pretty(view.auction)}</pre>}
+                <pre aria-label="Pool reserve factors, indices and oracle observations">
+                  {view ? pretty(view) : "Unavailable"}
+                </pre>
+              </details>
+            </Section>
+            <section className="unit block t2" aria-labelledby="deployment-title">
+              <header className="block-head">
+                <h2 id="deployment-title">Deployment</h2>
+              </header>
+              <dl className="deploy">
+                {(
+                  [
+                    ["Pool", m?.contracts.pool, "contract"],
+                    ["Controller", m?.contracts.controller, "contract"],
+                    ["Business", m?.business, "account"],
+                    ["Approver", m?.approver, "account"],
+                    ["Token agent", m?.agent, "account"],
+                  ] as const
+                ).map(([label, id, kind]) => (
+                  <React.Fragment key={label}>
+                    <dt>{label}</dt>
+                    <dd>
+                      {id ? (
+                        <a
+                          className="address"
+                          href={`${explorer}/${kind}/${id}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          title={id}
+                        >
+                          {short(id)} <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        "—"
+                      )}
+                    </dd>
+                  </React.Fragment>
+                ))}
+              </dl>
+              <p className="note">
+                Actors are fixed at deployment. A connected arbitrary wallet
+                cannot impersonate the business or approver.
+              </p>
+            </section>
           </div>
-          <details className="how">
-            <summary>Details</summary>
-            <p>
-              Auctions are externally created and filled on Blend. This
-              controller cannot restrict pool-wide liquidators or override an
-              auction. A liquidator may acquire pool positions before any
-              withdrawal; issuer permission requirements remain an admission
-              blocker.
-            </p>
-            {view?.auction && <pre aria-label="Auction record">{pretty(view.auction)}</pre>}
-            <pre aria-label="Pool reserve factors, indices and oracle observations">
-              {view ? pretty(view) : "Unavailable"}
-            </pre>
-          </details>
-        </Section>
+        </div>
       </main>
       <footer className="foot">
         <div className="wrap foot-in">
-          <section aria-labelledby="deployment-title">
-            <h2 id="deployment-title">Deployment</h2>
-            <dl className="deploy">
-              {(
-                [
-                  ["Pool", m?.contracts.pool, "contract"],
-                  ["Controller", m?.contracts.controller, "contract"],
-                  ["Business", m?.business, "account"],
-                  ["Approver", m?.approver, "account"],
-                  ["Token agent", m?.agent, "account"],
-                ] as const
-              ).map(([label, id, kind]) => (
-                <React.Fragment key={label}>
-                  <dt>{label}</dt>
-                  <dd>
-                    {id ? (
-                      <a
-                        className="address"
-                        href={`${explorer}/${kind}/${id}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        title={id}
-                      >
-                        {short(id)} ↗
-                      </a>
-                    ) : (
-                      "—"
-                    )}
-                  </dd>
-                </React.Fragment>
-              ))}
-            </dl>
-            <p className="note">
-              Actors are fixed at deployment. A connected arbitrary wallet
-              cannot impersonate the business or approver.
-            </p>
-          </section>
-          <div className="foot-notes">
-            <p>
-              {view
-                ? `Testnet synced · ledger ${Number(view.ledger).toLocaleString("en-US")} · refreshes every 15 s`
-                : lastSuccess
-                  ? "Testnet reads failing"
-                  : "Connecting to testnet"}
-            </p>
-            <p>
-              <a href="/submission.html">
-                Architecture, walkthrough and evidence →
-              </a>
-            </p>
-            <p>
-              Stellar testnet prototype. Synthetic tokens
-              {redstone ? "" : ", prices"}, backstop and liquidity; no production
-              readiness is claimed.
-            </p>
-          </div>
+          <p>
+            {view
+              ? `Testnet synced · ledger ${Number(view.ledger).toLocaleString("en-US")} · refreshes every 15 s`
+              : lastSuccess
+                ? "Testnet reads failing"
+                : "Connecting to testnet"}
+          </p>
+          <p>
+            Stellar testnet prototype. Synthetic tokens
+            {redstone ? "" : ", prices"}, backstop and liquidity; no production
+            readiness is claimed.
+          </p>
+          <p>
+            <a href="/submission.html">
+              Architecture, walkthrough and evidence →
+            </a>
+          </p>
         </div>
       </footer>
     </div>
