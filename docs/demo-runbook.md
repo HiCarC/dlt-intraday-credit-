@@ -43,6 +43,15 @@ A 3-minute recording of the treasury flow with three real Freighter accounts on 
 
 `demo:liquidate` marks SIMRWA down until the health factor is about 0.95 (`DEMO_TARGET_HEALTH`). It opens a standard Blend liquidation auction, then waits until the auction pays a fair price (usually 10–16 minutes; cut this in editing) and fills it with the team liquidator. `DEMO_FILL=now` fills immediately, but the liquidator then overpays heavily, which looks odd on camera. Until prices are restored, the Monitoring panel still labels the marked-down price as a RedStone reference price, so narrate it as a simulated stress markdown. The script writes `evidence/demo-liquidation.json`; afterwards, `pnpm demo:refresh` restores market prices.
 
+Before the markdown, the script saves the original quotes and timestamp under `.treasury-data/demo-price-recovery-<oracle>.json`.
+If liquidation fails, the script restores these quotes without a RedStone source request.
+If restoration also fails, the script reports both errors and keeps the recovery file.
+
+When testnet RPC is available, run `pnpm demo:restore` to retry restoration.
+This command retains the original observation timestamp; old quotes can remain stale.
+A confirmed `pnpm demo:refresh` publishes current market quotes and removes pending recovery data.
+After an interrupted run, restore prices before another liquidation.
+
 Optional, if time allows: as Business, repay the remaining debt and withdraw the remaining collateral.
 
 ## Shown in the deck, not the video

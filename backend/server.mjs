@@ -7,7 +7,7 @@ import { maintenance } from '../hosting/lib/maintenance.mjs';
 import { Store } from '../hosting/lib/store.mjs';
 const m = JSON.parse(
   readFileSync(
-    process.env.TREASURY_MANIFEST ?? "deployments/blend-product-testnet.json",
+    process.env.TREASURY_MANIFEST ?? "frontend/public/deployment.json",
     "utf8",
   ),
 );

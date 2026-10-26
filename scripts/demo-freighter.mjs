@@ -1,10 +1,14 @@
 // Recorded-demo fixture: business, approver and supplier are Freighter accounts.
 // Only public addresses are used; no extension key is read. Testnet only.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
 import { redstonePrices } from "../hosting/lib/redstone.mjs";
 import { derivePosition } from "../lib/blend-view.mjs";
+import {
+  withPriceRecovery,
+  restorePriceRecovery,
+} from "../lib/demo-price-recovery.mjs";
 import {
   S,
   server,
@@ -47,6 +51,8 @@ const trusts = (state, asset) =>
     (b) => b.asset_code === asset.code && b.asset_issuer === asset.issuer,
   );
 let m = existsSync(PATH) ? JSON.parse(readFileSync(PATH, "utf8")) : null;
+const recoveryPath = () =>
+  `.treasury-data/demo-price-recovery-${m.contracts.services}.json`;
 function publish() {
   save(PATH, m);
   // The UI and local API serve this manifest while recording the demo.
@@ -115,6 +121,7 @@ async function refresh() {
     { prices: quotes.prices, timestamp: quotes.timestamp },
     "blendFixture",
   );
+  rmSync(recoveryPath(), { force: true });
 }
 
 async function fund() {
@@ -206,19 +213,51 @@ function describe({ rows, positions, view: v }) {
   };
 }
 
-async function setPrices(rows, collateralPrice) {
-  const prices = new Map(
-    rows
-      .map((r) => [r.id, r.key === "collateral" ? collateralPrice : r.price.price])
+function priceSnapshot(rows) {
+  return {
+    networkPassphrase: m.networkPassphrase,
+    oracle: m.contracts.services,
+    timestamp: String(
+      rows.reduce(
+        (oldest, r) =>
+          r.price.timestamp < oldest ? r.price.timestamp : oldest,
+        rows[0].price.timestamp,
+      ),
+    ),
+    prices: rows
+      .map((r) => [r.id, String(r.price.price)])
       .sort(([x], [y]) => Buffer.compare(a(x).toXDR(), a(y).toXDR())),
-  );
+  };
+}
+
+async function publishSnapshot(snapshot) {
+  if (
+    snapshot.networkPassphrase !== m.networkPassphrase ||
+    snapshot.oracle !== m.contracts.services
+  )
+    throw Error("Saved prices belong to another network or oracle");
   await call(
     keys.oraclePublisher,
     m.contracts.services,
     "set_prices",
-    { prices, timestamp: BigInt((await server.getLatestLedger()).closeTime) },
+    {
+      prices: new Map(
+        snapshot.prices.map(([id, price]) => [id, BigInt(price)]),
+      ),
+      timestamp: BigInt(snapshot.timestamp),
+    },
     "blendFixture",
   );
+}
+
+async function setPrices(rows, collateralPrice) {
+  const snapshot = priceSnapshot(rows);
+  snapshot.prices = snapshot.prices.map(([id, price]) => [
+    id,
+    id === m.contracts.collateral ? String(collateralPrice) : price,
+  ]);
+  snapshot.timestamp = String((await server.getLatestLedger()).closeTime);
+  await publishSnapshot(snapshot);
 }
 
 async function liquidate() {
@@ -231,8 +270,7 @@ async function liquidate() {
   const target = BigInt(Math.round(Number(process.env.DEMO_TARGET_HEALTH ?? 0.95) * 1e7));
   const old = before.rows[0].price.price,
     shocked = (old * target) / before.view.health;
-  let done = false;
-  try {
+  const run = async () => {
     await setPrices(before.rows, shocked);
     console.log(
       `Collateral price marked down ${(100 - Number((shocked * 10000n) / old) / 100).toFixed(1)}%`,
@@ -324,11 +362,8 @@ async function liquidate() {
       liquidator,
       receipts: evidence,
     });
-    done = true;
-  } finally {
-    // A failed run must not leave the shared pool price depressed.
-    if (!done) await refresh().catch(() => {});
-  }
+  };
+  await withPriceRecovery(recoveryPath(), priceSnapshot(before.rows), publishSnapshot, run);
 }
 
 async function status() {
@@ -360,7 +395,12 @@ else {
   if (!m) throw Error("Run demo:setup first");
   if (mode === "fund") await fund();
   else if (mode === "refresh") await refresh();
-  else if (mode === "liquidate") await liquidate();
+  else if (mode === "restore") {
+    await restorePriceRecovery(recoveryPath(), publishSnapshot);
+    console.log(
+      "Restored saved pre-markdown prices with their original timestamp.",
+    );
+  } else if (mode === "liquidate") await liquidate();
   else if (mode === "status") await status();
-  else throw Error("Use setup, fund, status, refresh or liquidate");
+  else throw Error("Use setup, fund, status, refresh, restore or liquidate");
 }
