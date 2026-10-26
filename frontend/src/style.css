@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Spectral+SC:wght@400;500;600&family=Spectral:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral+SC:wght@500;600&family=Spectral:wght@300;400;500;600&display=swap");
 /* Intaglio: a quiet private-bank ledger. The presented payment, drawn as a
    specimen cheque, is the one ornament on the page. Spacing runs on an 8px
    scale; hairlines are #C9CEC8 and only table tops and the masthead take ink. */
@@ -18,9 +18,11 @@
   --amber: #8a5a00;
   --radius: 4px;
   --mast: 64px;
+  --split: minmax(0, 7fr) minmax(0, 5fr);
+  --gutter: 40px;
   --serif: "Spectral", Georgia, "Times New Roman", serif;
   --sc: "Spectral SC", "Spectral", Georgia, serif;
-  --mono: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   color: var(--ink);
   background: var(--paper);
   font-family: var(--serif);
@@ -77,8 +79,9 @@ pre,
   font-family: var(--mono);
   letter-spacing: 0;
 }
+/* Mono is for addresses and hashes only, at about 12px. */
 code {
-  font-size: 0.92em;
+  font-size: 12.5px;
 }
 small {
   font-size: 13px;
@@ -341,7 +344,7 @@ button.icon {
   height: 6px;
 }
 .acct code {
-  font-size: 13px;
+  font-size: 12.5px;
 }
 .acct-sep {
   width: 1px;
@@ -480,7 +483,7 @@ details[open] > summary::after {
 }
 .txbar-text a {
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 12.5px;
 }
 .txbar .badge {
   text-transform: capitalize;
@@ -558,12 +561,16 @@ button.copy {
 }
 
 /* ---------- Tier 1: the desk ---------- */
+/* One 12-column grid for the whole page: every two-column section splits
+   7/5 with the same gutter, so every secondary column starts at the same x. */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  column-gap: 64px;
+  grid-template-columns: var(--split);
+  /* A taller position column grows the action row, never the cheque row. */
+  grid-template-rows: auto auto auto 1fr auto;
+  column-gap: var(--gutter);
   align-items: start;
-  padding-block: 40px 0;
+  padding-block: 32px 0;
 }
 .hero > .present {
   display: contents;
@@ -573,13 +580,12 @@ button.copy {
   grid-row: 1;
 }
 .hero h1 {
-  grid-column: 1;
+  grid-column: 1 / -1;
   grid-row: 2;
 }
 .hero .cheque {
   grid-column: 1;
   grid-row: 3;
-  align-self: stretch;
 }
 .hero .cq-act {
   grid-column: 1;
@@ -591,7 +597,7 @@ button.copy {
 }
 .statement {
   grid-column: 2;
-  grid-row: 3;
+  grid-row: 3 / span 2;
   align-self: stretch;
   display: flex;
   flex-direction: column;
@@ -624,18 +630,18 @@ h1 {
   font-size: 40px;
   line-height: 48px;
   letter-spacing: -0.012em;
-  margin: 4px 0 24px;
+  margin: 4px 0 20px;
   max-width: 21em;
 }
 
-/* The cheque: warm paper, square corners, a guilloche border band, the rosette
-   watermark, a stub with the specimen overprint, a boxed amount, an attestation
-   line and a machine line. Labels are all Spectral SC. */
+/* The cheque: engraved stationery. Warm paper, square corners, a guilloche
+   band, a faint rosette, a stub that carries the expiry, a boxed amount, one
+   attestation line and a quiet machine line. Three small-caps labels only:
+   Pay to, Drawn on, Approved. */
 .cheque {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 368px;
   background: var(--cheque);
   border: 12px solid transparent;
   border-image: url("./assets/guilloche.svg") 12 round;
@@ -643,94 +649,66 @@ h1 {
   outline: 1px solid var(--guilloche);
   box-shadow:
     0 1px 2px rgba(26, 31, 28, 0.06),
-    0 18px 32px -22px rgba(26, 31, 28, 0.38);
+    0 18px 32px -24px rgba(26, 31, 28, 0.32);
 }
 .cq-face {
   position: relative;
   flex: 1;
   display: grid;
-  grid-template-columns: 184px minmax(0, 1fr);
+  grid-template-columns: 160px minmax(0, 1fr);
   background: var(--cheque);
   border: 1px solid var(--guilloche);
 }
 .sc {
   font-family: var(--sc);
   font-weight: 500;
-  font-size: 14px;
-  line-height: 1.4;
-  letter-spacing: 0.04em;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.05em;
   color: var(--ink-2);
   white-space: nowrap;
 }
 .cq-stub {
   position: relative;
-  padding: 24px 16px 20px 44px;
+  padding: 20px 16px 16px 20px;
   border-right: 1px dashed var(--guilloche);
-}
-.void {
-  position: absolute;
-  left: 14px;
-  top: 0;
-  bottom: 0;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  text-align: center;
-  font-family: var(--sc);
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: lowercase;
-  color: var(--ox);
 }
 .cq-stub dl {
   display: grid;
-  gap: 16px;
+  gap: 20px;
+}
+.cq-stub dt {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink-2);
 }
 .cq-stub dd {
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 18px;
   color: var(--ink);
 }
 .cq-stub .countdown {
-  margin-top: 2px;
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 1.2;
+  margin: 2px 0 2px;
+  font: 600 20px/28px var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
   color: var(--ox);
 }
 .cq-stub .countdown.soon {
   color: var(--amber);
 }
-.cq-stub .cq-at,
-.cq-stub .cq-mono {
-  font-family: var(--mono);
-  font-size: 13px;
-}
-.cq-at {
+.cq-stub .cq-at {
   color: var(--ink-2);
+}
+.cq-specimen {
+  display: none;
 }
 .cq-body {
   position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 24px 32px 16px;
+  padding: 20px 28px 14px;
   overflow: hidden;
-}
-.cq-body::before {
-  content: "";
-  position: absolute;
-  right: 112px;
-  top: 50%;
-  width: 300px;
-  height: 300px;
-  transform: translateY(-50%);
-  background: url("./assets/rosette.svg") center / contain no-repeat;
-  pointer-events: none;
-}
-.cq-body > * {
-  position: relative;
 }
 .cq-top {
   display: flex;
@@ -741,60 +719,66 @@ h1 {
 .issuer {
   font-weight: 600;
   font-size: 17px;
-  line-height: 1.3;
+  line-height: 22px;
 }
-.issuer .sc {
+.issuer span {
   display: block;
   margin-top: 2px;
-  font-size: 12.5px;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-2);
 }
 .cq-no {
+  font-size: 13px;
+  color: var(--ink-2);
   white-space: nowrap;
 }
 .cq-no code {
-  font-size: 15px;
-  font-weight: 700;
+  margin-left: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
 }
 .cq-payee {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 32px;
-  row-gap: 2px;
-  margin-top: auto;
-  padding-top: 24px;
+  column-gap: 24px;
+  margin-top: 20px;
 }
-.cq-payee > .sc:first-child {
+.cq-payee > .sc {
   grid-column: 1;
   grid-row: 1;
-}
-.cq-cap {
-  grid-column: 1;
-  grid-row: 3;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px;
-  font-size: 12.5px;
-}
-.cq-cap .check {
-  width: 12px;
-  height: 12px;
-  color: var(--green-deep);
 }
 .cq-line {
   grid-column: 1;
   grid-row: 2;
   min-width: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: 0 4px 4px;
+  padding: 2px 2px 5px;
   border-bottom: 1px solid var(--ink);
   white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 .cq-line code {
-  font-size: 19px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.cq-ok {
+  grid-column: 1;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-2);
+}
+.cq-ok .check {
+  width: 12px;
+  height: 12px;
+  color: var(--green);
 }
 .ph {
   color: var(--ink-3);
@@ -806,183 +790,181 @@ h1 {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  padding: 8px 16px;
+  padding: 2px 16px 4px;
   white-space: nowrap;
   background: var(--cheque);
   border: 1px solid var(--ink);
-  box-shadow:
-    inset 0 0 0 3px var(--cheque),
-    inset 0 0 0 4px rgba(26, 31, 28, 0.28);
 }
 .cq-amount b {
-  font-family: var(--mono);
-  font-weight: 700;
-  font-size: 32px;
-  line-height: 40px;
-  letter-spacing: -0.02em;
+  font: 600 32px/40px var(--serif);
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 .cq-amount small {
-  font-family: var(--mono);
   font-size: 12px;
+  letter-spacing: 0.02em;
   color: var(--ink-2);
+}
+/* The clear band: no text ever sits here, so overprints can't collide. */
+.cq-clear {
+  position: relative;
+  flex: 1;
+  min-height: 76px;
+  display: grid;
+  align-items: center;
+}
+.cq-clear::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 280px;
+  height: 280px;
+  transform: translate(-50%, -50%);
+  background: url("./assets/rosette.svg") center / contain no-repeat;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.cq-body > *,
+.cq-clear > * {
+  position: relative;
 }
 .cq-foot {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 248px);
+  gap: 24px;
   align-items: end;
-  margin-top: auto;
-  padding-top: 32px;
 }
 .cq-drawn {
   display: grid;
-  gap: 2px;
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 19px;
   color: var(--ink-2);
 }
+.cq-drawn .sc {
+  margin-bottom: 2px;
+}
 .cq-drawn code {
+  font-size: 12px;
   color: var(--ink);
 }
 .attest-line {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
-  padding: 0 4px 6px;
+  min-height: 32px;
+  padding: 0 2px 4px;
   border-bottom: 1px solid var(--ink);
   color: var(--green-deep);
 }
 .attest-line .sc {
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: inherit;
 }
 .attest-line .check {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 .attest.open .attest-line {
-  border-bottom: 1.5px dotted var(--ink-2);
+  border-bottom: 1px dotted var(--ink-2);
 }
 .attest-cap {
-  margin-top: 6px;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--ink-2);
   white-space: nowrap;
 }
-.attest-cap .sc {
-  font-size: 12px;
-}
 .attest-cap code {
-  font-size: 12.5px;
+  font-size: 11.5px;
   color: var(--ink);
 }
 .micr {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  margin-top: 16px;
-  font-family: var(--mono);
-  font-size: 13.5px;
-  letter-spacing: 0.12em;
-  color: var(--ink-2);
+  margin-top: 14px;
+  font: 400 11px/16px var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
   white-space: nowrap;
   overflow: hidden;
 }
 .micr i {
   font-style: normal;
   letter-spacing: 0;
-  color: var(--ink-3);
 }
 .cheque.sample .cq-amount b,
 .cheque.sample .cq-line code,
 .cheque.blank .cq-amount b {
   color: var(--ink-2);
 }
-/* Overprints: a rubber stamp for blocked or revoked payments; a large
-   outlined SPECIMEN across the example shown before sign-in. */
+/* Overprints. A rubber stamp for blocked or revoked payments, set right in
+   the clear band above the signature line; one outlined SPECIMEN across the
+   rosette on the example shown before sign-in. */
 .stamp {
-  position: absolute;
-  inset: 48px 0 0 184px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
+  justify-self: end;
   pointer-events: none;
 }
 .stamp span {
   display: block;
   transform: rotate(-6deg);
-  padding: 4px 20px 6px;
-  border: 2px solid currentColor;
+  padding: 1px 12px 3px;
+  border: 1.5px solid currentColor;
   outline: 1px solid currentColor;
-  outline-offset: 3px;
+  outline-offset: 2px;
   font-family: var(--sc);
   font-weight: 600;
-  font-size: 26px;
+  font-size: 15px;
   line-height: 1.3;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: lowercase;
   white-space: nowrap;
-  color: rgba(140, 47, 42, 0.86);
+  color: rgba(140, 47, 42, 0.82);
   mix-blend-mode: multiply;
 }
-.stamp.specimen span {
-  transform: rotate(-12deg);
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: none;
-  font-size: 84px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+.specimen {
+  justify-self: center;
+  transform: rotate(-2deg);
+  font: 500 52px/1 var(--serif);
+  letter-spacing: 0.24em;
+  margin-right: -0.24em;
   text-transform: uppercase;
-  color: transparent;
-  -webkit-text-stroke: 1.2px rgba(140, 47, 42, 0.42);
+  color: rgba(140, 47, 42, 0.05);
+  -webkit-text-stroke: 1.25px rgba(140, 47, 42, 0.2);
+  pointer-events: none;
+  user-select: none;
 }
 
-/* The action for the connected role sits under the cheque, full width. */
+/* The action for the connected role sits under the cheque: content-width,
+   left-aligned, its consequence on the same line. */
 .cq-act {
   margin-top: 16px;
 }
-.cq-cta button.present {
-  display: block;
-  width: 100%;
-  min-height: 52px;
-  font-size: 17px;
-  letter-spacing: 0.005em;
-  box-shadow:
-    inset 0 0 0 3px var(--green),
-    inset 0 0 0 4px rgba(250, 248, 242, 0.32);
-}
-.cq-cta button.present:hover:not(:disabled) {
-  box-shadow:
-    inset 0 0 0 3px var(--green-deep),
-    inset 0 0 0 4px rgba(250, 248, 242, 0.32);
-}
-.cq-note {
-  margin-top: 8px;
-  font-size: 14px;
-  color: var(--ink-2);
-  text-align: center;
-}
-.cq-cta.first {
+.cq-cta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 24px;
 }
-.cq-cta.first button {
-  min-height: 48px;
-  padding: 0 24px;
-  font-size: 16px;
+.cq-cta .cq-note {
+  flex: 1 1 240px;
 }
-.cq-cta.first .cq-note {
-  margin: 0;
-  text-align: left;
+.cq-cta button {
+  min-width: 240px;
+  min-height: 48px;
+  padding: 0 32px;
+  font-size: 16px;
+  letter-spacing: 0.005em;
+}
+.cq-note {
+  font-size: 14px;
+  color: var(--ink-2);
 }
 .cq-act > .locked,
 .cq-act > .cq-note {
-  justify-content: center;
   padding-top: 4px;
   font-size: 15px;
 }
@@ -1013,7 +995,8 @@ h1 {
   margin-top: 2px;
 }
 
-/* Position statement: label at the cheque's top edge, ledger at its foot */
+/* Position statement: label at the cheque's top edge; the ledger and the
+   status row close the column level with the action under the cheque. */
 .statement .label {
   font-size: 15px;
   line-height: 20px;
@@ -1103,9 +1086,11 @@ h1 {
 }
 .ledger {
   margin-top: auto;
-  padding-top: 24px;
+  padding-top: 16px;
 }
-.ledger > div {
+.ledger > div,
+.checks .cell,
+.checks summary {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -1141,53 +1126,45 @@ h1 {
   font-weight: 600;
 }
 
-/* Status strip: one line that closes the desk; abnormal checks inline */
-.strip {
-  margin-top: 40px;
-  padding-block: 12px;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
+/* System status: the final ruled rows of the ledger. Abnormal checks show as
+   oxblood rows; the summary row expands to all five checks. */
+.checks {
   font-size: 14px;
 }
-.strip .status > summary {
+.checks summary {
+  justify-content: flex-start;
+  gap: 8px;
+  width: auto;
+  text-decoration: none;
   color: var(--ink-2);
 }
-.strip .status > summary .check {
-  margin-right: 8px;
-  vertical-align: -2px;
+.checks summary .status-text {
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+.checks summary:hover .status-text {
+  text-decoration-color: currentColor;
+}
+.checks summary::after {
+  margin-left: auto;
+  color: var(--ink-3);
+}
+.checks summary .check {
+  align-self: center;
   color: var(--green);
 }
 .cells {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  margin-top: 8px;
 }
-.cells.abnormal {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 32px;
-  margin: 0 0 8px;
-}
-.cells.abnormal .cell {
-  border: 0;
-  padding: 0;
-}
-.cell {
-  padding: 8px 16px;
-  border-left: 1px solid var(--rule);
-  min-width: 0;
-}
-.cell:first-child {
-  border-left: 0;
-  padding-left: 0;
-}
-.cell dt {
-  font-size: 13px;
+.checks .cell dt {
   color: var(--ink-2);
+}
+.checks .cell dd {
+  text-align: right;
 }
 .cell dd b {
   font-weight: 500;
-  font-size: 15px;
 }
 .cell dd small {
   font-size: 13px;
@@ -1195,10 +1172,14 @@ h1 {
 .cell.bad dd b {
   color: var(--ox);
 }
+.checks details[open] .cells .cell {
+  font-size: 14px;
+  padding-block: 6px;
+}
 
 /* Sections. Tier 1 keeps a 28px head and generous space. */
 .block {
-  padding-top: 72px;
+  padding-top: 56px;
 }
 .block-head {
   display: flex;
@@ -1280,7 +1261,7 @@ h3 {
   background: var(--wash);
 }
 .c-inv code {
-  font-size: 14px;
+  font-size: 13px;
 }
 .c-inv small {
   margin-left: 8px;
@@ -1493,7 +1474,7 @@ textarea {
 }
 input.mono {
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 13px;
   text-overflow: ellipsis;
 }
 select {
@@ -1505,7 +1486,6 @@ select {
   background: var(--field)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%234a524d' stroke-width='1.4'/%3E%3C/svg%3E")
     no-repeat right 12px center / 10px 6px;
-  font-family: var(--mono);
   font-size: 14px;
 }
 input:focus-visible,
@@ -1609,7 +1589,6 @@ textarea::placeholder {
   min-height: 40px;
 }
 .tag {
-  font-family: var(--mono);
   font-size: 13px;
   color: var(--ink-2);
 }
@@ -1879,7 +1858,7 @@ textarea::placeholder {
 }
 .address {
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 12.5px;
   color: var(--ink);
   text-decoration: none;
 }
@@ -1912,6 +1891,7 @@ textarea::placeholder {
   }
   .hero {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
   .hero > .present {
     display: block;
@@ -1920,12 +1900,12 @@ textarea::placeholder {
     grid-column: 1;
     grid-row: auto;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: var(--split);
     grid-auto-rows: min-content;
-    column-gap: 48px;
+    column-gap: var(--gutter);
     margin-top: 40px;
   }
-  .statement > :not(.ledger) {
+  .statement > * {
     grid-column: 1;
   }
   .statement .ledger {
@@ -1933,12 +1913,9 @@ textarea::placeholder {
     grid-row: 1 / span 4;
     padding-top: 0;
   }
-  .cells:not(.abnormal) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .cell:nth-child(4) {
-    border-left: 0;
-    padding-left: 0;
+  .statement .checks {
+    grid-column: 2;
+    grid-row: 5;
   }
   .register-head {
     grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1.4fr) 160px;
@@ -1953,9 +1930,6 @@ textarea::placeholder {
   .split {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
-  }
-  .micr .ctl {
-    display: none;
   }
 }
 @media (max-width: 900px) {
@@ -1978,10 +1952,12 @@ textarea::placeholder {
     margin-top: 6px;
     overflow-x: auto;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
-    padding-right: 24px;
+    padding-right: 32px;
     gap: 22px;
+  }
+  .mast nav.more {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
   }
   .mast nav::-webkit-scrollbar {
     display: none;
@@ -1990,20 +1966,15 @@ textarea::placeholder {
   .panels {
     grid-template-columns: minmax(0, 1fr);
   }
-  .cq-foot {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-  .cq-foot .attest {
-    justify-self: end;
-    width: min(300px, 100%);
-  }
   .statement {
     grid-template-columns: minmax(0, 1fr);
   }
-  .statement .ledger {
+  .statement .ledger,
+  .statement .checks {
     grid-column: 1;
     grid-row: auto;
+  }
+  .statement .ledger {
     padding-top: 24px;
   }
 }
@@ -2128,9 +2099,9 @@ textarea::placeholder {
     padding-top: 0;
   }
 
-  /* Cheque: the stub becomes a strip across the top. */
+  /* Cheque: the stub becomes one line across the top: the expiry, and on
+     the example a small SPECIMEN stamp in place of the watermark. */
   .cheque {
-    min-height: 0;
     border-width: 8px;
     border-image-width: 8px;
   }
@@ -2139,24 +2110,17 @@ textarea::placeholder {
   }
   .cq-stub {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 4px 16px;
+    gap: 4px 12px;
     padding: 8px 16px;
     border-right: 0;
     border-bottom: 1px dashed var(--guilloche);
   }
-  .void {
-    position: static;
-    writing-mode: horizontal-tb;
-    transform: none;
-    text-align: left;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    white-space: nowrap;
+  .cq-stub dl {
+    display: block;
   }
-  .cq-stub dl > div:not(.cq-exp) {
+  .cq-ref {
     display: none;
   }
   .cq-exp {
@@ -2164,17 +2128,22 @@ textarea::placeholder {
     align-items: baseline;
     gap: 8px;
   }
-  .countdown {
-    font-size: 16px;
+  .cq-stub .countdown {
+    font-size: 18px;
+    line-height: 24px;
     margin: 0;
   }
-  .cq-body {
-    padding: 16px 16px 12px;
+  .cq-specimen {
+    display: block;
+    padding: 0 6px;
+    border: 1px solid rgba(140, 47, 42, 0.7);
+    font: 600 11px/18px var(--sc);
+    letter-spacing: 0.14em;
+    text-transform: lowercase;
+    color: var(--ox);
   }
-  .cq-body::before {
-    right: -72px;
-    width: 240px;
-    height: 240px;
+  .cq-body {
+    padding: 14px 16px 12px;
   }
   .cq-top {
     flex-direction: column;
@@ -2183,15 +2152,9 @@ textarea::placeholder {
   .issuer {
     font-size: 15px;
   }
-  .issuer .sc {
-    white-space: normal;
-  }
   .cq-payee {
     grid-template-columns: minmax(0, 1fr);
     margin-top: 16px;
-  }
-  .cq-line code {
-    font-size: 16px;
   }
   .cq-amount {
     grid-column: 1;
@@ -2203,45 +2166,45 @@ textarea::placeholder {
     font-size: 28px;
     line-height: 36px;
   }
-  .cq-foot {
-    padding-top: 16px;
+  .cq-clear {
+    flex: none;
+    min-height: 16px;
   }
-  .cq-foot .attest {
-    justify-self: stretch;
-    width: auto;
+  .stamped .cq-clear {
+    min-height: 64px;
+  }
+  .cq-clear::before {
+    left: auto;
+    right: -110px;
+    width: 240px;
+    height: 240px;
+    transform: translateY(-50%);
+  }
+  .specimen {
+    display: none;
+  }
+  .stamp span {
+    font-size: 14px;
+    padding: 2px 10px 3px;
+  }
+  .cq-foot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
   .cq-drawn {
     display: none;
   }
   .micr {
-    font-size: 11.5px;
-    letter-spacing: 0.06em;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
     gap: 8px;
     margin-top: 12px;
   }
-  .micr .ctl {
-    display: none;
-  }
-  .stamp {
-    inset: 64px 0 0 0;
-  }
-  .stamp span {
-    font-size: 17px;
-    padding: 2px 12px 4px;
-  }
-  .stamp.specimen span {
-    font-size: 48px;
-    letter-spacing: 0.18em;
-  }
-  .cq-cta.first {
+  .cq-cta {
     flex-direction: column;
     align-items: stretch;
   }
-  .cq-cta.first .cq-note {
-    text-align: center;
-  }
   .cq-act > .locked {
-    justify-content: flex-start;
     font-size: 14px;
   }
   /* Sticky action only while the cheque is off screen within the overview. */
@@ -2269,26 +2232,6 @@ textarea::placeholder {
   }
   .flow li {
     padding: 8px 0;
-  }
-  .strip {
-    margin-top: 32px;
-  }
-  .cells {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .cell,
-  .cell:first-child,
-  .cell:nth-child(4) {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    border-left: 0;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .cell dd {
-    text-align: right;
   }
 
   .block {

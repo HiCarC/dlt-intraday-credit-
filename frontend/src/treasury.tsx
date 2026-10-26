@@ -106,9 +106,6 @@ const Check = () => (
     />
   </svg>
 );
-// Display only: the cheque's machine line prints the full seven-decimal amount.
-const micr = (v: bigint) =>
-  `${v / 10_000_000n}.${(v % 10_000_000n).toString().padStart(7, "0")}`;
 // Health factor scale: liquidation zone below 1.00, approach band to 1.20,
 // hairline ticks at exact positions and a slim pointer for the current value.
 function Gauge({ value, danger }: { value: number | null; danger?: boolean }) {
@@ -592,6 +589,8 @@ function App() {
         : 0;
   // The presented payment, drawn as a specimen cheque: a pure document. The
   // action for the connected role sits below it (.cq-act), never on the face.
+  // Overprints (the blocked stamp, the specimen word) live in the clear band
+  // between the payee row and the signature row, so they never cover text.
   const cheque = (p: any | undefined) => {
     const s = presentedState;
     // Before sign-in the cheque shows a labelled example, never user data.
@@ -635,12 +634,12 @@ function App() {
         >
           <div className="cq-face">
             <div className="cq-stub">
-              <p className="void">
+              <p className="sr-only">
                 {sample ? "Example" : "Specimen"} · testnet · no value
               </p>
               <dl>
                 <div className="cq-exp">
-                  <dt className="sc">{sample ? "Approval lasts" : "Expires in"}</dt>
+                  <dt>{sample ? "Approval lasts" : "Expires in"}</dt>
                   <dd className={cx("countdown", p && expiryTone(left))}>
                     {p
                       ? left < 3600
@@ -652,14 +651,8 @@ function App() {
                   </dd>
                   {p && <dd className="cq-at">{clock(expires)}</dd>}
                 </div>
-                <div>
-                  <dt className="sc">Amount</dt>
-                  <dd className="cq-mono">
-                    {sum !== undefined ? fixed(sum) : "—"} {asset}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="sc">Reference</dt>
+                <div className="cq-ref">
+                  <dt>Reference</dt>
                   <dd>
                     {p
                       ? sourceLabel(p.source)
@@ -669,18 +662,20 @@ function App() {
                   </dd>
                 </div>
               </dl>
+              {sample && (
+                <p className="cq-specimen" aria-hidden="true">
+                  Specimen
+                </p>
+              )}
             </div>
             <div className="cq-body">
               <div className="cq-top">
                 <p className="issuer">
                   Blend Treasury Credit
-                  <span className="sc">
-                    Supplier payment authorization · Stellar testnet
-                  </span>
+                  <span>Supplier payment authorization · Stellar testnet</span>
                 </p>
                 <p className="cq-no">
-                  <span className="sc">No.</span>{" "}
-                  <code title={p?.id}>{invoice}</code>
+                  No. <code title={p?.id}>{invoice}</code>
                 </p>
               </div>
               <div className="cq-payee">
@@ -693,7 +688,7 @@ function App() {
                   )}
                 </span>
                 {attested && (
-                  <span className="cq-cap sc">
+                  <span className="cq-ok">
                     <Check />
                     Attested supplier
                   </span>
@@ -709,64 +704,60 @@ function App() {
                   <small>{asset}</small>
                 </p>
               </div>
-              <div className="cq-foot">
-              <p className="cq-drawn">
-                <span className="sc">Drawn on</span>
-                <span>
-                  Blend V2 pool <code>{short(m?.contracts.pool ?? "")}</code>
-                </span>
-                <span>
-                  New {asset} borrow against {code("collateral")} collateral
-                </span>
-              </p>
-              <div className={cx("attest", signed ? "signed" : "open")}>
-                <p className="attest-line">
-                  {signed ? (
-                    <>
-                      <Check />
-                      <span className="sc">Approved onchain</span>
-                    </>
-                  ) : (
-                    <span className="sr-only">
-                      {revoked ? "Approval revoked" : "Not yet approved"}
-                    </span>
-                  )}
-                </p>
-                <p className="attest-cap">
-                  <span className="sc">
-                    {signed ? "Attested by approver" : "Awaiting approver"}
-                  </span>{" "}
-                  <code>{approverName}</code>
-                </p>
+              <div className="cq-clear">
+                {stamp && (
+                  <p className="stamp">
+                    <span>{stamp}</span>
+                  </p>
+                )}
+                {sample && (
+                  <p className="specimen" aria-hidden="true">
+                    Specimen
+                  </p>
+                )}
               </div>
+              <div className="cq-foot">
+                <p className="cq-drawn">
+                  <span className="sc">Drawn on</span>
+                  <span>
+                    Blend V2 pool <code>{short(m?.contracts.pool ?? "")}</code>
+                  </span>
+                  <span>
+                    New {asset} borrow against {code("collateral")} collateral
+                  </span>
+                </p>
+                <div className={cx("attest", signed ? "signed" : "open")}>
+                  <p className="attest-line">
+                    {signed ? (
+                      <>
+                        <Check />
+                        <span className="sc">Approved onchain</span>
+                      </>
+                    ) : (
+                      <span className="sr-only">
+                        {revoked ? "Approval revoked" : "Not yet approved"}
+                      </span>
+                    )}
+                  </p>
+                  <p className="attest-cap">
+                    {signed ? "Signed by approver" : "Awaiting approver"}{" "}
+                    <code>{approverName}</code>
+                  </p>
+                </div>
               </div>
               <p className="micr" aria-hidden="true">
                 <i>⑆</i>
                 <span>{invoice}</span>
-                <i className="ctl">⑆</i>
-                <span className="ctl">{short(m?.contracts.controller ?? "")}</span>
                 <i>⑆</i>
-                <span>{sum !== undefined ? micr(sum) : "—"}</span>
-                <i>⑆</i>
-                <span>{asset}</span>
+                <span>{short(m?.contracts.controller ?? "")}</span>
                 <i>⑈</i>
               </p>
             </div>
           </div>
-          {stamp && (
-            <p className="stamp">
-              <span>{stamp}</span>
-            </p>
-          )}
-          {sample && (
-            <p className="stamp specimen" aria-hidden="true">
-              <span>Specimen</span>
-            </p>
-          )}
         </section>
         <div className="cq-act">
           {!wallet ? (
-            <div className="cq-cta first">
+            <div className="cq-cta">
               {connectButton(true)}
               <p className="cq-note">
                 Freighter on Stellar testnet; nothing is signed until you
@@ -783,8 +774,7 @@ function App() {
                 Borrow and pay supplier atomically
               </button>
               <p className="cq-note">
-                Blend lends {sum !== undefined ? fixed(sum) : ""} {asset}; the
-                supplier is paid in the same transaction.
+                Blend lends; the supplier is paid in one transaction.
               </p>
             </div>
           ) : approvable && approver ? (
@@ -1220,41 +1210,41 @@ function App() {
                   </dd>
                 </div>
               </dl>
+              {/* System status closes the ledger: abnormal checks as ruled
+                  rows, then one expandable row with all five checks. */}
+              <section className="checks" aria-label="System status">
+                {abnormal.length > 0 && (
+                  <dl className="cells abnormal">
+                    {abnormal.map((c) => (
+                      <Cell key={c.label} label={c.label} value={c.value} note={c.note} tone="bad" />
+                    ))}
+                  </dl>
+                )}
+                <details className="status">
+                  <summary>
+                    {!abnormal.length && view && <Check />}
+                    <span className="status-text">{statusLine}</span>
+                    <span className="sr-only">
+                      {" "}
+                      · Application pause:{" "}
+                      {view ? String(view.config.paused) : "Unavailable"}
+                    </span>
+                  </summary>
+                  <dl className="cells">
+                    {checks.map((c) => (
+                      <Cell
+                        key={c.label}
+                        label={c.label}
+                        value={c.value}
+                        note={c.note}
+                        tone={c.bad ? "bad" : undefined}
+                      />
+                    ))}
+                  </dl>
+                </details>
+              </section>
             </aside>
           </div>
-          <section className="strip wrap" aria-label="System status">
-            {abnormal.length > 0 && (
-              <dl className="cells abnormal">
-                {abnormal.map((c) => (
-                  <Cell key={c.label} label={c.label} value={c.value} note={c.note} tone="bad" />
-                ))}
-              </dl>
-            )}
-            <details className="status">
-              <summary>
-                {!abnormal.length && view && (
-                  <Check />
-                )}
-                {statusLine}
-                <span className="sr-only">
-                  {" "}
-                  · Application pause:{" "}
-                  {view ? String(view.config.paused) : "Unavailable"}
-                </span>
-              </summary>
-              <dl className="cells">
-                {checks.map((c) => (
-                  <Cell
-                    key={c.label}
-                    label={c.label}
-                    value={c.value}
-                    note={c.note}
-                    tone={c.bad ? "bad" : undefined}
-                  />
-                ))}
-              </dl>
-            </details>
-          </section>
         </section>
 
         <Section
