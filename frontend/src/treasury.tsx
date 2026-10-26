@@ -162,10 +162,26 @@ function App() {
       <p>One business controller · shared Blend custody · Stellar testnet</p>
       <p role="note">
         <strong>Production routes blocked.</strong> SIMRWA, SIMUSDC and SIMUSDT0
-        are synthetic. The pool runs the official Blend V2 WASM; prices,
-        backstop data and lending capital are fixtures. No formally eligible
+        are synthetic. The pool runs the official Blend V2 WASM; backstop data
+        and lending capital are fixtures. {m?.oraclePricing?.mode === 'redstone-mainnet-mirror'
+          ? 'Prices relay RedStone mainnet USTRY, USDC and USDT0 observations through a testnet publisher. SIMRWA tracks the USTRY reference; this does not provide token backing or direct RedStone verification on testnet.'
+          : 'Prices are synthetic fixtures.'} No formally eligible
         security, real USDC/USDT0 route or issuer agreement is established.
       </p>
+      {m?.oraclePricing?.mode === 'redstone-mainnet-mirror' && (
+        <p aria-label="RedStone reference prices">
+          <strong>RedStone reference prices: </strong>
+          {([['collateral', 'USTRY'], ['usd', 'USDC'], ['usdt', 'USDT0']] as const).map(([key, symbol]) => {
+            const row = view?.rows.find((r: any) => r.key === key);
+            return <span key={key}>{symbol}: {row?.price
+              ? `$${(Number(row.price.price) / 10 ** Number(view.oracleDecimals)).toFixed(7)}`
+              : 'Unavailable'} · </span>;
+          })}
+          Relay observation: {view?.rows[0]?.price
+            ? new Date(Number(view.rows[0].price.timestamp) * 1000).toISOString()
+            : 'Unavailable'}.
+        </p>
+      )}
       <button
         disabled={!can}
         onClick={() =>

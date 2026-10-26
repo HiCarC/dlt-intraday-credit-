@@ -2,6 +2,7 @@
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { randomBytes, createHash } from "node:crypto";
 import assert from "node:assert/strict";
+import { redstonePrices, REDSTONE, REFERENCES } from '../hosting/lib/redstone.mjs';
 import {
   S,
   server,
@@ -125,11 +126,14 @@ async function setup() {
   contracts.services = await deploy(keys.admin, "blendFixture", {
     admin: roles.oraclePublisher,
   });
+  const oraclePricing = path === 'deployments/blend-product-testnet.json'
+    ? {...REDSTONE,label:'RedStone mainnet reference prices relayed to synthetic testnet assets',references:REFERENCES} : undefined;
+  const initialQuotes = oraclePricing ? await redstonePrices({networkPassphrase,contracts,oraclePricing}) : null;
   await call(
     keys.oraclePublisher,
     contracts.services,
     "set_prices",
-    { prices: prices(), timestamp: await stamp() },
+    { prices: initialQuotes?.prices ?? prices(), timestamp: initialQuotes?.timestamp ?? await stamp() },
     "blendFixture",
   );
   contracts.pool = await deploy(keys.admin, "blendPool", {
@@ -266,9 +270,10 @@ async function setup() {
       },
     },
     productionEnabled: false,
+    ...(oraclePricing ? { oraclePricing } : {}),
     synthetic: [
       "all tokens",
-      "oracle prices",
+      oraclePricing ? "testnet publisher relay of RedStone mainnet prices; not direct provider verification" : "oracle prices",
       "backstop pool_data response",
       "team-funded lending liquidity",
     ],
@@ -287,20 +292,23 @@ async function setup() {
   checkpoint();
 }
 async function refresh() {
+  const mirrored = m.oraclePricing?.mode === REDSTONE.mode ? await redstonePrices(m) : null;
+  if (m.oraclePricing && !mirrored) throw Error('Unsupported oracle pricing mode');
   await call(
     keys.oraclePublisher,
     m.contracts.services,
     "set_prices",
     {
-      prices: priceMap([
+      prices: mirrored?.prices ?? priceMap([
         m.contracts.collateral,
         m.contracts.usd,
         m.contracts.usdt,
       ]),
-      timestamp: await stamp(),
+      timestamp: mirrored?.timestamp ?? await stamp(),
     },
     "blendFixture",
   );
+  if(mirrored) save('evidence/redstone-price-relay-latest.json',{...mirrored.evidence,receipts:evidence});
 }
 async function run() {
   await refresh();

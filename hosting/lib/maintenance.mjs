@@ -1,4 +1,5 @@
 import { S, rpcFor, snapshot, prepareService, plain } from "./chain.mjs";
+import { redstonePrices, REDSTONE } from "./redstone.mjs";
 const id = () => crypto.randomUUID();
 const maxTime = (m, envelope) => {
   let t = S.TransactionBuilder.fromXDR(envelope, m.networkPassphrase);
@@ -23,6 +24,7 @@ export async function settle(store, rpc, m, name, create) {
       hash: pending.hash,
       ledger: found.ledger,
       status: "confirmed",
+      ...(pending.source ? { source: pending.source } : {}),
     });
     await store.remove("service", name);
     return "confirmed";
@@ -254,17 +256,20 @@ export async function maintenance(env, m, store) {
             S.nativeToScVal(b, { type: "address" }).toXDR(),
           ),
         );
-        return prepareService(
+        const mirrored = m.oraclePricing?.mode === REDSTONE.mode ? await redstonePrices(m) : null;
+        if (m.oraclePricing && !mirrored) throw Error('Unsupported oracle pricing mode');
+        const prepared = await prepareService(
           m,
           key,
           "oracle",
           "set_prices",
           {
-            prices: new Map(pairs.map((a) => [a, 10000000n])),
-            timestamp: BigInt(ledger.closeTime),
+            prices: mirrored?.prices ?? new Map(pairs.map((a) => [a, 10000000n])),
+            timestamp: mirrored?.timestamp ?? BigInt(ledger.closeTime),
           },
           rpc,
         );
+        return { ...prepared, ...(mirrored ? { source:mirrored.evidence } : {}) };
       });
       if (oracle === "confirmed")
         await store.put("oracleRefresh", "latest", { at: Date.now() });

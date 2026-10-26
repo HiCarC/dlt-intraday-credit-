@@ -1,0 +1,1213 @@
+{
+  "observedAt": "2026-10-26T00:13:51.555Z",
+  "scope": "Mainnet oracle reference, not exchange execution prices or sandbox valuations",
+  "requestedHistoryRecords": 256,
+  "adapters": {
+    "stable": {
+      "id": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+      "decimals": 7,
+      "base": [
+        "Other",
+        "USD"
+      ],
+      "oracles": [
+        {
+          "address": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+          "decimals": 14,
+          "index": 0,
+          "resolution": 300
+        }
+      ],
+      "configs": {
+        "Stellar,CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA": {
+          "asset": [
+            "Other",
+            "XLM"
+          ],
+          "max_dev": 60,
+          "oracle_index": 0
+        },
+        "Stellar,CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75": {
+          "asset": [
+            "Other",
+            "USDC"
+          ],
+          "max_dev": 20,
+          "oracle_index": 0
+        },
+        "Stellar,CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV": {
+          "asset": [
+            "Other",
+            "EURC"
+          ],
+          "max_dev": 20,
+          "oracle_index": 0
+        }
+      }
+    },
+    "bond": {
+      "id": "CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS",
+      "decimals": 14,
+      "base": [
+        "Other",
+        "USD"
+      ],
+      "oracles": [
+        {
+          "address": "CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK",
+          "decimals": 14,
+          "index": 0,
+          "resolution": 300
+        },
+        {
+          "address": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+          "decimals": 14,
+          "index": 1,
+          "resolution": 300
+        }
+      ],
+      "configs": {
+        "Stellar,CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV": {
+          "asset": [
+            "Stellar",
+            "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV"
+          ],
+          "max_dev": 5,
+          "oracle_index": 0
+        },
+        "Stellar,CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA": {
+          "asset": [
+            "Other",
+            "XLM"
+          ],
+          "max_dev": 10,
+          "oracle_index": 1
+        },
+        "Stellar,CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR": {
+          "asset": [
+            "Stellar",
+            "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
+          ],
+          "max_dev": 5,
+          "oracle_index": 0
+        },
+        "Stellar,CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75": {
+          "asset": [
+            "Other",
+            "USDC"
+          ],
+          "max_dev": 5,
+          "oracle_index": 1
+        },
+        "Stellar,CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS": {
+          "asset": [
+            "Stellar",
+            "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS"
+          ],
+          "max_dev": 5,
+          "oracle_index": 0
+        }
+      }
+    }
+  },
+  "mainnet": [
+    {
+      "name": "USDC",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "adapter": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+      "decimals": 7,
+      "latest": {
+        "value": {
+          "price": "10011228",
+          "timestamp": "1792973400"
+        }
+      },
+      "underlyingFeed": {
+        "address": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+        "decimals": 14,
+        "index": 0,
+        "resolution": 300
+      },
+      "feedAsset": [
+        "Other",
+        "USDC"
+      ],
+      "history": {
+        "value": [
+          {
+            "price": "100112285617919",
+            "timestamp": "1792973400"
+          },
+          {
+            "price": "100112826959172",
+            "timestamp": "1792973100"
+          },
+          {
+            "price": "100114643614647",
+            "timestamp": "1792972800"
+          },
+          {
+            "price": "100113128189154",
+            "timestamp": "1792972500"
+          },
+          {
+            "price": "100111345905720",
+            "timestamp": "1792972200"
+          },
+          {
+            "price": "100111241789250",
+            "timestamp": "1792971900"
+          },
+          {
+            "price": "100111412549386",
+            "timestamp": "1792971600"
+          },
+          {
+            "price": "100111659628542",
+            "timestamp": "1792971300"
+          },
+          {
+            "price": "100110758893978",
+            "timestamp": "1792971000"
+          },
+          {
+            "price": "100111089067135",
+            "timestamp": "1792970700"
+          },
+          {
+            "price": "100111095385387",
+            "timestamp": "1792970400"
+          },
+          {
+            "price": "100111379222741",
+            "timestamp": "1792970100"
+          },
+          {
+            "price": "100111032386449",
+            "timestamp": "1792969800"
+          },
+          {
+            "price": "100111272536224",
+            "timestamp": "1792969500"
+          },
+          {
+            "price": "100112702532600",
+            "timestamp": "1792969200"
+          },
+          {
+            "price": "100112680547434",
+            "timestamp": "1792968900"
+          },
+          {
+            "price": "100111188447883",
+            "timestamp": "1792968600"
+          },
+          {
+            "price": "100112275332351",
+            "timestamp": "1792968300"
+          },
+          {
+            "price": "100112389511669",
+            "timestamp": "1792968000"
+          },
+          {
+            "price": "100111826534613",
+            "timestamp": "1792967700"
+          },
+          {
+            "price": "100110329071222",
+            "timestamp": "1792967400"
+          }
+        ]
+      },
+      "usd": 1.0011228,
+      "flatOneDollarErrorPct": -0.11215407340638972,
+      "historySummary": {
+        "records": 21,
+        "from": "2026-10-25T22:30:00.000Z",
+        "to": "2026-10-26T00:10:00.000Z",
+        "first": 1.00110329071222,
+        "last": 1.00112285617919,
+        "min": 1.00110329071222,
+        "max": 1.00114643614647,
+        "changePct": 0.0019543904361984943,
+        "meanAbsoluteFlatOneDollarErrorPct": 0.11171142445718056
+      }
+    },
+    {
+      "name": "EURC",
+      "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+      "adapter": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+      "decimals": 7,
+      "latest": {
+        "value": {
+          "price": "11230603",
+          "timestamp": "1792973400"
+        }
+      },
+      "underlyingFeed": {
+        "address": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+        "decimals": 14,
+        "index": 0,
+        "resolution": 300
+      },
+      "feedAsset": [
+        "Other",
+        "EURC"
+      ],
+      "history": {
+        "value": [
+          {
+            "price": "112306035917084",
+            "timestamp": "1792973400"
+          },
+          {
+            "price": "112315749381322",
+            "timestamp": "1792973100"
+          },
+          {
+            "price": "112309295136594",
+            "timestamp": "1792972800"
+          },
+          {
+            "price": "112283425946253",
+            "timestamp": "1792972500"
+          },
+          {
+            "price": "112262187128883",
+            "timestamp": "1792972200"
+          },
+          {
+            "price": "112254809176590",
+            "timestamp": "1792971900"
+          },
+          {
+            "price": "112247781450071",
+            "timestamp": "1792971600"
+          },
+          {
+            "price": "112232769201142",
+            "timestamp": "1792971300"
+          },
+          {
+            "price": "112200299309596",
+            "timestamp": "1792971000"
+          },
+          {
+            "price": "112187368380629",
+            "timestamp": "1792970700"
+          },
+          {
+            "price": "112195446482321",
+            "timestamp": "1792970400"
+          },
+          {
+            "price": "112192731684940",
+            "timestamp": "1792970100"
+          },
+          {
+            "price": "112212350652687",
+            "timestamp": "1792969800"
+          },
+          {
+            "price": "112246043325776",
+            "timestamp": "1792969500"
+          },
+          {
+            "price": "112245140037071",
+            "timestamp": "1792969200"
+          },
+          {
+            "price": "112249987367063",
+            "timestamp": "1792968900"
+          },
+          {
+            "price": "112246043326594",
+            "timestamp": "1792968600"
+          },
+          {
+            "price": "112260241877253",
+            "timestamp": "1792968300"
+          },
+          {
+            "price": "112244121268690",
+            "timestamp": "1792968000"
+          },
+          {
+            "price": "112263430426269",
+            "timestamp": "1792967700"
+          },
+          {
+            "price": "112282372837739",
+            "timestamp": "1792967400"
+          }
+        ]
+      },
+      "usd": 1.1230603,
+      "flatOneDollarErrorPct": -10.957586159888288,
+      "historySummary": {
+        "records": 21,
+        "from": "2026-10-25T22:30:00.000Z",
+        "to": "2026-10-26T00:10:00.000Z",
+        "first": 1.12282372837739,
+        "last": 1.12306035917084,
+        "min": 1.12187368380629,
+        "max": 1.12315749381322,
+        "changePct": 0.021074616386296263,
+        "meanAbsoluteFlatOneDollarErrorPct": 10.91266338095526
+      }
+    },
+    {
+      "name": "XLM",
+      "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+      "adapter": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+      "decimals": 7,
+      "latest": {
+        "value": {
+          "price": "1680651",
+          "timestamp": "1792973400"
+        }
+      },
+      "underlyingFeed": {
+        "address": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+        "decimals": 14,
+        "index": 0,
+        "resolution": 300
+      },
+      "feedAsset": [
+        "Other",
+        "XLM"
+      ],
+      "history": {
+        "value": [
+          {
+            "price": "16806517618038",
+            "timestamp": "1792973400"
+          },
+          {
+            "price": "16799726811051",
+            "timestamp": "1792973100"
+          },
+          {
+            "price": "16814041670150",
+            "timestamp": "1792972800"
+          },
+          {
+            "price": "16742450138754",
+            "timestamp": "1792972500"
+          },
+          {
+            "price": "16726812775034",
+            "timestamp": "1792972200"
+          },
+          {
+            "price": "16792214539593",
+            "timestamp": "1792971900"
+          },
+          {
+            "price": "16811506274741",
+            "timestamp": "1792971600"
+          },
+          {
+            "price": "16717854389244",
+            "timestamp": "1792971300"
+          },
+          {
+            "price": "16784024204145",
+            "timestamp": "1792971000"
+          },
+          {
+            "price": "16838407917717",
+            "timestamp": "1792970700"
+          },
+          {
+            "price": "16860242682474",
+            "timestamp": "1792970400"
+          },
+          {
+            "price": "16841301854028",
+            "timestamp": "1792970100"
+          },
+          {
+            "price": "16829247941492",
+            "timestamp": "1792969800"
+          },
+          {
+            "price": "16855097591888",
+            "timestamp": "1792969500"
+          },
+          {
+            "price": "16870289497875",
+            "timestamp": "1792969200"
+          },
+          {
+            "price": "16868255304607",
+            "timestamp": "1792968900"
+          },
+          {
+            "price": "16871764106365",
+            "timestamp": "1792968600"
+          },
+          {
+            "price": "16879430051158",
+            "timestamp": "1792968300"
+          },
+          {
+            "price": "16880844030677",
+            "timestamp": "1792968000"
+          },
+          {
+            "price": "16867174021877",
+            "timestamp": "1792967700"
+          },
+          {
+            "price": "16858821386436",
+            "timestamp": "1792967400"
+          }
+        ]
+      },
+      "usd": 0.1680651,
+      "flatOneDollarErrorPct": 495.0075298202899,
+      "historySummary": {
+        "records": 21,
+        "from": "2026-10-25T22:30:00.000Z",
+        "to": "2026-10-26T00:10:00.000Z",
+        "first": 0.16858821386436,
+        "last": 0.16806517618038,
+        "min": 0.16717854389244,
+        "max": 0.16880844030677,
+        "changePct": -0.310245699857048,
+        "meanAbsoluteFlatOneDollarErrorPct": 494.3737192664481
+      }
+    },
+    {
+      "name": "CETES",
+      "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+      "adapter": "CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS",
+      "decimals": 14,
+      "latest": {
+        "value": {
+          "price": "6335265791508",
+          "timestamp": "1792973400"
+        }
+      },
+      "underlyingFeed": {
+        "address": "CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK",
+        "decimals": 14,
+        "index": 0,
+        "resolution": 300
+      },
+      "feedAsset": [
+        "Stellar",
+        "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV"
+      ],
+      "history": {
+        "value": [
+          {
+            "price": "6335265791508",
+            "timestamp": "1792973400"
+          },
+          {
+            "price": "6334382463751",
+            "timestamp": "1792973100"
+          },
+          {
+            "price": "6334311614627",
+            "timestamp": "1792972800"
+          },
+          {
+            "price": "6332782743703",
+            "timestamp": "1792972500"
+          },
+          {
+            "price": "6332422559997",
+            "timestamp": "1792972200"
+          },
+          {
+            "price": "6331900194448",
+            "timestamp": "1792971900"
+          },
+          {
+            "price": "6330308252430",
+            "timestamp": "1792971600"
+          },
+          {
+            "price": "6330668690496",
+            "timestamp": "1792971300"
+          },
+          {
+            "price": "6331111809447",
+            "timestamp": "1792971000"
+          },
+          {
+            "price": "6333020584259",
+            "timestamp": "1792970700"
+          },
+          {
+            "price": "6335376959048",
+            "timestamp": "1792970400"
+          },
+          {
+            "price": "6336879468140",
+            "timestamp": "1792970100"
+          },
+          {
+            "price": "6340340736206",
+            "timestamp": "1792969800"
+          },
+          {
+            "price": "6340808628514",
+            "timestamp": "1792969500"
+          },
+          {
+            "price": "6341182337341",
+            "timestamp": "1792969200"
+          },
+          {
+            "price": "6341911576900",
+            "timestamp": "1792968900"
+          },
+          {
+            "price": "6341305451734",
+            "timestamp": "1792968600"
+          },
+          {
+            "price": "6341416614037",
+            "timestamp": "1792968300"
+          },
+          {
+            "price": "6341839382879",
+            "timestamp": "1792968000"
+          },
+          {
+            "price": "6342223562677",
+            "timestamp": "1792967700"
+          }
+        ]
+      },
+      "usd": 0.06335265791508,
+      "flatOneDollarErrorPct": 1478.465739101954,
+      "historySummary": {
+        "records": 20,
+        "from": "2026-10-25T22:35:00.000Z",
+        "to": "2026-10-26T00:10:00.000Z",
+        "first": 0.06342223562677,
+        "last": 0.06335265791508,
+        "min": 0.0633030825243,
+        "max": 0.06342223562677,
+        "changePct": -0.10970554885427752,
+        "meanAbsoluteFlatOneDollarErrorPct": 1478.1657488420317
+      }
+    },
+    {
+      "name": "USTRY",
+      "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+      "adapter": "CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS",
+      "decimals": 14,
+      "latest": {
+        "value": {
+          "price": "107820707348167",
+          "timestamp": "1792973400"
+        }
+      },
+      "underlyingFeed": {
+        "address": "CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK",
+        "decimals": 14,
+        "index": 0,
+        "resolution": 300
+      },
+      "feedAsset": [
+        "Stellar",
+        "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
+      ],
+      "history": {
+        "value": [
+          {
+            "price": "107820707348167",
+            "timestamp": "1792973400"
+          },
+          {
+            "price": "107820670447537",
+            "timestamp": "1792973100"
+          },
+          {
+            "price": "107820633792923",
+            "timestamp": "1792972800"
+          },
+          {
+            "price": "107820597138323",
+            "timestamp": "1792972500"
+          },
+          {
+            "price": "107820559745722",
+            "timestamp": "1792972200"
+          },
+          {
+            "price": "107820522845143",
+            "timestamp": "1792971900"
+          },
+          {
+            "price": "107820485944576",
+            "timestamp": "1792971600"
+          },
+          {
+            "price": "107820449044022",
+            "timestamp": "1792971300"
+          },
+          {
+            "price": "107820412266482",
+            "timestamp": "1792971000"
+          },
+          {
+            "price": "107820375242951",
+            "timestamp": "1792970700"
+          },
+          {
+            "price": "107820338342435",
+            "timestamp": "1792970400"
+          },
+          {
+            "price": "107820301441932",
+            "timestamp": "1792970100"
+          },
+          {
+            "price": "107820264541440",
+            "timestamp": "1792969800"
+          },
+          {
+            "price": "107820227763963",
+            "timestamp": "1792969500"
+          },
+          {
+            "price": "107820190617494",
+            "timestamp": "1792969200"
+          },
+          {
+            "price": "107820153840043",
+            "timestamp": "1792968900"
+          },
+          {
+            "price": "107820116939602",
+            "timestamp": "1792968600"
+          },
+          {
+            "price": "107820080285177",
+            "timestamp": "1792968300"
+          },
+          {
+            "price": "107820043015757",
+            "timestamp": "1792968000"
+          },
+          {
+            "price": "107820006238356",
+            "timestamp": "1792967700"
+          }
+        ]
+      },
+      "usd": 1.07820707348167,
+      "flatOneDollarErrorPct": -7.253437248294913,
+      "historySummary": {
+        "records": 20,
+        "from": "2026-10-25T22:35:00.000Z",
+        "to": "2026-10-26T00:10:00.000Z",
+        "first": 1.07820006238356,
+        "last": 1.07820707348167,
+        "min": 1.07820006238356,
+        "max": 1.07820707348167,
+        "changePct": 0.0006502594791735206,
+        "meanAbsoluteFlatOneDollarErrorPct": 7.253135744268765
+      }
+    },
+    {
+      "name": "TESOURO",
+      "asset": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+      "adapter": "CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS",
+      "decimals": 14,
+      "latest": {
+        "value": {
+          "price": "25315386248024",
+          "timestamp": "1792973400"
+        }
+      },
+      "underlyingFeed": {
+        "address": "CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK",
+        "decimals": 14,
+        "index": 0,
+        "resolution": 300
+      },
+      "feedAsset": [
+        "Stellar",
+        "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS"
+      ],
+      "history": {
+        "value": [
+          {
+            "price": "25315386248024",
+            "timestamp": "1792973400"
+          },
+          {
+            "price": "25315302157514",
+            "timestamp": "1792973100"
+          },
+          {
+            "price": "25315274713417",
+            "timestamp": "1792972800"
+          },
+          {
+            "price": "25315187670038",
+            "timestamp": "1792972500"
+          },
+          {
+            "price": "25315124607018",
+            "timestamp": "1792972200"
+          },
+          {
+            "price": "25315083994576",
+            "timestamp": "1792971900"
+          },
+          {
+            "price": "25214854597339",
+            "timestamp": "1792971600"
+          },
+          {
+            "price": "25189776947304",
+            "timestamp": "1792971300"
+          },
+          {
+            "price": "25189749572619",
+            "timestamp": "1792971000"
+          },
+          {
+            "price": "25189721994715",
+            "timestamp": "1792970700"
+          },
+          {
+            "price": "25189694578393",
+            "timestamp": "1792970400"
+          },
+          {
+            "price": "25189667107166",
+            "timestamp": "1792970100"
+          },
+          {
+            "price": "25189639640965",
+            "timestamp": "1792969800"
+          },
+          {
+            "price": "25189612286405",
+            "timestamp": "1792969500"
+          },
+          {
+            "price": "25189584641983",
+            "timestamp": "1792969200"
+          },
+          {
+            "price": "25190564503077",
+            "timestamp": "1792968900"
+          },
+          {
+            "price": "25190788564796",
+            "timestamp": "1792968600"
+          },
+          {
+            "price": "25190760931006",
+            "timestamp": "1792968300"
+          },
+          {
+            "price": "25190732839041",
+            "timestamp": "1792968000"
+          },
+          {
+            "price": "25190705113672",
+            "timestamp": "1792967700"
+          }
+        ]
+      },
+      "usd": 0.25315386248024,
+      "flatOneDollarErrorPct": 295.0166867701081,
+      "historySummary": {
+        "records": 20,
+        "from": "2026-10-25T22:35:00.000Z",
+        "to": "2026-10-26T00:10:00.000Z",
+        "first": 0.25190705113672,
+        "last": 0.25315386248024,
+        "min": 0.25189584641983,
+        "max": 0.25315386248024,
+        "changePct": 0.49494896545920763,
+        "meanAbsoluteFlatOneDollarErrorPct": 296.373451935653
+      }
+    },
+    {
+      "name": "BTC",
+      "underlyingFeed": {
+        "address": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+        "decimals": 14
+      },
+      "feedAsset": [
+        "Other",
+        "BTC"
+      ],
+      "decimals": 14,
+      "latest": {
+        "value": {
+          "price": "8000348141373054833",
+          "timestamp": "1792973400"
+        }
+      },
+      "history": {
+        "value": [
+          {
+            "price": "8000348141373054833",
+            "timestamp": "1792973400"
+          },
+          {
+            "price": "8005164529356238108",
+            "timestamp": "1792973100"
+          },
+          {
+            "price": "8007523541458345261",
+            "timestamp": "1792972800"
+          },
+          {
+            "price": "7986113628259008978",
+            "timestamp": "1792972500"
+          },
+          {
+            "price": "7994225944063669625",
+            "timestamp": "1792972200"
+          },
+          {
+            "price": "8013401762694254791",
+            "timestamp": "1792971900"
+          },
+          {
+            "price": "8021651236223871548",
+            "timestamp": "1792971600"
+          },
+          {
+            "price": "7993133269579730561",
+            "timestamp": "1792971300"
+          },
+          {
+            "price": "7995435582680618021",
+            "timestamp": "1792971000"
+          },
+          {
+            "price": "8021545244051051079",
+            "timestamp": "1792970700"
+          },
+          {
+            "price": "8027799000000000000",
+            "timestamp": "1792970400"
+          },
+          {
+            "price": "8032803728280283087",
+            "timestamp": "1792970100"
+          },
+          {
+            "price": "8035229118831904523",
+            "timestamp": "1792969800"
+          },
+          {
+            "price": "8035545938874259501",
+            "timestamp": "1792969500"
+          },
+          {
+            "price": "8045731648942937340",
+            "timestamp": "1792969200"
+          },
+          {
+            "price": "8047988000000000000",
+            "timestamp": "1792968900"
+          },
+          {
+            "price": "8047485525985476072",
+            "timestamp": "1792968600"
+          },
+          {
+            "price": "8046891984579146706",
+            "timestamp": "1792968300"
+          },
+          {
+            "price": "8049167609021033455",
+            "timestamp": "1792968000"
+          },
+          {
+            "price": "8048620547628480188",
+            "timestamp": "1792967700"
+          },
+          {
+            "price": "8044414296720288668",
+            "timestamp": "1792967400"
+          }
+        ]
+      },
+      "usd": 80003.48141373055,
+      "flatOneDollarErrorPct": -99.99875005439472,
+      "historySummary": {
+        "records": 21,
+        "from": "2026-10-25T22:30:00.000Z",
+        "to": "2026-10-26T00:10:00.000Z",
+        "first": 80444.14296720289,
+        "last": 80003.48141373055,
+        "min": 79861.13628259009,
+        "max": 80491.67609021034,
+        "changePct": -0.5477857519745055,
+        "meanAbsoluteFlatOneDollarErrorPct": 99.99875370203576
+      }
+    },
+    {
+      "name": "ETH",
+      "underlyingFeed": {
+        "address": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+        "decimals": 14
+      },
+      "feedAsset": [
+        "Other",
+        "ETH"
+      ],
+      "decimals": 14,
+      "latest": {
+        "value": {
+          "price": "232476496711742044",
+          "timestamp": "1792973400"
+        }
+      },
+      "history": {
+        "value": [
+          {
+            "price": "232476496711742044",
+            "timestamp": "1792973400"
+          },
+          {
+            "price": "232680284101960869",
+            "timestamp": "1792973100"
+          },
+          {
+            "price": "232856240138646592",
+            "timestamp": "1792972800"
+          },
+          {
+            "price": "232074474192658018",
+            "timestamp": "1792972500"
+          },
+          {
+            "price": "231954628123653344",
+            "timestamp": "1792972200"
+          },
+          {
+            "price": "232841748767916001",
+            "timestamp": "1792971900"
+          },
+          {
+            "price": "233193908509822346",
+            "timestamp": "1792971600"
+          },
+          {
+            "price": "231751037393597622",
+            "timestamp": "1792971300"
+          },
+          {
+            "price": "232405933581784668",
+            "timestamp": "1792971000"
+          },
+          {
+            "price": "233498761010662957",
+            "timestamp": "1792970700"
+          },
+          {
+            "price": "233643354445797807",
+            "timestamp": "1792970400"
+          },
+          {
+            "price": "233550515253982646",
+            "timestamp": "1792970100"
+          },
+          {
+            "price": "233516528145214089",
+            "timestamp": "1792969800"
+          },
+          {
+            "price": "233902951980792316",
+            "timestamp": "1792969500"
+          },
+          {
+            "price": "234211655271987529",
+            "timestamp": "1792969200"
+          },
+          {
+            "price": "234324826825760530",
+            "timestamp": "1792968900"
+          },
+          {
+            "price": "234428087439312085",
+            "timestamp": "1792968600"
+          },
+          {
+            "price": "234394629342835747",
+            "timestamp": "1792968300"
+          },
+          {
+            "price": "234484773140314788",
+            "timestamp": "1792968000"
+          },
+          {
+            "price": "234412406285205314",
+            "timestamp": "1792967700"
+          },
+          {
+            "price": "234174870061113499",
+            "timestamp": "1792967400"
+          }
+        ]
+      },
+      "usd": 2324.7649671174204,
+      "flatOneDollarErrorPct": -99.95698489894056,
+      "historySummary": {
+        "records": 21,
+        "from": "2026-10-25T22:30:00.000Z",
+        "to": "2026-10-26T00:10:00.000Z",
+        "first": 2341.748700611135,
+        "last": 2324.7649671174204,
+        "min": 2317.5103739359765,
+        "max": 2344.847731403148,
+        "changePct": -0.7252585851454718,
+        "meanAbsoluteFlatOneDollarErrorPct": 99.9571490511361
+      }
+    },
+    {
+      "name": "USDT0",
+      "underlyingFeed": {
+        "address": "CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK",
+        "decimals": 14
+      },
+      "feedAsset": [
+        "Stellar",
+        "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF"
+      ],
+      "decimals": 14,
+      "latest": {
+        "value": null
+      },
+      "history": {
+        "value": null
+      }
+    }
+  ],
+  "demo": [
+    {
+      "name": "SIMRWA",
+      "asset": "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
+      "decimals": 7,
+      "latest": {
+        "value": {
+          "price": "10000000",
+          "timestamp": "1792965777"
+        }
+      }
+    },
+    {
+      "name": "SIMUSDC",
+      "asset": "CCGSA2BYXOFV6XGZA5DBLJUXFO2WOB22WHW736NXRRTQFHGZDGAXR62A",
+      "decimals": 7,
+      "latest": {
+        "value": {
+          "price": "10000000",
+          "timestamp": "1792965777"
+        }
+      }
+    },
+    {
+      "name": "SIMUSDT0",
+      "asset": "CDBB3EXMCZP2QMV7XRYHAZ6SO2NSXKLM42PCJ43SX6X2HV2AQIAPQE6A",
+      "decimals": 7,
+      "latest": {
+        "value": {
+          "price": "10000000",
+          "timestamp": "1792965777"
+        }
+      }
+    }
+  ],
+  "officialTestnetMock": {
+    "id": "CAZOKR2Y5E2OSWSIBRVZMJ47RUTQPIGVWSAQ2UISGAVC46XKPGDG5PKI",
+    "base": [
+      "Other",
+      "USD"
+    ],
+    "decimals": 7,
+    "resolution": 300,
+    "assets": [
+      {
+        "asset": [
+          "Stellar",
+          "CAQCFVLOBK5GIULPNZRGATJJMIZL5BSP7X5YJVMGCPTUEPFM4AVSRCJU"
+        ],
+        "latest": {
+          "value": {
+            "price": "10000000",
+            "timestamp": "1792973637"
+          }
+        },
+        "history": {
+          "value": null
+        }
+      },
+      {
+        "asset": [
+          "Stellar",
+          "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+        ],
+        "latest": {
+          "value": {
+            "price": "4200000",
+            "timestamp": "1792973637"
+          }
+        },
+        "history": {
+          "value": null
+        }
+      },
+      {
+        "asset": [
+          "Stellar",
+          "CAZAQB3D7KSLSNOSQKYD2V4JP5V2Y3B4RDJZRLBFCCIXDCTE3WHSY3UE"
+        ],
+        "latest": {
+          "value": {
+            "price": "40000000000",
+            "timestamp": "1792973637"
+          }
+        },
+        "history": {
+          "value": null
+        }
+      },
+      {
+        "asset": [
+          "Stellar",
+          "CAP5AMC2OHNVREO66DFIN6DHJMPOBAJ2KCDDIMFBR7WWJH5RZBFM3UEI"
+        ],
+        "latest": {
+          "value": {
+            "price": "1000000000000",
+            "timestamp": "1792973637"
+          }
+        },
+        "history": {
+          "value": null
+        }
+      }
+    ]
+  },
+  "mainnetLedger": {
+    "sequence": 65137569,
+    "closeTime": "1792973628",
+    "id": "85a5f6a507816c8e520caabf50bddfaf835b477e8456906b384a17ca754aab28"
+  },
+  "testnetLedger": {
+    "sequence": 5390009,
+    "closeTime": "1792973632",
+    "id": "64021d8ba0ba2e13967a3012be9d54303f043c53e7197b66fc717c9d4c2792c9"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "mode": "redstone-mainnet-mirror",
+  "sourceContract": "CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF",
+  "sourceNetwork": "mainnet",
+  "sourceDecimals": 8,
+  "targetDecimals": 7,
+  "readAt": "2026-10-26T00:25:06.610Z",
+  "timestamp": "1792973460",
+  "quotes": [
+    {
+      "target": "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
+      "symbol": "USTRY",
+      "sourceAsset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+      "rawPrice": "107820700",
+      "sourceTimestamp": "1792973460",
+      "publishedPrice": "10782070"
+    },
+    {
+      "target": "CCGSA2BYXOFV6XGZA5DBLJUXFO2WOB22WHW736NXRRTQFHGZDGAXR62A",
+      "symbol": "USDC",
+      "sourceAsset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "rawPrice": "99980356",
+      "sourceTimestamp": "1792973470",
+      "publishedPrice": "9998035"
+    },
+    {
+      "target": "CDBB3EXMCZP2QMV7XRYHAZ6SO2NSXKLM42PCJ43SX6X2HV2AQIAPQE6A",
+      "symbol": "USDT0",
+      "sourceAsset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF",
+      "rawPrice": "99887074",
+      "sourceTimestamp": "1792973550",
+      "publishedPrice": "9988707"
+    }
+  ],
+  "trust": "Testnet publisher relays mainnet RPC observations; source signatures are not reverified on testnet. Tokens and backstop remain synthetic.",
+  "receipts": [
+    {
+      "label": "blendFixture.set_prices",
+      "stage": "confirmed",
+      "hash": "078199e444cb7a72b6a54eb930d4b5d2879ed7732a26f2a2920cc6583e0ba5ac",
+      "ledger": 5390145,
+      "at": "2026-10-26T00:25:12.458Z"
+    }
+  ],
+  "verification": {
+    "at": "2026-10-26T00:26:30.925Z",
+    "transactionStatus": "SUCCESS",
+    "matchingOnchain": true,
+    "observations": [
+      {
+        "target": "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
+        "reference": "USTRY",
+        "price": "10782070",
+        "usd": 1.078207,
+        "timestamp": "1792973460"
+      },
+      {
+        "target": "CCGSA2BYXOFV6XGZA5DBLJUXFO2WOB22WHW736NXRRTQFHGZDGAXR62A",
+        "reference": "USDC",
+        "price": "9998035",
+        "usd": 0.9998035,
+        "timestamp": "1792973460"
+      },
+      {
+        "target": "CDBB3EXMCZP2QMV7XRYHAZ6SO2NSXKLM42PCJ43SX6X2HV2AQIAPQE6A",
+        "reference": "USDT0",
+        "price": "9988707",
+        "usd": 0.9988707,
+        "timestamp": "1792973460"
+      }
+    ]
+  }
+}

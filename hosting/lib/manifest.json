@@ -21,17 +21,17 @@
   },
   "assets": {
     "collateral": {
-      "label": "SIMRWA \u2014 synthetic, no security backing",
+      "label": "SIMRWA — synthetic USTRY price reference, no security backing",
       "code": "SIMRWA",
       "issuer": "GCFTQKUIXAKZSPUPHEEWUBOYZXWX2IW5WGMP4D5KNXX7BWPR67GEVF2M"
     },
     "usd": {
-      "label": "SIMUSDC \u2014 synthetic, not Circle USDC",
+      "label": "SIMUSDC — synthetic, not Circle USDC",
       "code": "SIMUSDC",
       "issuer": "GDCZFO23PUGC2H6TY5Q4EMTCTLRY7QX7TRPR4NLFGLDFJF7GKLDDAMS2"
     },
     "usdt": {
-      "label": "SIMUSDT0 \u2014 synthetic, not USDT0",
+      "label": "SIMUSDT0 — synthetic, not USDT0",
       "code": "SIMUSDT0",
       "issuer": "GDCZFO23PUGC2H6TY5Q4EMTCTLRY7QX7TRPR4NLFGLDFJF7GKLDDAMS2"
     }
@@ -39,7 +39,7 @@
   "productionEnabled": false,
   "synthetic": [
     "all tokens",
-    "oracle prices",
+    "testnet publisher relay of RedStone mainnet prices; not direct provider verification",
     "backstop pool_data response",
     "team-funded lending liquidity"
   ],
@@ -47,5 +47,27 @@
     "pool": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
     "controller": "d12772e9de897971734a062a466ef9527f1f1b7d0a8f25d7e1aeb2fc9d2b0585",
     "services": "7267e252a20b2bca1e6de7977385610144884fbd4466319139aa48713b5cd61a"
+  },
+  "oraclePricing": {
+    "mode": "redstone-mainnet-mirror",
+    "contract": "CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF",
+    "rpcUrl": "https://soroban-rpc.mainnet.stellar.gateway.fm",
+    "maxAgeSeconds": 3600,
+    "source": "https://github.com/redstone-finance/redstone-oracles-monorepo/blob/main/packages/stellar-connector/deployments/stellarMultiFeed/redstone_sep_40-id.mainnet",
+    "label": "RedStone mainnet reference prices relayed to synthetic testnet assets",
+    "references": {
+      "collateral": {
+        "symbol": "USTRY",
+        "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
+      },
+      "usd": {
+        "symbol": "USDC",
+        "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
+      },
+      "usdt": {
+        "symbol": "USDT0",
+        "asset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF"
+      }
+    }
   }
 }

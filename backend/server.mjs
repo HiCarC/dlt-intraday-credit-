@@ -3,6 +3,8 @@ import { createServer } from "node:http";
 import { readFileSync, existsSync, mkdirSync, chmodSync } from "node:fs";
 import { handleApi } from "../hosting/lib/api.mjs";
 import { localD1 } from "./d1-local.mjs";
+import { maintenance } from '../hosting/lib/maintenance.mjs';
+import { Store } from '../hosting/lib/store.mjs';
 const m = JSON.parse(
   readFileSync(
     process.env.TREASURY_MANIFEST ?? "deployments/blend-product-testnet.json",
@@ -21,6 +23,19 @@ const env = {
   DEMO_GUARDIAN_SEED: process.env.DEMO_GUARDIAN_SEED ?? keys.guardian,
   DEMO_ORACLE_SEED: process.env.DEMO_ORACLE_SEED ?? keys.oraclePublisher,
 };
+// Keep the localhost RedStone relay operational while this process is running.
+// The existing durable lease and pending-transaction records protect overlap/restarts.
+if (m.oraclePricing?.mode === 'redstone-mainnet-mirror' && process.env.TREASURY_LOCAL_UPKEEP !== '0') {
+  const store = new Store(DB, `${m.network}:${m.business}:${m.contracts.controller}`);
+  setInterval(async () => {
+    try {
+      const result = await maintenance(env, m, store);
+      console.log('Local testnet upkeep:', result.status);
+    } catch (error) {
+      console.error('Local testnet upkeep failed:', error.message);
+    }
+  }, 15 * 60 * 1000).unref();
+}
 createServer(async (req, res) => {
   try {
     const body = [];

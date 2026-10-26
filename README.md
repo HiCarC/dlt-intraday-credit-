@@ -2,7 +2,11 @@
 
 A business supplies synthetic collateral to an official Blend V2 pool. A separate approver authorizes an exact, expiring supplier payment; the business executes the matching borrow and supplier transfer atomically. Blend owns lending, interest, health, custody positions and standard auctions.
 
-**This is a testnet prototype.** SIMRWA, SIMUSDC and SIMUSDT0 have no security backing and are not real USDC/USDT0. Prices, backstop responses and liquidity are fixtures. No institutional identity verification, regulatory acceptance, real capital route or production readiness is claimed.
+**This is a testnet prototype.** SIMRWA, SIMUSDC and SIMUSDT0 have no security backing and are not real USDC/USDT0. The interactive deployment relays RedStone mainnet reference prices; backstop responses and liquidity remain fixtures. No institutional identity verification, regulatory acceptance, real capital route or production readiness is claimed.
+
+The `redstone-mainnet-mirror` pricing mode maps SIMRWA to mainnet USTRY, SIMUSDC to mainnet USDC and SIMUSDT0 to mainnet USDT0. It reads RedStone's published SEP-40 contract `CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF`, checks the source network and USD base, reads its current decimals, and converts to the demo oracle's seven decimals. Missing, nonpositive, future-dated or older-than-one-hour quotes stop publication; no $1 fallback is used in this mode. The shared timestamp is the oldest source timestamp, never the refresh time. This is a trusted testnet publisher relay of mainnet RPC observations, not cryptographic RedStone verification on testnet and not valuation/backing of provider sandbox tokens. The pool's existing oracle address remains pinned to the testnet relay contract; its lending logic is unchanged. Historical destructive fixtures keep their explicitly synthetic pricing.
+
+Run `node scripts/treasury-demo.mjs refresh` for a confirmed local refresh. The local API invokes existing maintenance every 15 minutes while its process runs, using transaction persistence and overlap protection. `TREASURY_LOCAL_UPKEEP=0` disables the local timer. This does not provide hosted upkeep after the computer or API stops. Stop the local API before a CLI refresh to avoid concurrent use of the publisher account. See `evidence/redstone-price-relay-latest.json` for source observations and transaction receipts. Existing payment recordings predate this pricing change and are historical evidence, not proof of a fresh two-wallet run.
 
 ## Architecture 
 

@@ -1,0 +1,29 @@
+{
+  "at": "2026-10-26T00:25:12.463Z",
+  "manifest": "deployments/blend-product-testnet.json",
+  "receipts": [
+    {
+      "label": "blendFixture.set_prices",
+      "stage": "confirmed",
+      "hash": "078199e444cb7a72b6a54eb930d4b5d2879ed7732a26f2a2920cc6583e0ba5ac",
+      "ledger": 5390145,
+      "at": "2026-10-26T00:25:12.458Z"
+    }
+  ],
+  "passed": null,
+  "scenarioExecuted": false,
+  "scope": "Actual Blend pool WASM, synthetic tokens and fixture services. CLI signers, not Freighter.",
+  "contracts": {
+    "collateral": "CARTTQEFCTRUQA2HC4RW7J564FWPY6IQUHMRZZAYYI6S4ZSXWAXHGDWT",
+    "usd": "CCGSA2BYXOFV6XGZA5DBLJUXFO2WOB22WHW736NXRRTQFHGZDGAXR62A",
+    "usdt": "CDBB3EXMCZP2QMV7XRYHAZ6SO2NSXKLM42PCJ43SX6X2HV2AQIAPQE6A",
+    "services": "CBRWNBSAGSO4W67W3CYGL7WGYM3NG5QGXESZ2Y6EYKPTCGJSCRCKUUZH",
+    "pool": "CBUN4WUCPGTKUP7HBJ52ZPSFVHA4V67CTCRGPRMMUSZXVGCJAF33A4MX",
+    "controller": "CCCFCRE4TF7G377RQOUCXNAKCEXKDARJM6PUPVL7HOHKJVD73LX2NH7Z"
+  },
+  "wasm": {
+    "pool": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+    "controller": "d12772e9de897971734a062a466ef9527f1f1b7d0a8f25d7e1aeb2fc9d2b0585",
+    "services": "7267e252a20b2bca1e6de7977385610144884fbd4466319139aa48713b5cd61a"
+  }
+}

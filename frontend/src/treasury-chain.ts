@@ -22,6 +22,7 @@ export type Manifest = {
   approver: string;
   supplier: string;
   productionEnabled: boolean;
+  oraclePricing?: { mode: string; label: string };
   contracts: Record<string, string>;
   assets: Record<string, { label: string; code: string; issuer: string }>;
   wasm: Record<string, string>;
@@ -244,6 +245,7 @@ export async function snapshot(m: Manifest) {
   }
   return {
     ...view,
+    oracleDecimals,
     custodyAuthorization,
     positions,
     config,
