@@ -4,6 +4,10 @@ A 3-minute recording of the treasury flow with three real Freighter accounts on 
 
 ## One-time preparation (off camera)
 
+The UI displays SIMTBILL for the existing SIMRWA asset.
+Freighter continues to show SIMRWA.
+Use SIMRWA when you add wallet trustlines.
+
 1. In Freighter, switch the network to **Testnet** and create three accounts: `Business`, `Approver`, `Supplier`. Use Freighter's account switcher; they live in one extension.
 2. Base deployment (skip it if `deployments/blend-product-testnet.json` is fresh and `.demo-secrets/` exists):
    ```sh
@@ -33,7 +37,7 @@ A 3-minute recording of the treasury flow with three real Freighter accounts on 
 |---|---|---|---|
 | 0:00–0:20 | — | Problem statement | Tokenized T-bills sit idle while businesses need working capital |
 | 0:20–0:40 | Business | Open Freighter | 1000 SIMRWA (T-bill stand-in, priced at live USTRY) |
-| 0:40–1:05 | Business | Supply 1000 SIMRWA | Collateral lands in the official Blend V2 pool; health factor appears |
+| 0:40–1:05 | Business | Supply 1000 SIMTBILL | Collateral lands in the official Blend V2 pool; health factor appears |
 | 1:05–1:25 | Business | Prepare a 700 SIMUSDC payment to the supplier | Exact amount, recipient and expiry |
 | 1:25–1:45 | Approver | Approve the payment | Separate signer; nothing moves yet |
 | 1:45–2:05 | Business | Borrow and pay supplier | One transaction: Blend borrow and supplier transfer |

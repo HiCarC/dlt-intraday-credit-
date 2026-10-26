@@ -15,6 +15,7 @@ import {
 } from "./treasury-chain";
 import {
   amount,
+  assetLabel,
   fixed,
   format,
   grouped,
@@ -411,7 +412,7 @@ function App() {
   const can = !!m && !busy;
   const loading = (key: string) => (active === key ? "loading" : undefined);
   const row = (k: string) => view?.rows.find((r: any) => r.key === k);
-  const code = (k: string) => m?.assets[k]?.code ?? k;
+  const code = (k: string) => assetLabel(m?.assets[k]?.code ?? k);
   const codeOf = (contract: string) =>
     code(
       Object.keys(m?.contracts ?? {}).find(
@@ -1038,14 +1039,15 @@ function App() {
             <details>
               <summary>Details</summary>
               <p>
-                <strong>Production routes blocked.</strong> SIMRWA, SIMUSDC and
+                <strong>Production routes blocked.</strong> SIMTBILL, SIMUSDC and
                 SIMUSDT0 are synthetic. The pool runs the official Blend V2 WASM;
                 backstop data and lending capital are fixtures.{" "}
                 {redstone
-                  ? "Prices relay RedStone mainnet USTRY, USDC and USDT0 observations through a testnet publisher. SIMRWA tracks the USTRY reference; this does not provide token backing or direct RedStone verification on testnet."
+                  ? "Prices relay RedStone mainnet USTRY, USDC and USDT0 observations through a testnet publisher. SIMTBILL tracks the USTRY reference; this does not provide token backing or direct RedStone verification on testnet."
                   : "Prices are synthetic fixtures."}{" "}
                 No formally eligible security, real USDC/USDT0 route or issuer
-                agreement is established.
+                agreement is established. SIMTBILL is the demo label for the
+                SIMRWA asset shown in Freighter.
               </p>
             </details>
           </div>
@@ -1758,7 +1760,7 @@ function App() {
                           amount: amount(value),
                         });
                         setWithdrawQuote(
-                          `${format(received)} SIMRWA would be returned at ${new Date().toISOString()}; no transaction submitted. Re-simulate before signing.`,
+                          `${format(received)} ${code("collateral")} would be returned at ${new Date().toISOString()}; no transaction submitted. Re-simulate before signing.`,
                         );
                       }, "simulate")
                     }
@@ -1871,7 +1873,7 @@ function App() {
                 <tbody>
                   {["collateral", "usd", "usdt"].map((k) => {
                     const r = row(k);
-                    const [name, note] = (m?.assets[k]?.label ?? k).split(" — ");
+                    const [name, note] = assetLabel(m?.assets[k]?.label ?? k).split(" — ");
                     return (
                       <tr key={k}>
                         <th scope="row">
@@ -2029,7 +2031,7 @@ function App() {
                       )}
                       {i.amount && (
                         <small>
-                          {units(i.amount)} SIMRWA
+                          {units(i.amount)} {code("collateral")}
                         </small>
                       )}
                     </header>

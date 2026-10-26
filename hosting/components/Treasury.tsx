@@ -14,7 +14,7 @@ import {
   trustSyntheticAssets,
   type Manifest,
 } from "./treasury-chain";
-import { amount, format, pretty, short } from "./display";
+import { amount, assetLabel, format, pretty, short } from "./display";
 import "./style.css";
 export default function App() {
   const [m, setM] = useState<Manifest>(),
@@ -162,10 +162,11 @@ export default function App() {
       <h1>Treasury Credit on Blend</h1>
       <p>One business controller · shared Blend custody · Stellar testnet</p>
       <p role="note">
-        <strong>Production routes blocked.</strong> SIMRWA, SIMUSDC and SIMUSDT0
+        <strong>Production routes blocked.</strong> SIMTBILL, SIMUSDC and SIMUSDT0
         are synthetic. The pool runs the official Blend V2 WASM; prices,
         backstop data and lending capital are fixtures. No formally eligible
         security, real USDC/USDT0 route or issuer agreement is established.
+        SIMTBILL is the demo label for the SIMRWA asset shown in Freighter.
       </p>
       <button
         disabled={!can}
@@ -306,7 +307,7 @@ export default function App() {
               const r = view?.rows.find((r: any) => r.key === k);
               return (
                 <tr key={k}>
-                  <td>{m?.assets[k]?.label ?? k}</td>
+                  <td>{assetLabel(m?.assets[k]?.label ?? k)}</td>
                   <td>{r ? format(r.wallet) : "Unavailable"}</td>
                   <td>{r ? format(r.col) : "Unavailable"}</td>
                   <td>
@@ -354,7 +355,7 @@ export default function App() {
                 amount: amount(value),
               });
               setWithdrawQuote(
-                `${format(received)} SIMRWA would be returned at ${new Date().toISOString()}; no transaction submitted. Re-simulate before signing.`,
+                `${format(received)} ${assetLabel(m!.assets.collateral.code)} would be returned at ${new Date().toISOString()}; no transaction submitted. Re-simulate before signing.`,
               );
             })
           }
