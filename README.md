@@ -4,7 +4,7 @@ A business supplies synthetic collateral to an official Blend V2 pool. A separat
 
 **This is a testnet prototype.** SIMRWA, SIMUSDC and SIMUSDT0 have no security backing and are not real USDC/USDT0. Prices, backstop responses and liquidity are fixtures. No institutional identity verification, regulatory acceptance, real capital route or production readiness is claimed.
 
-## Architecture
+## Architecture 
 
 ```mermaid
 flowchart LR
