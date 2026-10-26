@@ -47,6 +47,9 @@ const payments = [
   ]),
 ];
 let role = "business";
+// Like the private API: /logout ends the session, /login starts one, and /session
+// answers 401 in between. Each page opens with an existing session.
+let signedIn = true;
 const responses = {
   "/status": () => ({
     network: "testnet",
@@ -60,14 +63,14 @@ const responses = {
   "/route-status": () => ({
     admission: { active: true, expires_at: String(now + 6 * 86400) },
   }),
-  "/session": () => ({ address: m[role], role }),
+  "/session": () => (signedIn ? { address: m[role], role } : undefined),
   "/payments": () => payments,
   "/suppliers": () => [{ address: m.supplier, active: true }],
   "/monitor": () => null,
   "/incidents": () => [],
   "/challenge": () => ({ id: "mock", message: "Mocked login challenge" }),
-  "/login": () => ({ address: m[role], role }),
-  "/logout": () => ({ ok: true }),
+  "/login": () => ((signedIn = true), { address: m[role], role }),
+  "/logout": () => ((signedIn = false), { ok: true }),
 };
 const sections = ["overview", "position", "payments", "route", "monitoring"];
 const browser = await chromium.launch({
@@ -75,6 +78,7 @@ const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
 });
 async function open(viewport) {
+  signedIn = true;
   const context = await browser.newContext({ viewport });
   await context.route(/fonts\.(googleapis|gstatic)\.com/, (route) =>
     route.fulfill({ contentType: "text/css", body: "" }),
@@ -101,9 +105,12 @@ async function open(viewport) {
     const path =
       "/" + new URL(route.request().url()).pathname.split("/api/treasury/")[1];
     const reply = responses[path];
-    return reply
-      ? route.fulfill({ json: reply() })
-      : route.fulfill({ status: 404, json: { error: "Unmocked " + path } });
+    if (!reply)
+      return route.fulfill({ status: 404, json: { error: "Unmocked " + path } });
+    const body = reply();
+    return body === undefined
+      ? route.fulfill({ status: 401, json: { error: "Wallet login required" } })
+      : route.fulfill({ json: body });
   });
   await context.exposeBinding("walletBridge", async (_, r) => {
     const publicKey = m[role];
@@ -281,6 +288,9 @@ async function paymentCards() {
   assert.deepEqual(await badges("6"), ["Paid to supplier"]);
   for (const name of [approve, pay, revoke])
     assert.equal(await button("6", name).count(), 0, `paid card shows ${name}`);
+  // Reconciliation of a settled payment lives in the row's Details disclosure.
+  assert.equal(await button("6", reconcile).count(), 0);
+  await card("6").locator("details.more > summary").click();
   assert.equal(await button("6", reconcile).count(), 1);
   console.log("ok   paid payments keep actions hidden");
   assert.deepEqual(errors, []);
