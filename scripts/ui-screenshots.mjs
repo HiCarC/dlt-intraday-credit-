@@ -163,6 +163,8 @@ try {
   }
   {
     const { context, page } = await open("business", desktop);
+    for (const name of ["Withdraw through Blend health checks", "Repay accrued debt (amount is debit limit)", "Supply to Blend", "Borrow and pay supplier atomically"])
+      if ((await page.getByRole("button", { name, exact: name !== "Borrow and pay supplier atomically" }).count()) < 1) problems.push(`business: button "${name}" not found`);
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
     const step = desktop.height - 120; // overlap so nothing hides under the sticky masthead
     const slices = Math.ceil((height - desktop.height) / step) + 1;
@@ -182,7 +184,11 @@ try {
     await context.close();
   }
   {
+    // Shortened visible labels must keep their full accessible names.
     const { context, page } = await open("approver", desktop);
+    for (const name of ["Approve or renew testnet route", "Observe and maintain demo now", "Prepare exact payment"])
+      if ((await page.getByRole("button", { name, exact: true }).count()) !== 1) problems.push(`approver: button "${name}" not found exactly once`);
+    if ((await page.getByText("Application pause: false").count()) !== 1) problems.push("approver: Application pause text missing");
     await shot(page, "03-approver-desktop.png", "approver · desktop 1440×900 · first viewport, cheque awaiting approval");
     const y = await page.evaluate(() => document.getElementById("route").getBoundingClientRect().top + scrollY - 69);
     await shot(page, "04-approver-route.png", "approver · desktop 1440×900 · route expiring in 20 h and open issuer incident", y);
@@ -203,6 +209,14 @@ try {
     for (let i = 0; i < 3; i++) await shot(page, `07-business-mobile-${i + 1}.png`, `business · mobile 390×844 · slice ${i + 1}/3`, i * (mobile.height - 140));
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (overflow > 0) problems.push(`business mobile: horizontal overflow ${overflow}px`);
+    await context.close();
+  }
+  for (const [viewport, file, label] of [[desktop, "08-submission-desktop.png", "desktop 1440×900"], [mobile, "09-submission-mobile.png", "mobile 390×844"]]) {
+    const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    await page.goto(`${base}submission.html`);
+    await page.evaluate(() => document.fonts.ready);
+    await shot(page, file, `submission.html · ${label} · judges' walkthrough, first viewport`);
     await context.close();
   }
   writeFileSync(resolve(out, "manifest.json"), JSON.stringify(manifest, null, 2));

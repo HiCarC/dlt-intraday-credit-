@@ -517,7 +517,7 @@ function App() {
         }
       : presentedState?.next === "pay"
         ? {
-            kicker: "Ready to pay",
+            kicker: "Step 3 of 3 · Business borrows and pays",
             tone: "",
             title: business
               ? "One approved payment is ready to pay."
@@ -525,7 +525,7 @@ function App() {
           }
         : presentedState
           ? {
-              kicker: "Awaiting approval",
+              kicker: "Step 2 of 3 · Approver approves onchain",
               tone: "",
               title: approver
                 ? "A prepared payment awaits your approval."
@@ -568,6 +568,7 @@ function App() {
       suppliers.some((x) => x.address === p.payment?.recipient && x.active);
     const left = expires - nowSec;
     return (
+      <>
       <section
         className={cx("cheque", sample && "sample", !p && !sample && "blank")}
         aria-label={
@@ -588,7 +589,8 @@ function App() {
                     ? `${Math.max(1, Math.floor(left / 60))} min`
                     : until(expires, now).replace(/^in /, "")}
                 </span>{" "}
-                · {clock(expires)} · {sourceLabel(p.source)}
+                · {clock(expires)}
+                <span className="cq-source"> · {sourceLabel(p.source)}</span>
               </>
             ) : sample ? (
               "Example · how an approved payment is presented"
@@ -596,12 +598,13 @@ function App() {
               "No payment presented"
             )}
           </p>
-          <p className="cq-mark">Specimen · testnet · no value</p>
+          <p className="cq-mark" aria-label="Specimen, testnet, no value">
+            Specimen
+          </p>
         </div>
         <div className="cq-top">
           <p className="issuer">
             Blend Treasury Credit
-            <span>Supplier payment authorization · Stellar testnet</span>
           </p>
           <p className="cq-no">
             No. <code title={p?.id}>{p ? hashShort(p.id) : "—"}</code>
@@ -661,6 +664,7 @@ function App() {
             </p>
           </div>
         </div>
+      </section>
         {p && s && (
           <div className="cq-act">
             {routeBlocked ? (
@@ -705,10 +709,79 @@ function App() {
             <a href="#new-payment">New payment</a>
           </p>
         )}
-      </section>
+      </>
     );
   };
   const others = payments.length - (presented ? 1 : 0);
+  const day = (seconds: unknown) =>
+    new Date(Number(seconds) * 1000).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "short",
+      timeZone: "UTC",
+    });
+  const checks = [
+    {
+      label: "Route admission",
+      bad: admissionTone === "bad",
+      value:
+        (
+          {
+            APPROVED_TESTNET: "Approved",
+            EXPIRED: "Expired",
+            "SUSPENDED / NOT APPROVED": "Suspended",
+          } as Record<string, string>
+        )[admissionState] ?? "Unavailable",
+      note: admission
+        ? admission.active
+          ? `testnet only, to ${day(admission.expires_at)}`
+          : "payments blocked"
+        : undefined,
+    },
+    {
+      label: "Application",
+      bad: !!view?.config.paused,
+      value: view
+        ? view.config.paused
+          ? "Borrowing paused"
+          : "Borrowing open"
+        : "Unavailable",
+      note: undefined,
+    },
+    {
+      label: "Pool",
+      bad: !!view && !poolActive,
+      value: view ? (poolActive ? "Active" : "Restricted") : "Unavailable",
+      note: undefined,
+    },
+    {
+      label: "Oracle",
+      bad: !!view && !view.oracleUsable,
+      value: view ? (view.oracleUsable ? "Usable" : "Stale or missing") : "Unavailable",
+      note: undefined,
+    },
+    {
+      label: "Liquidation",
+      bad: !!view?.liquidatable || !!view?.auction,
+      value: !view?.oracleUsable
+        ? "Unavailable"
+        : view.liquidatable
+          ? "Eligible"
+          : "Not eligible",
+      note: view?.auction
+        ? "auction active"
+        : view?.auctionError
+          ? "auction read unavailable"
+          : undefined,
+    },
+  ];
+  const abnormal = checks.filter((c) => c.bad);
+  const statusLine = !view
+    ? "Status checks unavailable while chain reads are down"
+    : abnormal.length
+      ? "Other checks"
+      : routeOpen
+        ? `All systems normal · route approved to ${day(admission.expires_at)}`
+        : "All systems normal";
   const debtRows = (["usd", "usdt"] as const).filter(
     (k) => typeof row(k)?.debt === "bigint" && row(k)!.debt > 0n,
   );
@@ -897,6 +970,7 @@ function App() {
                   </a>
                 </p>
               )}
+              {!session && (
               <ol className="flow" aria-label="How a payment moves">
                 {(
                   [
@@ -920,6 +994,7 @@ function App() {
                   </li>
                 ))}
               </ol>
+              )}
             </div>
             <aside className="statement" aria-label="Position">
               <p className="label">Health factor</p>
@@ -980,120 +1055,43 @@ function App() {
                   </dd>
                 </div>
               </dl>
-              {redstone && (
-                <div aria-label="RedStone reference prices" className="prices">
-                  <p>
-                    <strong>RedStone reference prices: </strong>
-                  </p>
-                  <dl>
-                    {(
-                      [
-                        ["collateral", "USTRY"],
-                        ["usd", "USDC"],
-                        ["usdt", "USDT0"],
-                      ] as const
-                    ).map(([key, symbol]) => {
-                      const row = view?.rows.find((r: any) => r.key === key);
-                      return (
-                        <div key={key}>
-                          <dt>{symbol}:</dt>{" "}
-                          <dd>
-                            {row?.price
-                              ? `$${(Number(row.price.price) / 10 ** Number(view.oracleDecimals)).toFixed(7)}`
-                              : "Unavailable"}
-                          </dd>
-                        </div>
-                      );
-                    })}
-                  </dl>
-                  <p className="relay">
-                    Relay observation:{" "}
-                    {view?.rows[0]?.price
-                      ? new Date(
-                          Number(view.rows[0].price.timestamp) * 1000,
-                        ).toISOString()
-                      : "Unavailable"}
-                    .
-                  </p>
-                </div>
-              )}
             </aside>
           </div>
           <section className="strip wrap" aria-label="System status">
-            <dl>
-              <Cell
-                label="Route admission"
-                tone={admissionTone === "bad" ? "bad" : undefined}
-                value={
-                  (
-                    {
-                      APPROVED_TESTNET: "Approved",
-                      EXPIRED: "Expired",
-                      "SUSPENDED / NOT APPROVED": "Suspended",
-                    } as Record<string, string>
-                  )[admissionState] ?? "Unavailable"
-                }
-                note={
-                  admission
-                    ? admission.active
-                      ? "testnet only"
-                      : "payments blocked"
-                    : "admission unavailable"
-                }
-              />
-              <Cell
-                label="Application pause"
-                tone={view?.config.paused ? "bad" : undefined}
-                value={
-                  view ? <code>{String(view.config.paused)}</code> : "Unavailable"
-                }
-                note={
-                  view &&
-                  (view.config.paused ? "new borrowing stopped" : "borrowing open")
-                }
-              />
-              <Cell
-                label="Pool"
-                tone={view && !poolActive ? "bad" : undefined}
-                value={view ? (poolActive ? "Active" : "Restricted") : "Unavailable"}
-                note={view && `status ${view.pool.status}`}
-              />
-              <Cell
-                label="Oracle"
-                tone={view && !view.oracleUsable ? "bad" : undefined}
-                value={
-                  view ? (view.oracleUsable ? "Usable" : "Stale or missing") : "Unavailable"
-                }
-                note={view?.oracleUsable ? "under pool policy" : undefined}
-              />
-              <Cell
-                label="Liquidation"
-                tone={view?.liquidatable || view?.auction ? "bad" : undefined}
-                value={
-                  !view?.oracleUsable
-                    ? "Unavailable"
-                    : view.liquidatable
-                      ? "Eligible"
-                      : "Not eligible"
-                }
-                note={
-                  view?.auction
-                    ? "auction active"
-                    : view?.auctionError
-                      ? "auction read unavailable"
-                      : view
-                        ? "no auction"
-                        : undefined
-                }
-              />
-            </dl>
+            {abnormal.length > 0 && (
+              <dl className="cells abnormal">
+                {abnormal.map((c) => (
+                  <Cell key={c.label} label={c.label} value={c.value} note={c.note} tone="bad" />
+                ))}
+              </dl>
+            )}
+            <details className="status">
+              <summary>
+                {statusLine}
+                <span className="sr-only">
+                  {" "}
+                  · Application pause:{" "}
+                  {view ? String(view.config.paused) : "Unavailable"}
+                </span>
+              </summary>
+              <dl className="cells">
+                {checks.map((c) => (
+                  <Cell
+                    key={c.label}
+                    label={c.label}
+                    value={c.value}
+                    note={c.note}
+                    tone={c.bad ? "bad" : undefined}
+                  />
+                ))}
+              </dl>
+            </details>
           </section>
         </section>
 
         <Section
           id="payments"
           title="Payment register"
-          lede="Approval expires after ten minutes. Accounting changes require explicit onchain revocation; opaque/manual references are unverified payables."
         >
           <div className="register">
             <div className="register-head" aria-hidden="true">
@@ -1125,7 +1123,7 @@ function App() {
                   <button
                     key={h.hash}
                     className={cx(
-                      next === "reconcile" ? "primary" : "sm",
+                      next === "reconcile" ? "primary inline" : "sm",
                       loading(`reconcile:${p.id}`),
                     )}
                     disabled={!can || !session}
@@ -1141,7 +1139,8 @@ function App() {
                       )
                     }
                   >
-                    Reconcile submitted payment
+                    Reconcile<span className="sr-only"> submitted payment</span>
+                    {next === "reconcile" && <span aria-hidden="true"> →</span>}
                   </button>
                 ));
               const awaiting =
@@ -1166,7 +1165,13 @@ function App() {
                         <span aria-hidden="true">{hashShort(p.id)}</span>
                         <span className="sr-only">{p.id}</span>
                       </code>
-                      <small>{sourceLabel(p.source)}</small>
+                      {p.source === "manual-unverified-payable" ? (
+                        <sup title={sourceLabel(p.source)}>
+                          *<span className="sr-only"> {sourceLabel(p.source)}</span>
+                        </sup>
+                      ) : (
+                        <small>{sourceLabel(p.source)}</small>
+                      )}
                     </div>
                     <div className="c-payee">
                       <code title={p.payment?.recipient}>
@@ -1228,7 +1233,7 @@ function App() {
                     {!paid && (
                       <button
                         className={cx(
-                          next === "approve" && "primary",
+                          next === "approve" && "primary inline",
                           loading(`approve:${p.id}`),
                           (!approver || next !== "approve") && "sr-only",
                         )}
@@ -1236,13 +1241,14 @@ function App() {
                         disabled={!can || !approver}
                         onClick={() => approvePayment(p)}
                       >
-                        Approve exact onchain payment
+                        Approve<span className="sr-only"> exact onchain payment</span>
+                        <span aria-hidden="true"> →</span>
                       </button>
                     )}
                     {!paid && (
                       <button
                         className={cx(
-                          next === "pay" && "primary",
+                          next === "pay" && "primary inline",
                           loading(`pay:${p.id}`),
                           (!business || next !== "pay") && "sr-only",
                         )}
@@ -1250,7 +1256,8 @@ function App() {
                         disabled={!can || !business}
                         onClick={() => payPayment(p)}
                       >
-                        Borrow and pay supplier atomically
+                        Borrow and pay<span className="sr-only"> supplier atomically</span>
+                        <span aria-hidden="true"> →</span>
                       </button>
                     )}
                     {next === "reconcile" && reconcile}
@@ -1308,6 +1315,14 @@ function App() {
               );
             })}
           </div>
+          <p className="footnote">
+            {payments.some((p) => p.source === "manual-unverified-payable") && (
+              <>* Manual reference, unverified payable. </>
+            )}
+            Approval expires after ten minutes. Accounting changes require
+            explicit onchain revocation; opaque/manual references are
+            unverified payables.
+          </p>
           <div className="forms">
             <div className="form">
               <div className="form-head">
@@ -1316,9 +1331,8 @@ function App() {
               </div>
               <label className="field">
                 Supplier wallet
-                <textarea
+                <input
                   className="mono"
-                  rows={2}
                   spellCheck={false}
                   value={recipient}
                   onChange={(e) => setRecipient(e.target.value)}
@@ -1383,10 +1397,7 @@ function App() {
                 </ul>
               )}
               <p className="note">
-                {suppliers.length
-                  ? `${suppliers.length} supplier record${suppliers.length === 1 ? "" : "s"}.`
-                  : "No supplier records."}{" "}
-                A wallet attestation does not automatically prove invoice
+                {suppliers.length ? "" : "No supplier records. "}A wallet attestation does not automatically prove invoice
                 delivery.
               </p>
             </div>
@@ -1448,7 +1459,7 @@ function App() {
         <Section
           id="position"
           title="Collateral and debt"
-          lede="Blend health-checks every withdrawal. Simulation is authoritative."
+          lede="Blend health-checks every withdrawal."
         >
           {!business && (
             <Locked>
@@ -1460,7 +1471,6 @@ function App() {
             <div className="form">
               <div className="form-head">
                 <h3>Collateral</h3>
-                <span className="who-tag">{code("collateral")}</span>
               </div>
               <label className="field">
                 Collateral amount
@@ -1509,7 +1519,7 @@ function App() {
                     )
                   }
                 >
-                  Withdraw through Blend health checks
+                  Withdraw<span className="sr-only"> through Blend health checks</span>
                 </button>
               </div>
               <p className="note">
@@ -1767,7 +1777,7 @@ function App() {
                   }, "approve-route")
                 }
               >
-                Approve or renew testnet route
+                Approve or renew<span className="sr-only"> testnet route</span>
               </button>
               <button
                 className={cx("destructive", loading("suspend"), !approver && "sr-only")}
@@ -1791,7 +1801,6 @@ function App() {
           </div>
           <h3 className="list-title">
             Issuer incidents
-            {incidents.length > 0 && <span className="count">{incidents.length}</span>}
           </h3>
           {!incidents.length && (
             <p className="empty">
@@ -1868,7 +1877,6 @@ function App() {
         <Section
           id="monitoring"
           title="Monitoring"
-          lede="Liquidation exposure and unattended upkeep."
         >
           <dl className="facts">
             <dt>Auction</dt>
@@ -1892,6 +1900,48 @@ function App() {
                 "Unavailable"
               )}
             </dd>
+            {redstone && <dt>Reference prices</dt>}
+            {redstone && (
+              <dd>
+              {(
+                  <div aria-label="RedStone reference prices" className="prices">
+                    <p>
+                      <strong>RedStone reference prices: </strong>
+                    </p>
+                    <dl>
+                      {(
+                        [
+                          ["collateral", "USTRY"],
+                          ["usd", "USDC"],
+                          ["usdt", "USDT0"],
+                        ] as const
+                      ).map(([key, symbol]) => {
+                        const row = view?.rows.find((r: any) => r.key === key);
+                        return (
+                          <div key={key}>
+                            <dt>{symbol}:</dt>{" "}
+                            <dd>
+                              {row?.price
+                                ? `$${(Number(row.price.price) / 10 ** Number(view.oracleDecimals)).toFixed(7)}`
+                                : "Unavailable"}
+                            </dd>
+                          </div>
+                        );
+                      })}
+                    </dl>
+                    <p className="relay">
+                      Relay observation:{" "}
+                      {view?.rows[0]?.price
+                        ? new Date(
+                            Number(view.rows[0].price.timestamp) * 1000,
+                          ).toISOString()
+                        : "Unavailable"}
+                      .
+                    </p>
+                  </div>
+                )}
+              </dd>
+            )}
             <dt>Unattended monitoring</dt>
             <dd>
               <b>
@@ -1938,7 +1988,7 @@ function App() {
                 }, "tick")
               }
             >
-              Observe and maintain demo now
+              Observe and maintain<span className="sr-only"> demo now</span>
             </button>
             <button
               className={cx("destructive", loading("pause"), !approver && "sr-only")}
@@ -1954,7 +2004,7 @@ function App() {
             </button>
           </div>
           <details className="how">
-            <summary>How liquidation works on Blend</summary>
+            <summary>How liquidation works, reserve factors and oracle observations</summary>
             <p>
               Auctions are externally created and filled on Blend. This
               controller cannot restrict pool-wide liquidators or override an
@@ -1962,9 +2012,6 @@ function App() {
               withdrawal; issuer permission requirements remain an admission
               blocker.
             </p>
-          </details>
-          <details className="how">
-            <summary>Pool reserve factors, indices and oracle observations</summary>
             <pre>{view ? pretty(view) : "Unavailable"}</pre>
           </details>
         </Section>
