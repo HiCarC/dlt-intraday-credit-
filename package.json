@@ -4,6 +4,10 @@
   "type": "module",
   "packageManager": "pnpm@10.34.3",
   "scripts": {
+    "live:setup": "node scripts/live-setup.mjs",
+    "live:env": "node scripts/live-setup.mjs env",
+    "live:api": "node scripts/live-dev-api.mjs",
+    "live:e2e": "node scripts/live-e2e.mjs",
     "dev": "pnpm --filter permissioned-rwa-frontend dev",
     "build": "node scripts/blend-evidence-assets.mjs && pnpm --filter permissioned-rwa-frontend build",
     "contracts:build": "stellar contract build --locked",

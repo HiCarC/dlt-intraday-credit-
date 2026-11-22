@@ -1,0 +1,68 @@
+// End-to-end check of the live demo journey on Stellar testnet, using the exact
+// visitor-side code the web app runs. Server actions are called in-process.
+//   node scripts/live-e2e.mjs
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+const keyFile = ".demo-secrets/live-demo-keys.json";
+if (existsSync(keyFile)) {
+  const k = JSON.parse(readFileSync(keyFile, "utf8"));
+  process.env.LIVE_RWA_ISSUER_SECRET ??= k.rwaIssuer;
+  process.env.LIVE_USD_ISSUER_SECRET ??= k.usdIssuer;
+  process.env.LIVE_ORACLE_SECRET ??= k.oraclePublisher;
+}
+const server = await import("../lib/live/server.mjs");
+const v = await import("../lib/live/visitor.mjs");
+const m = server.m;
+const api = async (name, body) => {
+  const fn = { fund: server.fund, activate: server.activate, trade: server.trade, prices: server.prices }[name];
+  return name === "fund" ? fn(body) : fn(process.env, body);
+};
+const U = v.U;
+const t0 = Date.now();
+const log = (s) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1)}s] ${s}`);
+
+log(`prices: ${JSON.stringify(await api("prices", {}))}`);
+const w = v.newWallets();
+const controller = await v.onboard(m, w, api, (id, st, hash) => st !== "active" && log(`${id} ${st} ${hash ?? ""}`));
+log(`controller ${controller}`);
+let s = await v.snapshot(m, w, controller);
+assert.equal(s.wallet.usd, 10000n * U);
+assert.ok(s.wallet.kyc);
+
+const buy = await v.trade(m, w, api, "buy", "8000");
+log(`bought ${Number(buy.quote.units) / 1e7} TBILL @ ${Number(buy.quote.price) / 1e7}: ${buy.hash}`);
+s = await v.snapshot(m, w, controller);
+assert.equal(s.wallet.usd, 2000n * U);
+
+const lock = await v.lock(m, w, controller, s.wallet.tbill);
+log(`locked: ${lock.hash}`);
+s = await v.snapshot(m, w, controller);
+log(`borrowing power $${s.limitUsd.toFixed(2)}, available $${s.availableUsd.toFixed(2)}`);
+assert.ok(s.limitUsd > 7500, "ECMS haircut 0.5% => ~99.5% credit");
+
+const supplierBefore = s.supplierUsd;
+const p = await v.newPayment(m, w, controller, 1500n * U);
+try {
+  await v.executePayment(m, w, controller, p);
+  assert.fail("pay without approval must fail");
+} catch (e) {
+  log(`pay before approval rejected: ${e.message}`);
+}
+log(`approve: ${(await v.approvePayment(m, w, controller, p)).hash}`);
+log(`pay: ${(await v.executePayment(m, w, controller, p)).hash}`);
+s = await v.snapshot(m, w, controller);
+assert.equal(s.supplierUsd - supplierBefore, 1500n * U);
+assert.equal(s.wallet.usd, 2000n * U, "business cash unchanged");
+log(`debt ${Number(s.debt) / 1e7}, health ${s.health?.toFixed(2)}, apr ${(s.borrowApr * 100).toFixed(2)}%`);
+
+log(`repay: ${(await v.repayAll(m, w, controller)).hash}`);
+s = await v.snapshot(m, w, controller);
+assert.equal(s.debt, 0n);
+log(`unlock: ${(await v.unlock(m, w, controller, s.locked + U)).hash}`);
+s = await v.snapshot(m, w, controller);
+assert.equal(s.locked, 0n);
+const sell = await v.trade(m, w, api, "sell", (Number(s.wallet.tbill) / 1e7).toFixed(7));
+log(`sold: ${sell.hash}`);
+s = await v.snapshot(m, w, controller);
+log(`final cash $${Number(s.wallet.usd) / 1e7}, TBILL ${Number(s.wallet.tbill) / 1e7}`);
+log("E2E PASSED");

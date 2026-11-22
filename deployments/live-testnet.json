@@ -1,0 +1,437 @@
+{
+  "interfaceVersion": "live-demo-v1",
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "createdAt": "2026-11-22T18:02:42.553Z",
+  "guardian": "GCL4DRWFNCDYLIZNLMCBC7KTPHDZM7NUIXCEZEKL7S4FFFKQ43OUCY36",
+  "supplier": {
+    "name": "Acme Logistics Ltd.",
+    "address": "GCDWKYCTKBOMQWPNXPTSI7FU3TQGMYFPRYM7KH2FSCOEVADGZBYKVUN4"
+  },
+  "issuers": {
+    "rwa": "GBYX4P2IG7GLLXX3X3I3JG66LBN2R6RMGFZWSKSTBEOB2XI3STGEQ7MQ",
+    "usd": "GAHZOAMT6OI6FZS4BCDVLRKWJT7PXZY6AKR2LEMYJ2PVAR4UIOPUOPGV"
+  },
+  "oraclePublisher": "GCZCBEMENEMYNT2MPVI3L5VIL6G3QVRQXMIRRYXUBRDVKJKHB2XR5U7O",
+  "contracts": {
+    "collateral": "CDMSX4CGTTZQYYX7K2FJXNWG5GBOJWNP4X2NCQPIVRWZ7G45NK5XZO46",
+    "usd": "CBOPYKDD5UXPNH6LDVEJABMKVHNA6INJLQGS6RI2DVRGOQWVYTK37NTH",
+    "usdt": "CACZPLD5MEBMJGPSWKX5Z3T4BJASUEHJG5NSGQSJE4XWNMVTBI5RDDMV",
+    "oracle": "CBQPKN7VIQWEYVYWQNRRAAK4OYQFOWOAC6YUYFIYBELFGIBK3TMS73KV",
+    "pool": "CCXA562Y5ZYIO2ZTRKKZ3TCJ4GYFIOBJHSF3MYHDOJT67KTVKHFA7EBT"
+  },
+  "instrument": {
+    "cusip": "912797WJ2",
+    "name": "U.S. Treasury Bill 52-Week",
+    "issuer": "United States Department of the Treasury",
+    "term": "52-Week",
+    "auctionDate": "2026-09-29",
+    "issueDate": "2026-10-01",
+    "maturityDate": "2027-09-30",
+    "auctionDiscountRate": 4.4,
+    "auctionInvestmentRate": 4.616,
+    "auctionPrice": 95.551111,
+    "coupon": "zero",
+    "currency": "USD",
+    "haircutCategory": 1
+  },
+  "assets": {
+    "collateral": {
+      "code": "TBILL",
+      "issuer": "GBYX4P2IG7GLLXX3X3I3JG66LBN2R6RMGFZWSKSTBEOB2XI3STGEQ7MQ",
+      "name": "U.S. Treasury Bill 52-Week · CUSIP 912797WJ2",
+      "unit": "1.00 USD face value",
+      "reference": "U.S. Treasury Daily Treasury Bill Rates"
+    },
+    "usd": {
+      "code": "USDC",
+      "issuer": "GAHZOAMT6OI6FZS4BCDVLRKWJT7PXZY6AKR2LEMYJ2PVAR4UIOPUOPGV",
+      "name": "USD Coin (testnet demo)",
+      "reference": "RedStone USDC"
+    },
+    "usdt": {
+      "code": "USDT",
+      "issuer": "GAHZOAMT6OI6FZS4BCDVLRKWJT7PXZY6AKR2LEMYJ2PVAR4UIOPUOPGV",
+      "name": "Tether USD (testnet demo)",
+      "reference": "RedStone USDT0"
+    }
+  },
+  "risk": {
+    "haircut": 0.005,
+    "collateralFactor": 0.995,
+    "liabilityFactor": 1,
+    "schedule": "ECB/2015/35",
+    "bucket": "[0,1)",
+    "at": "2026-11-22T18:55:21.383Z"
+  },
+  "starterCashUsd": 10000,
+  "oraclePricing": {
+    "mode": "redstone-mainnet-mirror",
+    "contract": "CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF",
+    "rpcUrl": "https://soroban-rpc.mainnet.stellar.gateway.fm",
+    "maxAgeSeconds": 86400,
+    "source": "https://github.com/redstone-finance/redstone-oracles-monorepo/blob/main/packages/stellar-connector/deployments/stellarMultiFeed/redstone_sep_40-id.mainnet",
+    "references": {
+      "collateral": {
+        "symbol": "USTRY",
+        "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
+      },
+      "usd": {
+        "symbol": "USDC",
+        "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
+      },
+      "usdt": {
+        "symbol": "USDT0",
+        "asset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF"
+      }
+    },
+    "collateral": "U.S. Treasury Daily Treasury Bill Rates, interpolated to the days to maturity of the pledged bill"
+  },
+  "wasm": {
+    "pool": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+    "controller": "1bb53380b74784e358140b8eea5064350a3abf4a24251bc943672d0f86bc2068",
+    "oracle": "0d087ea94ba84136cb2ae3705e8436d63f4a24b0a09dfedcbaa219f8869279a2"
+  },
+  "synthetic": "All tokens are testnet demo tokens with no value. TBILL mirrors a real US Treasury bill (see instrument) and is priced from official Treasury quotes, but it is not a security and confers no claim. USDC/USDT here are not Circle or Tether tokens.",
+  "_setup": {
+    "fund": true,
+    "issuerFlags": {
+      "hash": "8c96af48709c49ee9c6d6196d8aedc09bf8805376c8c657c3d03e04ba727e42b",
+      "result": {
+        "status": "SUCCESS",
+        "txHash": "8c96af48709c49ee9c6d6196d8aedc09bf8805376c8c657c3d03e04ba727e42b",
+        "latestLedger": 5869385,
+        "latestLedgerCloseTime": "1795370566",
+        "oldestLedger": 5748426,
+        "oldestLedgerCloseTime": "1794765775",
+        "ledger": 5869385,
+        "createdAt": "1795370566",
+        "applicationOrder": 1,
+        "feeBump": false,
+        "envelopeXdr": {
+          "tx": {
+            "tx": {
+              "source_account": "GBYX4P2IG7GLLXX3X3I3JG66LBN2R6RMGFZWSKSTBEOB2XI3STGEQ7MQ",
+              "fee": 2000,
+              "seq_num": "25208790852829185",
+              "cond": {
+                "time": {
+                  "min_time": "0",
+                  "max_time": "1795370682"
+                }
+              },
+              "memo": "none",
+              "operations": [
+                {
+                  "source_account": null,
+                  "body": {
+                    "set_options": {
+                      "inflation_dest": null,
+                      "clear_flags": null,
+                      "set_flags": 11,
+                      "master_weight": null,
+                      "low_threshold": null,
+                      "med_threshold": null,
+                      "high_threshold": null,
+                      "home_domain": null,
+                      "signer": null
+                    }
+                  }
+                }
+              ],
+              "ext": "v0"
+            },
+            "signatures": [
+              {
+                "hint": "1b94cc48",
+                "signature": "80e9c32c34f153021350afee8e61049cf23735d6e2c7c0dbeff05e638ddcb72cbfaff072443660c37c503987d13bc3db621e1cc256525765419cc6d3e8988801"
+              }
+            ]
+          }
+        },
+        "resultXdr": {
+          "fee_charged": "100",
+          "result": {
+            "tx_success": [
+              {
+                "op_inner": {
+                  "set_options": "success"
+                }
+              }
+            ]
+          },
+          "ext": "v0"
+        },
+        "resultMetaXdr": {
+          "v4": {
+            "ext": "v0",
+            "tx_changes_before": [
+              {
+                "state": {
+                  "last_modified_ledger_seq": 5869385,
+                  "data": {
+                    "account": {
+                      "account_id": "GBYX4P2IG7GLLXX3X3I3JG66LBN2R6RMGFZWSKSTBEOB2XI3STGEQ7MQ",
+                      "balance": "99999999900",
+                      "seq_num": "25208790852829184",
+                      "num_sub_entries": 0,
+                      "inflation_dest": null,
+                      "flags": 0,
+                      "home_domain": "",
+                      "thresholds": "01000000",
+                      "signers": [],
+                      "ext": "v0"
+                    }
+                  },
+                  "ext": "v0"
+                }
+              },
+              {
+                "updated": {
+                  "last_modified_ledger_seq": 5869385,
+                  "data": {
+                    "account": {
+                      "account_id": "GBYX4P2IG7GLLXX3X3I3JG66LBN2R6RMGFZWSKSTBEOB2XI3STGEQ7MQ",
+                      "balance": "99999999900",
+                      "seq_num": "25208790852829185",
+                      "num_sub_entries": 0,
+                      "inflation_dest": null,
+                      "flags": 0,
+                      "home_domain": "",
+                      "thresholds": "01000000",
+                      "signers": [],
+                      "ext": {
+                        "v1": {
+                          "liabilities": {
+                            "buying": "0",
+                            "selling": "0"
+                          },
+                          "ext": {
+                            "v2": {
+                              "num_sponsored": 0,
+                              "num_sponsoring": 0,
+                              "signer_sponsoring_i_ds": [],
+                              "ext": {
+                                "v3": {
+                                  "ext": "v0",
+                                  "seq_ledger": 5869385,
+                                  "seq_time": "1795370566"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "ext": "v0"
+                }
+              }
+            ],
+            "operations": [
+              {
+                "ext": "v0",
+                "changes": [
+                  {
+                    "state": {
+                      "last_modified_ledger_seq": 5869385,
+                      "data": {
+                        "account": {
+                          "account_id": "GBYX4P2IG7GLLXX3X3I3JG66LBN2R6RMGFZWSKSTBEOB2XI3STGEQ7MQ",
+                          "balance": "99999999900",
+                          "seq_num": "25208790852829185",
+                          "num_sub_entries": 0,
+                          "inflation_dest": null,
+                          "flags": 0,
+                          "home_domain": "",
+                          "thresholds": "01000000",
+                          "signers": [],
+                          "ext": {
+                            "v1": {
+                              "liabilities": {
+                                "buying": "0",
+                                "selling": "0"
+                              },
+                              "ext": {
+                                "v2": {
+                                  "num_sponsored": 0,
+                                  "num_sponsoring": 0,
+                                  "signer_sponsoring_i_ds": [],
+                                  "ext": {
+                                    "v3": {
+                                      "ext": "v0",
+                                      "seq_ledger": 5869385,
+                                      "seq_time": "1795370566"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "ext": "v0"
+                    }
+                  },
+                  {
+                    "updated": {
+                      "last_modified_ledger_seq": 5869385,
+                      "data": {
+                        "account": {
+                          "account_id": "GBYX4P2IG7GLLXX3X3I3JG66LBN2R6RMGFZWSKSTBEOB2XI3STGEQ7MQ",
+                          "balance": "99999999900",
+                          "seq_num": "25208790852829185",
+                          "num_sub_entries": 0,
+                          "inflation_dest": null,
+                          "flags": 11,
+                          "home_domain": "",
+                          "thresholds": "01000000",
+                          "signers": [],
+                          "ext": {
+                            "v1": {
+                              "liabilities": {
+                                "buying": "0",
+                                "selling": "0"
+                              },
+                              "ext": {
+                                "v2": {
+                                  "num_sponsored": 0,
+                                  "num_sponsoring": 0,
+                                  "signer_sponsoring_i_ds": [],
+                                  "ext": {
+                                    "v3": {
+                                      "ext": "v0",
+                                      "seq_ledger": 5869385,
+                                      "seq_time": "1795370566"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "ext": "v0"
+                    }
+                  }
+                ],
+                "events": []
+              }
+            ],
+            "tx_changes_after": [],
+            "soroban_meta": null,
+            "events": [
+              {
+                "stage": "before_all_txs",
+                "event": {
+                  "ext": "v0",
+                  "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                  "type": "contract",
+                  "body": {
+                    "v0": {
+                      "topics": [
+                        {
+                          "symbol": "fee"
+                        },
+                        {
+                          "address": "GBYX4P2IG7GLLXX3X3I3JG66LBN2R6RMGFZWSKSTBEOB2XI3STGEQ7MQ"
+                        }
+                      ],
+                      "data": {
+                        "i128": "100"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "diagnostic_events": []
+          }
+        },
+        "events": {
+          "contractEventsXdr": [
+            []
+          ],
+          "transactionEventsXdr": [
+            {
+              "stage": "before_all_txs",
+              "event": {
+                "ext": "v0",
+                "contract_id": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+                "type": "contract",
+                "body": {
+                  "v0": {
+                    "topics": [
+                      {
+                        "symbol": "fee"
+                      },
+                      {
+                        "address": "GBYX4P2IG7GLLXX3X3I3JG66LBN2R6RMGFZWSKSTBEOB2XI3STGEQ7MQ"
+                      }
+                    ],
+                    "data": {
+                      "i128": "100"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "trustlines": true,
+    "sacs": true,
+    "oracle": true,
+    "prices": true,
+    "pool": true,
+    "reserves": true,
+    "activatePool": {
+      "hash": "916d70389bfdaf9149bdc95316df9a30329da0213448d7d3ebf5f28a5ac67673",
+      "value": null
+    },
+    "authorizePool": {
+      "hash": "dde5be2e054caddb27149a152b007039d4eab513726ea001de077c17b386b3f6",
+      "value": null
+    },
+    "liquidity": true,
+    "treasuryWasm": true,
+    "instrument": {
+      "cusip": "912797WJ2",
+      "name": "U.S. Treasury Bill 52-Week",
+      "issuer": "United States Department of the Treasury",
+      "term": "52-Week",
+      "auctionDate": "2026-09-29",
+      "issueDate": "2026-10-01",
+      "maturityDate": "2027-09-30",
+      "auctionDiscountRate": 4.4,
+      "auctionInvestmentRate": 4.616,
+      "auctionPrice": 95.551111,
+      "coupon": "zero",
+      "currency": "USD",
+      "haircutCategory": 1
+    },
+    "risk": {
+      "haircut": 0.005,
+      "collateralFactor": 0.995,
+      "liabilityFactor": 1,
+      "schedule": "ECB/2015/35",
+      "bucket": "[0,1)",
+      "at": "2026-11-22T18:55:21.383Z"
+    },
+    "prices:ecms": true,
+    "pool:ecms": true,
+    "reserves:ecms": true,
+    "activatePool:ecms": {
+      "hash": "eecb9e107710cbc0cf237499d93d9aa639bed0121d449903a76ab50ac1e2fecd",
+      "value": null
+    },
+    "authorizePool:ecms": {
+      "hash": "79423528d3e690274f3f56f7a1fbf74570c54cd5b11991645190d8a29e0eb80f",
+      "value": null
+    },
+    "liquidity:ecms": true
+  }
+}

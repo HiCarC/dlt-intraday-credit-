@@ -1,0 +1,18 @@
+# Never upload keys or local data
+.demo-secrets
+.operator-secrets
+.treasury-data
+.stellar
+.env
+.env.*
+.claude
+# Not needed for the live demo build
+target
+hosting/node_modules
+hosting/.next
+evidence
+docs
+contracts/*/src
+node_modules
+frontend/node_modules
+frontend/dist
