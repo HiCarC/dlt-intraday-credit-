@@ -27,3 +27,9 @@
 /evidence/browser-video/
 
 /frontend/public/free-blend-envelope.json
+
+/.vercel
+.env*.local
+
+.vercel
+.env*

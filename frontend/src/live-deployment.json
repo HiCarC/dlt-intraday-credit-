@@ -1,0 +1,98 @@
+{
+  "interfaceVersion": "live-demo-v1",
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "createdAt": "2026-11-22T18:02:42.553Z",
+  "guardian": "GCL4DRWFNCDYLIZNLMCBC7KTPHDZM7NUIXCEZEKL7S4FFFKQ43OUCY36",
+  "supplier": {
+    "name": "Acme Logistics Ltd.",
+    "address": "GCDWKYCTKBOMQWPNXPTSI7FU3TQGMYFPRYM7KH2FSCOEVADGZBYKVUN4"
+  },
+  "issuers": {
+    "rwa": "GBYX4P2IG7GLLXX3X3I3JG66LBN2R6RMGFZWSKSTBEOB2XI3STGEQ7MQ",
+    "usd": "GAHZOAMT6OI6FZS4BCDVLRKWJT7PXZY6AKR2LEMYJ2PVAR4UIOPUOPGV"
+  },
+  "oraclePublisher": "GCZCBEMENEMYNT2MPVI3L5VIL6G3QVRQXMIRRYXUBRDVKJKHB2XR5U7O",
+  "contracts": {
+    "collateral": "CDMSX4CGTTZQYYX7K2FJXNWG5GBOJWNP4X2NCQPIVRWZ7G45NK5XZO46",
+    "usd": "CBOPYKDD5UXPNH6LDVEJABMKVHNA6INJLQGS6RI2DVRGOQWVYTK37NTH",
+    "usdt": "CACZPLD5MEBMJGPSWKX5Z3T4BJASUEHJG5NSGQSJE4XWNMVTBI5RDDMV",
+    "oracle": "CBQPKN7VIQWEYVYWQNRRAAK4OYQFOWOAC6YUYFIYBELFGIBK3TMS73KV",
+    "pool": "CCXA562Y5ZYIO2ZTRKKZ3TCJ4GYFIOBJHSF3MYHDOJT67KTVKHFA7EBT"
+  },
+  "instrument": {
+    "cusip": "912797WJ2",
+    "name": "U.S. Treasury Bill 52-Week",
+    "issuer": "United States Department of the Treasury",
+    "term": "52-Week",
+    "auctionDate": "2026-09-29",
+    "issueDate": "2026-10-01",
+    "maturityDate": "2027-09-30",
+    "auctionDiscountRate": 4.4,
+    "auctionInvestmentRate": 4.616,
+    "auctionPrice": 95.551111,
+    "coupon": "zero",
+    "currency": "USD",
+    "haircutCategory": 1
+  },
+  "assets": {
+    "collateral": {
+      "code": "TBILL",
+      "issuer": "GBYX4P2IG7GLLXX3X3I3JG66LBN2R6RMGFZWSKSTBEOB2XI3STGEQ7MQ",
+      "name": "U.S. Treasury Bill 52-Week · CUSIP 912797WJ2",
+      "unit": "1.00 USD face value",
+      "reference": "U.S. Treasury Daily Treasury Bill Rates"
+    },
+    "usd": {
+      "code": "USDC",
+      "issuer": "GAHZOAMT6OI6FZS4BCDVLRKWJT7PXZY6AKR2LEMYJ2PVAR4UIOPUOPGV",
+      "name": "USD Coin (testnet demo)",
+      "reference": "RedStone USDC"
+    },
+    "usdt": {
+      "code": "USDT",
+      "issuer": "GAHZOAMT6OI6FZS4BCDVLRKWJT7PXZY6AKR2LEMYJ2PVAR4UIOPUOPGV",
+      "name": "Tether USD (testnet demo)",
+      "reference": "RedStone USDT0"
+    }
+  },
+  "risk": {
+    "haircut": 0.005,
+    "collateralFactor": 0.995,
+    "liabilityFactor": 1,
+    "schedule": "ECB/2015/35",
+    "bucket": "[0,1)",
+    "at": "2026-11-22T18:55:21.383Z"
+  },
+  "starterCashUsd": 10000,
+  "oraclePricing": {
+    "mode": "redstone-mainnet-mirror",
+    "contract": "CBMGLKUQZVSAIL5CPDDAWSUY7MAKXISHMOZEVLMBUWBMFGHRJSR4WYRF",
+    "rpcUrl": "https://soroban-rpc.mainnet.stellar.gateway.fm",
+    "maxAgeSeconds": 86400,
+    "source": "https://github.com/redstone-finance/redstone-oracles-monorepo/blob/main/packages/stellar-connector/deployments/stellarMultiFeed/redstone_sep_40-id.mainnet",
+    "references": {
+      "collateral": {
+        "symbol": "USTRY",
+        "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
+      },
+      "usd": {
+        "symbol": "USDC",
+        "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"
+      },
+      "usdt": {
+        "symbol": "USDT0",
+        "asset": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF"
+      }
+    },
+    "collateral": "U.S. Treasury Daily Treasury Bill Rates, interpolated to the days to maturity of the pledged bill"
+  },
+  "wasm": {
+    "pool": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
+    "controller": "1bb53380b74784e358140b8eea5064350a3abf4a24251bc943672d0f86bc2068",
+    "oracle": "0d087ea94ba84136cb2ae3705e8436d63f4a24b0a09dfedcbaa219f8869279a2"
+  },
+  "synthetic": "All tokens are testnet demo tokens with no value. TBILL mirrors a real US Treasury bill (see instrument) and is priced from official Treasury quotes, but it is not a security and confers no claim. USDC/USDT here are not Circle or Tether tokens."
+}
