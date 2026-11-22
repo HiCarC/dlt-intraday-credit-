@@ -1,7 +1,7 @@
 # InstantRepo: Blend Treasury Credit on Stellar testnet
 
 > **Try it live:** https://instantrepo-three.vercel.app. No wallet needed; about 2 minutes.
-> Pledge a real US Treasury bill (valued daily from official Treasury quotes, Eurosystem/ECMS haircut) → pay a supplier with two-person approval → repay and release.
+> Pledge a real Eurosystem-eligible German government bill (Bubill DE000BU0E477, valued daily from ECB data, ECMS haircut) → pay a supplier in euro with two-person approval → repay and release.
 > Real smart contracts on Stellar testnet. See [docs/live-demo.md](docs/live-demo.md) for how it works and how to run or redeploy it.
 
 A business supplies synthetic collateral to an official Blend V2 pool. A separate approver authorizes an exact, expiring supplier payment; the business executes the matching borrow and supplier transfer atomically. Blend owns lending, interest, health, custody positions and standard auctions.

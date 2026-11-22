@@ -10,13 +10,24 @@ const EXPLORER = "https://stellar.expert/explorer/testnet";
 const txUrl = (h: string) => `${EXPLORER}/tx/${h}`;
 const acctUrl = (a: string) => `${EXPLORER}/${a.startsWith("C") ? "contract" : "account"}/${a}`;
 const amt = (n: number, dp = 2) => n.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
-const usd = (n: number) => `USD ${amt(n)}`;
+const eur = (n: number) => `EUR ${amt(n)}`;
 const units = (b: bigint) => fixed(b, 2);
 const num = (b: bigint) => Number(b) / 1e7;
 const pct = (n: number, dp = 2) => `${(n * 100).toFixed(dp)}%`;
 const per100 = (p: number) => (p * 100).toFixed(4);
 const utcNow = () => new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
-const inst = (m as any).instrument as { cusip: string; name: string; maturityDate: string; issueDate: string; term: string; auctionDiscountRate: number };
+const inst = (m as any).instrument as {
+  isin: string;
+  name: string;
+  shortName: string;
+  issuer: string;
+  maturityDate: string;
+  issueDate: string;
+  csd: string;
+  auction: { date: string; settlementDate: string; averagePrice: number; averageYield: number; volumeEurMn: number };
+};
+const CASH = (m as any).assets.cash.code as string;
+const BILL = (m as any).assets.collateral.code as string;
 const LEEWAY = 0.005;
 
 async function api(name: string, body?: unknown) {
@@ -49,9 +60,9 @@ function load(): Saved {
 
 const SETUP = [
   { id: "fund", label: "Create participant accounts", detail: "Treasurer and CFO keys generated in this browser; funded with testnet XLM" },
-  { id: "trust", label: "Open asset accounts", detail: "Trustlines for TBILL and USDC" },
+  { id: "trust", label: "Open asset accounts", detail: `Trustlines for ${BILL} and ${CASH}` },
   { id: "deploy", label: "Deploy treasury controller", detail: "Dedicated contract instance bound to the Blend pool" },
-  { id: "kyc", label: "Issuer allowlisting and funding", detail: "Holder authorised for TBILL; USD 10,000.00 credited" },
+  { id: "kyc", label: "Issuer allowlisting and funding", detail: `Holder authorised for ${BILL}; EUR 10,000.00 credited` },
   { id: "route", label: "Credit line approval", detail: "CFO admits the route for 30 days" },
 ] as const;
 type StepState = "idle" | "active" | "done" | "error";
@@ -160,7 +171,7 @@ function TopBar({ wallets, v, onReset }: { wallets: Wallets | null; v: any; onRe
         </span>
         <b>InstantRepo</b>
         <span className="sep" aria-hidden="true" />
-        <span className="product">Treasury-bill collateralised payments</span>
+        <span className="product">Collateralised payments · euro government bills</span>
       </div>
       <div className="top-meta">
         <span className="env">
@@ -195,10 +206,10 @@ function Landing({ onStart, steps, error, started, v }: { onStart: () => void; s
     <main className="landing">
       <section className="intro">
         <p className="kicker">Sandbox · Stellar Testnet</p>
-        <h1>Pay suppliers against US Treasury bills, without selling them.</h1>
+        <h1>Pay suppliers against German government bills, without selling them.</h1>
         <p className="lede">
-          A business pledges tokenised Treasury bills to a Blend lending pool. The bills are valued daily from official US Treasury quotes, and the Eurosystem (ECMS) haircut
-          is applied. Each supplier payment needs two signatures: the Treasurer and the CFO.
+          A business pledges a tokenised German Federal Treasury bill (Bubill), an asset on the ECB list of eligible collateral, to a Blend lending pool. The bill is
+          valued daily from the ECB euro area yield curve, and the Eurosystem (ECMS) haircut is applied. Each supplier payment needs two signatures: the Treasurer and the CFO.
         </p>
         {!started && (
           <div className="cta">
@@ -212,7 +223,7 @@ function Landing({ onStart, steps, error, started, v }: { onStart: () => void; s
         <Panel title="Process">
           <ol className="process-list">
             <li>
-              <span><b>Acquire collateral.</b> Buy the bill with USDC; settles delivery-versus-payment.</span>
+              <span><b>Acquire collateral.</b> Buy the bill with EURC; settles delivery-versus-payment.</span>
             </li>
             <li>
               <span><b>Pledge.</b> Supply the bill to the pool; credit line = market value × (1 − haircut).</span>
@@ -281,12 +292,14 @@ function Landing({ onStart, steps, error, started, v }: { onStart: () => void; s
           <KV
             rows={[
               ["Collateral", `${inst.name}`],
-              ["CUSIP", <span className="mono">{inst.cusip}</span>],
+              ["ISIN", <span className="mono">{inst.isin}</span>],
+              ["Issuer", "Federal Republic of Germany"],
               ["Maturity", inst.maturityDate],
               ["Price", v ? `${per100(v.quote.price)} per 100 (${v.quote.quoteDate})` : "—"],
-              ["Valuation", "Daily, U.S. Treasury official bill rates"],
-              ["Haircut", h !== undefined ? `${pct(h)} · ECMS category I, CQS 1–2, [0,1) years` : "—"],
-              ["Credit", "USDC borrowed from Blend V2 pool"],
+              ["Valuation", "Daily, ECB AAA euro area yield curve"],
+              ["Haircut", h !== undefined ? `${pct(h)} · ECMS category I, CQS 1, [0,1) years` : "—"],
+              ["ECB eligible list", v?.eligibility?.listed ? `Listed ${v.eligibility.listDate} · haircut ${pct(v.eligibility.haircut)}` : v ? "—" : "…"],
+              ["Credit", "EURC borrowed from Blend V2 pool"],
               ["Controls", "Dual signature per payment, issuer allowlist"],
             ]}
           />
@@ -301,7 +314,7 @@ function Landing({ onStart, steps, error, started, v }: { onStart: () => void; s
 function Statement({ s, v }: { s: Snapshot; v: any }) {
   const h = 1 - s.cFactor;
   const face = num(s.locked);
-  const cv = s.lockedUsd;
+  const cv = s.lockedValue;
   const cvah = cv * s.cFactor;
   const credit = num(s.debt);
   const coverage = credit > 0 ? cvah / credit : null;
@@ -311,19 +324,19 @@ function Statement({ s, v }: { s: Snapshot; v: any }) {
     <Panel title="Collateral statement" meta={<span className="mono">{utcNow()}</span>}>
       <KV
         rows={[
-          ["Instrument", <span>{inst.term} bill · <span className="mono">{inst.cusip}</span></span>],
+          ["Instrument", <span>{inst.shortName} · <span className="mono">{inst.isin}</span></span>],
           ["Nominal pledged", `${amt(face)} face`],
-          ["Price (on-chain oracle)", `${per100(s.price.tbill)}`],
-          ["Market value (CV)", usd(cv)],
+          ["Price (on-chain oracle, EUR)", `${per100(s.price.bill)}`],
+          ["Market value (CV)", eur(cv)],
           ["Valuation markdown", pct(0)],
           ["Haircut (H)", <span>{pct(h)} {v && (matches ? <Status tone="ok">ECMS</Status> : <Status tone="warn">Check</Status>)}</span>],
-          ["Collateral value after haircut", <b>{usd(cvah)}</b>, "strong"],
-          ["Credit outstanding", usd(credit)],
-          ["Available to draw", <b>{usd(Math.max(0, cvah - credit / s.lFactor))}</b>, "strong"],
+          ["Collateral value after haircut", <b>{eur(cvah)}</b>, "strong"],
+          ["Credit outstanding", eur(credit)],
+          ["Available to draw", <b>{eur(Math.max(0, cvah - credit / s.lFactor))}</b>, "strong"],
           ["Coverage ratio", coverage === null ? "—" : coverage > 99 ? "> 9,900%" : pct(coverage, 1)],
           [
             "Margin call",
-            credit === 0 ? <span className="muted">No credit outstanding</span> : call ? <Status tone="bad">Shortfall {usd(credit - cvah)}</Status> : <Status tone="ok">None</Status>,
+            credit === 0 ? <span className="muted">No credit outstanding</span> : call ? <Status tone="bad">Shortfall {eur(credit - cvah)}</Status> : <Status tone="ok">None</Status>,
           ],
         ]}
       />
@@ -365,7 +378,7 @@ function Haircut({ v }: { v: any }) {
           <h3>Eurosystem schedule (binding)</h3>
           <KV
             rows={[
-              ["Asset type", "Central government debt instrument"],
+              ["Asset type", "Central government debt instrument (Germany)"],
               ["Haircut category", "I"],
               [
                 "Credit assessment",
@@ -380,8 +393,21 @@ function Haircut({ v }: { v: any }) {
               ["Credit quality step", `CQS ${v.credit.cqs}`],
               ["Residual maturity", `${v.residualYears.toFixed(3)} years · bucket ${sched.bucket}`],
               ["Coupon structure", "Zero coupon"],
-              ["Valuation markdowns", "None: USD collateral against USD credit; official market price"],
+              ["Valuation markdowns", <span title={v.markdown.note}>None (EUR vs EUR; no theoretical markdown in category I)</span>],
               ["Applied haircut", <b>{pct(v.appliedHaircut)}</b>, "strong"],
+              [
+                "ECB eligible assets list",
+                v.eligibility?.listed ? (
+                  <span>
+                    {v.eligibility.haircutCategory} · {pct(v.eligibility.haircut)} ({v.eligibility.listDate}){" "}
+                    {v.reconciles ? <Status tone="ok">Reconciles</Status> : <Status tone="warn">Differs</Status>}
+                  </span>
+                ) : v.eligibility?.error ? (
+                  <span className="muted">Unavailable</span>
+                ) : (
+                  <Status tone="bad">Not listed</Status>
+                ),
+              ],
             ]}
           />
           <table className="table compact" aria-label="Category I haircut schedule, CQS 1-2">
@@ -412,8 +438,12 @@ function Haircut({ v }: { v: any }) {
             <a href={sched.source.url} target="_blank" rel="noreferrer">
               {sched.source.title}
             </a>
-            . The schedule in ECB/2026/27 applies from 30 Nov 2026 and is selected automatically by valuation date. US Treasury bills are not euro-denominated and are not
-            Eurosystem-eligible; the methodology is applied as if the bill were category I collateral.
+            . The schedule in ECB/2026/27 applies from 30 Nov 2026 and is selected automatically by valuation date. Euro area public sector assets keep the first-best
+            rating rule. Cross-checked daily against the{" "}
+            <a href={v.sources.eligible.url} target="_blank" rel="noreferrer">
+              {v.sources.eligible.title}
+            </a>
+            .
           </p>
         </div>
         <div>
@@ -434,7 +464,7 @@ function Haircut({ v }: { v: any }) {
             ]}
           />
           <pre className="formula">
-            {`r_w = ln P(d_t, τ) − ln P(d_{t−1}, τ),  P = 1 − d·τ,  τ = ${v.quote.days}/360
+            {`r_w = −(r_t(τ) − r_{t−1}(τ))·τ   (ln P = −r·τ, constant maturity τ = ${v.quote.days}/365)
 σ̃ = σ_w·√T2L     p̃ = 1 − (1 − PD)^(T2L/52)     ℓ = ln(1 − LGD)
 X ~ (1 − p̃)·N(0, σ̃²) + p̃·δ(ℓ)     H = 1 − exp(−ES_α(X)),  α = 1%`}
           </pre>
@@ -465,7 +495,7 @@ function Chart({ points }: { points: { date: string; price: number }[] }) {
   const d = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.price).toFixed(1)}`).join(" ");
   return (
     <figure className="chart">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`Price of ${inst.cusip}, ${points[0].date} to ${points[points.length - 1].date}`}>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`Price of ${inst.isin}, ${points[0].date} to ${points[points.length - 1].date}`}>
         <line x1={P} x2={W - P} y1={y(hi)} y2={y(hi)} className="gl" />
         <line x1={P} x2={W - P} y1={y(lo)} y2={y(lo)} className="gl" />
         <path d={d} className="line" />
@@ -483,45 +513,41 @@ function Chart({ points }: { points: { date: string; price: number }[] }) {
 }
 function Market({ v }: { v: any }) {
   if (!v) return null;
-  const tenors = ["4W", "6W", "8W", "13W", "17W", "26W", "52W"];
   return (
-    <Panel title="Market data" className="wide" meta={<span>Quote {v.quote.quoteDate} · {v.quote.source ?? "U.S. Treasury"}</span>}>
+    <Panel title="Market data" className="wide" meta={<span>Quote {v.quote.quoteDate} · {v.quote.source}</span>}>
       <div className="cols">
         <div>
           <h3>
-            {inst.term} bill <span className="mono">{inst.cusip}</span>, price per 100
+            {inst.shortName} <span className="mono">{inst.isin}</span>, price per 100
           </h3>
           <Chart points={v.pricePath} />
           <KV
             rows={[
               ["Days to maturity", `${v.quote.days}`],
-              ["Discount rate (interpolated)", pct(v.quote.discount / 100, 3)],
-              ["Coupon-equivalent yield", pct(v.quote.yield / 100, 3)],
-              ["Price", `${per100(v.quote.price)} = 1 − d × ${v.quote.days}/360`],
-              ["Auction (" + inst.issueDate + ")", `${pct(inst.auctionDiscountRate / 100, 3)} discount`],
+              ["AAA spot rate r(t), continuous", pct(v.quote.curveRate, 3)],
+              ["Issue spread s (vs AAA at auction)", `${(v.quote.spread.spread * 1e4).toFixed(1)} bp`],
+              ["Money-market yield (act/360)", pct(v.quote.moneyMarketYield, 3)],
+              ["Price", `${per100(v.quote.price)} = exp(−(r + s) × ${v.quote.days}/365)`],
+              [`Auction ${inst.auction.date}`, `${inst.auction.averagePrice.toFixed(5)} avg · ${inst.auction.averageYield.toFixed(3)}% · EUR ${amt(inst.auction.volumeEurMn, 0)} mn`],
             ]}
           />
         </div>
         <div>
-          <h3>Official bill curve</h3>
+          <h3>ECB euro area AAA government curve</h3>
           <table className="table compact">
             <thead>
               <tr>
                 <th scope="col">Tenor</th>
                 <th scope="col" className="r">
-                  Bank discount
-                </th>
-                <th scope="col" className="r">
-                  Coupon equiv.
+                  Spot rate (cont.)
                 </th>
               </tr>
             </thead>
             <tbody>
-              {v.quote.curve.map((p: any, i: number) => (
-                <tr key={p.days}>
-                  <td>{tenors[[28, 42, 56, 91, 119, 182, 364].indexOf(p.days)] ?? `${p.days}d`}</td>
-                  <td className="r mono">{p.discount.toFixed(2)}</td>
-                  <td className="r mono">{p.ce.toFixed(2)}</td>
+              {v.quote.curve.map((p: any) => (
+                <tr key={p.t}>
+                  <td>{p.t < 1 ? `${Math.round(p.t * 12)}M` : `${p.t}Y`}</td>
+                  <td className="r mono">{p.r.toFixed(3)}</td>
                 </tr>
               ))}
             </tbody>
@@ -531,15 +557,15 @@ function Market({ v }: { v: any }) {
             <a href={v.sources.curve.url} target="_blank" rel="noreferrer">
               {v.sources.curve.title}
             </a>
-            ; history{" "}
-            <a href={`${v.sources.history.url}${v.model.series}`} target="_blank" rel="noreferrer">
-              {v.sources.history.title} ({v.model.series})
-            </a>
-            ; instrument{" "}
+; instrument{" "}
             <a href={v.sources.auction.url} target="_blank" rel="noreferrer">
               {v.sources.auction.title}
             </a>
-            .
+            ; FX{" "}
+            <a href={v.sources.fx.url} target="_blank" rel="noreferrer">
+              {v.sources.fx.title}
+            </a>
+            {v.fx?.usdPerEur ? ` (EUR/USD ${v.fx.usdPerEur} on ${v.fx.date})` : ""}.
           </p>
         </div>
       </div>
@@ -555,13 +581,13 @@ function Stress({ s, v }: { s: Snapshot; v: any }) {
   const face = example ? 10000 : num(s.locked);
   // Example: a fully drawn line (97% of collateral value after haircut).
   const credit = example ? Math.round(10000 * v.quote.price * (1 - v.appliedHaircut) * 0.97) : num(s.debt);
-  const tau = v.quote.days / 360;
-  const d0 = v.quote.discount / 100;
-  const price = Math.max(0, 1 - (d0 + bp / 10000) * tau);
+  const t = v.quote.t;
+  const r0 = v.quote.rate;
+  const price = Math.exp(-(r0 + bp / 10000) * t);
   const cvah = face * price * (1 - v.appliedHaircut);
   const cov = cvah / credit;
   const pStar = (credit * (1 - LEEWAY)) / (face * (1 - v.appliedHaircut));
-  const dStar = ((1 - pStar) / tau) * 10000 - d0 * 10000;
+  const dStar = (-Math.log(pStar) / t - r0) * 10000;
   return (
     <Panel title="Rate shock" meta={example ? "Example: 10,000 face, line 97% drawn" : "Current position"}>
       <label className="slider">
@@ -573,8 +599,8 @@ function Stress({ s, v }: { s: Snapshot; v: any }) {
       <KV
         rows={[
           ["Price per 100", per100(price)],
-          ["Collateral value after haircut", usd(cvah)],
-          ["Credit outstanding", usd(credit)],
+          ["Collateral value after haircut", eur(cvah)],
+          ["Credit outstanding", eur(credit)],
           ["Coverage", pct(cov, 1)],
           ["Margin call", cvah < credit * (1 - LEEWAY) ? <Status tone="bad">Yes</Status> : <Status tone="ok">No</Status>],
         ]}
@@ -594,10 +620,10 @@ function Stress({ s, v }: { s: Snapshot; v: any }) {
 // ---------- positions & ledger ----------
 function Positions({ s, controller }: { s: Snapshot; controller: string }) {
   const rows: [string, string, string, string, number][] = [
-    ["Treasurer wallet", "USDC", units(s.wallet?.usd ?? 0n), "1.0000", num(s.wallet?.usd ?? 0n)],
-    ["Treasurer wallet", `TBILL ${inst.cusip}`, units(s.wallet?.tbill ?? 0n), per100(s.price.tbill), num(s.wallet?.tbill ?? 0n) * s.price.tbill],
-    ["Pledged (Blend pool)", `TBILL ${inst.cusip}`, units(s.locked), per100(s.price.tbill), s.lockedUsd],
-    ["Borrowed (Blend pool)", "USDC", units(s.debt), "1.0000", -num(s.debt)],
+    ["Treasurer wallet", CASH, units(s.wallet?.cash ?? 0n), "1.0000", num(s.wallet?.cash ?? 0n)],
+    ["Treasurer wallet", `${BILL} ${inst.isin}`, units(s.wallet?.bill ?? 0n), per100(s.price.bill), num(s.wallet?.bill ?? 0n) * s.price.bill],
+    ["Pledged (Blend pool)", `${BILL} ${inst.isin}`, units(s.locked), per100(s.price.bill), s.lockedValue],
+    ["Borrowed (Blend pool)", CASH, units(s.debt), "1.0000", -num(s.debt)],
   ];
   const total = rows.reduce((a, r) => a + r[4], 0);
   return (
@@ -621,7 +647,7 @@ function Positions({ s, controller }: { s: Snapshot; controller: string }) {
               Price
             </th>
             <th scope="col" className="r">
-              Value (USD)
+              Value (EUR)
             </th>
           </tr>
         </thead>
@@ -645,7 +671,7 @@ function Positions({ s, controller }: { s: Snapshot; controller: string }) {
           </tr>
         </tfoot>
       </table>
-      <p className="fine">Borrow rate {pct(s.borrowApr)} APR (Blend reserve curve). TBILL price is per 1.00 face, shown per 100.</p>
+      <p className="fine">Borrow rate {pct(s.borrowApr)} APR (Blend reserve curve). {BILL} price is per EUR 1.00 face, shown per 100.</p>
     </Panel>
   );
 }
@@ -688,13 +714,13 @@ function Ledger({ items }: { items: Entry[] }) {
 
 // ---------- workflow ----------
 type Act = (id: string, label: string, signer: string, fn: () => Promise<{ hash?: string; detail?: string } | void>) => Promise<boolean>;
-const available = (s: Snapshot) => Math.max(0, s.limitUsd - num(s.debt) / s.lFactor) * s.lFactor;
+const available = (s: Snapshot) => Math.max(0, s.limit - num(s.debt) / s.lFactor) * s.lFactor;
 
 function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved: Saved; setSaved: (f: (x: Saved) => Saved) => void; act: Act; busy: string | null; error: { id: string; msg: string } | null }) {
   const w = saved.wallets!,
     c = saved.controller!;
-  const cash = num(s.wallet?.usd ?? 0n);
-  const walletT = s.wallet?.tbill ?? 0n;
+  const cash = num(s.wallet?.cash ?? 0n);
+  const walletT = s.wallet?.bill ?? 0n;
   const p = saved.payment;
   const done = {
     buy: walletT > 0n || s.locked > 0n || saved.paidOnce,
@@ -736,13 +762,13 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
     buy: (
       <>
         <p className="task-lede">
-          Purchase {inst.term} bill <span className="mono">{inst.cusip}</span> at {per100(s.price.tbill)} per 100. Settlement is delivery-versus-payment in one transaction.
+          Purchase {inst.shortName} <span className="mono">{inst.isin}</span> at {per100(s.price.bill)} per 100. Settlement is delivery-versus-payment in one transaction.
         </p>
         <Field
-          label="Consideration (USDC)"
+          label={`Consideration (${CASH})`}
           value={buyAmt}
           onChange={setBuyAmt}
-          unit="USDC"
+          unit={CASH}
           presets={[
             ["2,000", "2000"],
             ["5,000", "5000"],
@@ -752,8 +778,8 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         />
         <KV
           rows={[
-            ["Nominal (face) received", `${amt(buyN / (s.price.tbill || 1))}`],
-            ["Cash balance after", usd(cash - buyN)],
+            ["Nominal (face) received", `${amt(buyN / (s.price.bill || 1))}`],
+            ["Cash balance after", eur(cash - buyN)],
           ]}
         />
         <div className="actions">
@@ -763,18 +789,18 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
             onClick={() =>
               act("buy", "Collateral purchased (DvP)", "Treasurer + Issuer", async () => {
                 const r = await V.trade(m, w, api, "buy", buyAmt);
-                return { hash: r.hash, detail: `${usd(Number(r.quote.usd) / 1e7)} for ${amt(Number(r.quote.units) / 1e7)} face @ ${per100(Number(r.quote.price) / 1e7)}` };
+                return { hash: r.hash, detail: `${eur(Number(r.quote.cash) / 1e7)} for ${amt(Number(r.quote.units) / 1e7)} face @ ${per100(Number(r.quote.price) / 1e7)}` };
               })
             }
           >
             Execute purchase
           </Btn>
-          {buyN > cash && <span className="hint">Exceeds cash balance of {usd(cash)}.</span>}
+          {buyN > cash && <span className="hint">Exceeds cash balance of {eur(cash)}.</span>}
         </div>
         {err("buy")}
         <OnChain>
-          One classic Stellar transaction with two payment operations: USDC from the Treasurer to the issuer, TBILL from the issuer to the Treasurer. The issuer pre-signs; the
-          Treasurer co-signs after checking both legs. TBILL is permissioned: only allowlisted holders can receive it.
+          One classic Stellar transaction with two payment operations: {CASH} from the Treasurer to the issuer, {BILL} from the issuer to the Treasurer. The issuer pre-signs; the
+          Treasurer co-signs after checking both legs. {BILL} is permissioned: only allowlisted holders can receive it.
         </OnChain>
       </>
     ),
@@ -786,9 +812,9 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         <Field label="Nominal to pledge" value={lockAmt} onChange={setLockAmt} unit="face" presets={walletT > 0n ? [["All", String(Math.floor(num(walletT) * 100) / 100)]] : []} />
         <KV
           rows={[
-            ["Market value", usd(lockN * s.price.tbill)],
-            [`Haircut ${pct(1 - s.cFactor)}`, `(${amt(lockN * s.price.tbill * (1 - s.cFactor))})`],
-            ["Credit line added", <b>{usd(lockN * s.price.tbill * s.cFactor)}</b>, "strong"],
+            ["Market value", eur(lockN * s.price.bill)],
+            [`Haircut ${pct(1 - s.cFactor)}`, `(${amt(lockN * s.price.bill * (1 - s.cFactor))})`],
+            ["Credit line added", <b>{eur(lockN * s.price.bill * s.cFactor)}</b>, "strong"],
           ]}
         />
         <div className="actions">
@@ -807,11 +833,11 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
           >
             Pledge collateral
           </Btn>
-          {walletT === 0n && <span className="hint">No TBILL in wallet. Complete step 1 first.</span>}
+          {walletT === 0n && <span className="hint">No {BILL} in wallet. Complete step 1 first.</span>}
         </div>
         {err("lock")}
         <OnChain>
-          <code>controller.supply(amount)</code> moves TBILL from the Treasurer to the controller and supplies it as collateral to the Blend V2 pool (
+          <code>controller.supply(amount)</code> moves {BILL} from the Treasurer to the controller and supplies it as collateral to the Blend V2 pool (
           <code>submit</code>, request type 2). Requires an active credit-line approval by the CFO.
         </OnChain>
       </>
@@ -835,7 +861,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
             </tr>
             <tr>
               <th scope="row">Amount</th>
-              <td>{p && !drafting ? <b>{usd(pAmt)}</b> : "—"}</td>
+              <td>{p && !drafting ? <b>{eur(pAmt)}</b> : "—"}</td>
             </tr>
             <tr>
               <th scope="row">Funding</th>
@@ -846,10 +872,10 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         {drafting && (
           <>
             <Field
-              label="Amount (USDC)"
+              label={`Amount (${CASH})`}
               value={payAmt}
               onChange={setPayAmt}
-              unit="USDC"
+              unit={CASH}
               presets={[
                 ["500", "500"],
                 ["1,500", "1500"],
@@ -864,13 +890,13 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
                     const draft = await V.newPayment(m, w, c, V.toUnits(payAmt));
                     setSaved((x) => ({ ...x, payment: { ...draft, status: "requested" } }));
                     setAnother(false);
-                    return { detail: `${draft.ref} · ${usd(payN)} to ${m.supplier.name}` };
+                    return { detail: `${draft.ref} · ${eur(payN)} to ${m.supplier.name}` };
                   })
                 }
               >
                 Submit for approval
               </Btn>
-              {payN > avail && <span className="hint">Exceeds available credit of {usd(avail)}.</span>}
+              {payN > avail && <span className="hint">Exceeds available credit of {eur(avail)}.</span>}
             </div>
           </>
         )}
@@ -916,7 +942,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
                   act("approve", "Payment approved", "CFO", async () => {
                     const r = await V.approvePayment(m, w, c, p);
                     setSaved((x) => ({ ...x, payment: x.payment && { ...x.payment, status: "approved" } }));
-                    return { hash: r.hash, detail: `${p.ref} · ${usd(pAmt)}` };
+                    return { hash: r.hash, detail: `${p.ref} · ${eur(pAmt)}` };
                   })
                 }
               >
@@ -937,7 +963,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
                 act("execute", "Payment settled", "Treasurer", async () => {
                   const r = await V.executePayment(m, w, c, p);
                   setSaved((x) => ({ ...x, payment: x.payment && { ...x.payment, status: "paid" }, paidOnce: true }));
-                  return { hash: r.hash, detail: `${p.ref} · ${usd(pAmt)} to ${m.supplier.name}, funded by credit line` };
+                  return { hash: r.hash, detail: `${p.ref} · ${eur(pAmt)} to ${m.supplier.name}, funded by credit line` };
                 })
               }
             >
@@ -947,7 +973,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         )}
         {paid && p && (
           <Note tone="ok">
-            <b>Settled.</b> {m.supplier.name} received {usd(pAmt)}. The Treasurer&apos;s cash balance did not change; the payment was funded by the credit line at{" "}
+            <b>Settled.</b> {m.supplier.name} received {eur(pAmt)}. The Treasurer&apos;s cash balance did not change; the payment was funded by the credit line at{" "}
             {pct(s.borrowApr)} APR, with the bills still pledged.
             <div className="actions">
               {s.debt > 0n && (
@@ -976,8 +1002,8 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         {s.debt > 0n || s.locked > 0n ? (
           <KV
             rows={[
-              ["Credit outstanding (incl. interest)", <b>{usd(num(s.debt))}</b>, "strong"],
-              ["Cash available", usd(cash)],
+              ["Credit outstanding (incl. interest)", <b>{eur(num(s.debt))}</b>, "strong"],
+              ["Cash available", eur(cash)],
               ["Collateral pledged", `${units(s.locked)} face`],
             ]}
           />
@@ -993,7 +1019,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
             onClick={() =>
               act("repay", "Credit repaid", "Treasurer", async () => {
                 const r = await V.repayAll(m, w, c);
-                return { hash: r.hash, detail: usd(num(s.debt)) };
+                return { hash: r.hash, detail: eur(num(s.debt)) };
               })
             }
           >
@@ -1020,7 +1046,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
               onClick={() =>
                 act("sell", "Collateral sold (DvP)", "Treasurer + Issuer", async () => {
                   const r = await V.trade(m, w, api, "sell", (Math.floor(num(walletT) * 1e7) / 1e7).toFixed(7));
-                  return { hash: r.hash, detail: `${amt(num(walletT))} face for ${usd(Number(r.quote.usd) / 1e7)}` };
+                  return { hash: r.hash, detail: `${amt(num(walletT))} face for ${eur(Number(r.quote.cash) / 1e7)}` };
                 })
               }
             >
@@ -1034,7 +1060,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         {err("unlock")}
         {err("sell")}
         <OnChain>
-          <code>repay</code> transfers USDC to the pool and closes the liability (any excess is refunded). <code>withdraw</code> returns the collateral; Blend permits it only while
+          <code>repay</code> transfers {CASH} to the pool and closes the liability (any excess is refunded). <code>withdraw</code> returns the collateral; Blend permits it only while
           remaining credit stays covered.
         </OnChain>
       </>
@@ -1123,7 +1149,7 @@ export default function App() {
     const wallets = V.newWallets();
     try {
       const controller = await V.onboard(m, wallets, api, (id, s, hash) => setSetupSteps((x) => ({ ...x, [id]: { s, hash: hash ?? x[id]?.hash } })));
-      setSaved(() => ({ ...empty, wallets, controller, activity: [{ label: "Account opened", signer: "System", detail: "USD 10,000.00 credited · credit line approved", at: Date.now() }] }));
+      setSaved(() => ({ ...empty, wallets, controller, activity: [{ label: "Account opened", signer: "System", detail: "EUR 10,000.00 credited · credit line approved", at: Date.now() }] }));
     } catch (e: any) {
       setSetupError(e.message ?? String(e));
     }
@@ -1187,8 +1213,8 @@ export default function App() {
       )}
       <footer className="foot">
         <p>
-          Sandbox on Stellar testnet. TBILL mirrors U.S. Treasury bill {inst.cusip} and is priced from official Treasury quotes, but it is a demo token with no value or claim. USDC
-          here is not Circle USDC. Haircuts follow the Eurosystem schedule and calibration method; US Treasury bills are not Eurosystem-eligible collateral.
+          Sandbox on Stellar testnet. {BILL} mirrors German Bubill {inst.isin} (Eurosystem-eligible, haircut category I) and is valued from ECB data, but it is a demo token
+          with no value or claim. {CASH} here is not Circle EURC. Haircuts follow the Eurosystem schedule and calibration method.
         </p>
         <p>
           <a href="https://github.com/HiCarC/Stellar-2026-InstantRepo" target="_blank" rel="noreferrer">

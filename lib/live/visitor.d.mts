@@ -19,15 +19,15 @@ export type Payment = {
 };
 export type Snapshot = {
   at: number;
-  wallet: { xlm: number; tbill: bigint; usd: bigint; kyc: boolean } | null;
-  supplierUsd: bigint;
-  price: { tbill: number; usd: number; timestamp: number };
+  wallet: { xlm: number; bill: bigint; cash: bigint; kyc: boolean } | null;
+  supplierCash: bigint;
+  price: { bill: number; cash: number; timestamp: number };
   locked: bigint;
-  lockedUsd: number;
+  lockedValue: number;
   debt: bigint;
-  debtUsd: number;
-  limitUsd: number;
-  availableUsd: number;
+  debtValue: number;
+  limit: number;
+  available: number;
   health: number | null;
   cFactor: number;
   lFactor: number;
@@ -47,7 +47,7 @@ export function trade(
   api: Api,
   side: "buy" | "sell",
   amount: string,
-): Promise<{ hash: string; quote: { price: string; usd: string; units: string } }>;
+): Promise<{ hash: string; quote: { price: string; cash: string; units: string } }>;
 export function lock(m: any, w: Wallets, controller: string, units: bigint): Promise<Receipt>;
 export function unlock(m: any, w: Wallets, controller: string, units: bigint): Promise<Receipt>;
 export function newPayment(m: any, w: Wallets, controller: string, amountUnits: bigint): Promise<Payment>;
