@@ -18,14 +18,28 @@ const per100 = (p: number) => (p * 100).toFixed(4);
 const utcNow = () => new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
 const inst = (m as any).instrument as {
   isin: string;
+  wkn: string;
   name: string;
   shortName: string;
   issuer: string;
-  maturityDate: string;
+  issuerType: string;
+  pricingDate: string;
   issueDate: string;
-  csd: string;
-  auction: { date: string; settlementDate: string; averagePrice: number; averageYield: number; volumeEurMn: number };
+  maturityDate: string;
+  coupon: { rate: number; frequency: number; dayCount: string; firstCouponDate: string };
+  volumeEurMn: number;
+  orderBookEurMn: number;
+  listing: string;
+  infrastructure: { register: string; csd: string; settlement: string; agent: string; leads: string };
+  sources: Record<string, { title: string; url: string }>;
 };
+// Continuous spot rate (%) from the ECB curve points, linear in maturity (as on the server).
+function rateAt(points: { t: number; r: number }[], t: number) {
+  if (t <= points[0].t) return points[0].r;
+  for (let i = 1; i < points.length; i++)
+    if (t <= points[i].t) return points[i - 1].r + ((t - points[i - 1].t) / (points[i].t - points[i - 1].t)) * (points[i].r - points[i - 1].r);
+  return points[points.length - 1].r;
+}
 const CASH = (m as any).assets.cash.code as string;
 const BILL = (m as any).assets.collateral.code as string;
 const LEEWAY = 0.005;
@@ -62,7 +76,7 @@ const SETUP = [
   { id: "fund", label: "Create participant accounts", detail: "Treasurer and CFO keys generated in this browser; funded with testnet XLM" },
   { id: "trust", label: "Open asset accounts", detail: `Trustlines for ${BILL} and ${CASH}` },
   { id: "deploy", label: "Deploy treasury controller", detail: "Dedicated contract instance bound to the Blend pool" },
-  { id: "kyc", label: "Issuer allowlisting and funding", detail: `Holder authorised for ${BILL}; EUR 10,000.00 credited` },
+  { id: "kyc", label: "Registrar allowlisting and funding", detail: `Holder authorised for ${BILL}; EUR 10,000.00 in ${CASH} credited` },
   { id: "route", label: "Credit line approval", detail: "CFO admits the route for 30 days" },
 ] as const;
 type StepState = "idle" | "active" | "done" | "error";
@@ -151,11 +165,15 @@ const Status = ({ tone, children }: { tone: "ok" | "warn" | "bad" | "info"; chil
 function Note({ tone = "info", children }: { tone?: "ok" | "warn" | "bad" | "info"; children: React.ReactNode }) {
   return <div className={`note ${tone}`}>{children}</div>;
 }
-function OnChain({ children }: { children: React.ReactNode }) {
+// Contract calls for the open step, followed by the transaction ledger. Open by default.
+function OnChain({ children, items }: { children: React.ReactNode; items: Entry[] }) {
   return (
-    <details className="onchain">
-      <summary>Contract calls</summary>
-      <div>{children}</div>
+    <details className="onchain" open>
+      <summary>Contract calls and transaction ledger</summary>
+      <div>
+        <p>{children}</p>
+        <LedgerTable items={items} />
+      </div>
     </details>
   );
 }
@@ -171,7 +189,7 @@ function TopBar({ wallets, v, onReset }: { wallets: Wallets | null; v: any; onRe
         </span>
         <b>InstantRepo</b>
         <span className="sep" aria-hidden="true" />
-        <span className="product">Collateralised payments · euro government bills</span>
+        <span className="product">Collateralised payments · Eurosystem-eligible digital bonds</span>
       </div>
       <div className="top-meta">
         <span className="env">
@@ -206,10 +224,11 @@ function Landing({ onStart, steps, error, started, v }: { onStart: () => void; s
     <main className="landing">
       <section className="intro">
         <p className="kicker">Sandbox · Stellar Testnet</p>
-        <h1>Pay suppliers against German government bills, without selling them.</h1>
+        <h1>Pay suppliers against a Eurosystem-eligible digital bond, without selling it.</h1>
         <p className="lede">
-          A business pledges a tokenised German Federal Treasury bill (Bubill), an asset on the ECB list of eligible collateral, to a Blend lending pool. The bill is
-          valued daily from the ECB euro area yield curve, and the Eurosystem (ECMS) haircut is applied. Each supplier payment needs two signatures: the Treasurer and the CFO.
+          A business buys the ESM&apos;s digitally native 3.375% 2030 note delivery-versus-payment, pledges it to a Blend lending pool, and pays suppliers from the credit
+          line. The note is on the ECB list of eligible collateral. It is valued daily at its exchange price plus accrued interest, with the Eurosystem (ECMS) haircut applied.
+          Each supplier payment needs two signatures: the Treasurer and the CFO.
         </p>
         {!started && (
           <div className="cta">
@@ -223,10 +242,10 @@ function Landing({ onStart, steps, error, started, v }: { onStart: () => void; s
         <Panel title="Process">
           <ol className="process-list">
             <li>
-              <span><b>Acquire collateral.</b> Buy the bill with EURC; settles delivery-versus-payment.</span>
+              <span><b>Acquire collateral (DvP).</b> Buy the note against euro cash. Delivery and payment settle in one atomic transaction: both legs or neither.</span>
             </li>
             <li>
-              <span><b>Pledge.</b> Supply the bill to the pool; credit line = market value × (1 − haircut).</span>
+              <span><b>Pledge.</b> Supply the note to the pool; credit line = market value (incl. accrued interest) × (1 − haircut).</span>
             </li>
             <li>
               <span><b>Pay.</b> Treasurer instructs, CFO approves, the contract borrows and pays the supplier atomically.</span>
@@ -291,16 +310,18 @@ function Landing({ onStart, steps, error, started, v }: { onStart: () => void; s
         <Panel title="Term sheet">
           <KV
             rows={[
-              ["Collateral", `${inst.name}`],
+              ["Collateral", inst.name],
               ["ISIN", <span className="mono">{inst.isin}</span>],
-              ["Issuer", "Federal Republic of Germany"],
+              ["Issuer", `${inst.issuer}, AAA / Aaa`],
+              ["Coupon", `${inst.coupon.rate.toFixed(3)}% annual, ${inst.coupon.dayCount}`],
               ["Maturity", inst.maturityDate],
-              ["Price", v ? `${per100(v.quote.price)} per 100 (${v.quote.quoteDate})` : "—"],
-              ["Valuation", "Daily, ECB AAA euro area yield curve"],
-              ["Haircut", h !== undefined ? `${pct(h)} · ECMS category I, CQS 1, [0,1) years` : "—"],
+              ["Issue", `EUR ${amt(inst.volumeEurMn / 1000, 0)} bn on ${inst.infrastructure.register}, settled via Pontes`],
+              ["Price", v?.quote?.clean !== undefined ? `${v.quote.clean.toFixed(3)} clean + ${v.quote.accrued.toFixed(3)} accrued (${v.quote.source}, ${v.quote.quoteDate})` : "—"],
+              ["Haircut", h !== undefined ? `${pct(h)} · ECMS category II, CQS 1, [3,5) years, fixed coupon` : "—"],
               ["ECB eligible list", v?.eligibility?.listed ? `Listed ${v.eligibility.listDate} · haircut ${pct(v.eligibility.haircut)}` : v ? "—" : "…"],
-              ["Credit", "EURC borrowed from Blend V2 pool"],
-              ["Controls", "Dual signature per payment, issuer allowlist"],
+              ["Cash leg", `${CASH}, demo tokenised euro`],
+              ["Credit", `${CASH} borrowed from a Blend V2 pool`],
+              ["Controls", "Dual signature per payment, registrar allowlist"],
             ]}
           />
         </Panel>
@@ -325,10 +346,13 @@ function Statement({ s, v }: { s: Snapshot; v: any }) {
       <KV
         rows={[
           ["Instrument", <span>{inst.shortName} · <span className="mono">{inst.isin}</span></span>],
-          ["Nominal pledged", `${amt(face)} face`],
-          ["Price (on-chain oracle, EUR)", `${per100(s.price.bill)}`],
-          ["Market value (CV)", eur(cv)],
-          ["Valuation markdown", pct(0)],
+          ["Nominal pledged", `EUR ${amt(face)}`],
+          ["Price incl. accrued (on-chain oracle)", `${per100(s.price.bill)} per 100`],
+          ["Collateral value before haircut", eur(cv)],
+          [
+            "Valuation markdown",
+            v ? (v.markdown.theoretical > 0 ? `${pct(v.markdown.theoretical, 1)} (theoretical price), included in the oracle price` : `${pct(0)} (market price)`) : "—",
+          ],
           ["Haircut (H)", <span>{pct(h)} {v && (matches ? <Status tone="ok">ECMS</Status> : <Status tone="warn">Check</Status>)}</span>],
           ["Collateral value after haircut", <b>{eur(cvah)}</b>, "strong"],
           ["Credit outstanding", eur(credit)],
@@ -341,24 +365,15 @@ function Statement({ s, v }: { s: Snapshot; v: any }) {
         ]}
       />
       <p className="fine">
-        CVAH = CV × (1 − H). Margin call when CVAH falls short of credit by more than {pct(LEEWAY, 1)}. The Blend pool liquidates when its health factor (CVAH ÷ credit) drops
-        below 1.00.
+        CV = nominal × (clean price + accrued interest); CVAH = CV × (1 − markdown) × (1 − H). Margin call when CVAH falls short of credit by more than {pct(LEEWAY, 1)}. The
+        Blend pool liquidates when its health factor (CVAH ÷ credit) drops below 1.00.
       </p>
     </Panel>
   );
 }
 
 // ---------- haircut determination ----------
-const CAT1 = [
-  ["[0,1)", 0.5, 0.5],
-  ["[1,3)", 1.0, 2.0],
-  ["[3,5)", 1.5, 2.5],
-  ["[5,7)", 2.0, 3.0],
-  ["[7,10)", 3.0, null],
-  ["[10,15)", 4.0, null],
-  ["[15,30)", 5.0, null],
-  ["[30,∞)", null, null],
-] as const;
+const ROMAN = ["", "I", "II", "III", "IV", "V"];
 function Haircut({ v }: { v: any }) {
   if (!v) return null;
   const md = v.model;
@@ -378,8 +393,8 @@ function Haircut({ v }: { v: any }) {
           <h3>Eurosystem schedule (binding)</h3>
           <KV
             rows={[
-              ["Asset type", "Central government debt instrument (Germany)"],
-              ["Haircut category", "I"],
+              ["Asset type", "Debt instrument of an international organisation other than the EU (ESM)"],
+              ["Haircut category", `${ROMAN[sched.category]} · Guideline (EU) 2016/65, Art. 2(b)(iii)`],
               [
                 "Credit assessment",
                 <span>
@@ -392,9 +407,19 @@ function Haircut({ v }: { v: any }) {
               ],
               ["Credit quality step", `CQS ${v.credit.cqs}`],
               ["Residual maturity", `${v.residualYears.toFixed(3)} years · bucket ${sched.bucket}`],
-              ["Coupon structure", "Zero coupon"],
-              ["Valuation markdowns", <span title={v.markdown.note}>None (EUR vs EUR; no theoretical markdown in category I)</span>],
+              ["Coupon structure", `Fixed, ${inst.coupon.rate.toFixed(3)}%`],
+              [
+                "Valuation markdown",
+                v.markdown.theoretical > 0 ? (
+                  <span>
+                    {pct(v.markdown.theoretical, 1)} · theoretical price, Table 4 bucket {v.markdown.bucket}
+                  </span>
+                ) : (
+                  <span>None · valued at a market price (would be 3.0% if theoretically valued; Table 4, [3,5))</span>
+                ),
+              ],
               ["Applied haircut", <b>{pct(v.appliedHaircut)}</b>, "strong"],
+              ["On-chain collateral factor", `${(1 - v.appliedHaircut).toFixed(4)} = 1 − haircut (Blend reserve c_factor)`],
               [
                 "ECB eligible assets list",
                 v.eligibility?.listed ? (
@@ -410,8 +435,10 @@ function Haircut({ v }: { v: any }) {
               ],
             ]}
           />
-          <table className="table compact" aria-label="Category I haircut schedule, CQS 1-2">
-            <caption>Category I · CQS 1–2 · haircut %, {sched.source.id}</caption>
+          <table className="table compact" aria-label={`Category ${ROMAN[sched.category]} haircut schedule, CQS ${sched.cqsGroup}`}>
+            <caption>
+              Category {ROMAN[sched.category]} · CQS {sched.cqsGroup} · haircut %, {sched.source.id}
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Residual maturity</th>
@@ -424,11 +451,11 @@ function Haircut({ v }: { v: any }) {
               </tr>
             </thead>
             <tbody>
-              {CAT1.slice(0, 4).map(([b, f, z]) => (
+              {(sched.rows as [string, number, number][]).slice(0, 5).map(([b, f, z]) => (
                 <tr key={b} className={b === sched.bucket ? "hit" : ""}>
                   <td className="mono">{b}</td>
-                  <td className="r mono">{f?.toFixed(1)}</td>
-                  <td className="r mono">{z?.toFixed(1)}</td>
+                  <td className="r mono">{f.toFixed(1)}</td>
+                  <td className="r mono">{z.toFixed(1)}</td>
                 </tr>
               ))}
             </tbody>
@@ -438,8 +465,11 @@ function Haircut({ v }: { v: any }) {
             <a href={sched.source.url} target="_blank" rel="noreferrer">
               {sched.source.title}
             </a>
-            . The schedule in ECB/2026/27 applies from 30 Nov 2026 and is selected automatically by valuation date. Euro area public sector assets keep the first-best
-            rating rule. Cross-checked daily against the{" "}
+            . The schedule in ECB/2026/27 applies from 30 Nov 2026 and is selected automatically by valuation date (this bucket is 2.5% in both). Markdowns:{" "}
+            <a href={v.sources.markdown.url} target="_blank" rel="noreferrer">
+              {v.sources.markdown.id}
+            </a>
+            . Cross-checked daily against the{" "}
             <a href={v.sources.eligible.url} target="_blank" rel="noreferrer">
               {v.sources.eligible.title}
             </a>
@@ -464,7 +494,8 @@ function Haircut({ v }: { v: any }) {
             ]}
           />
           <pre className="formula">
-            {`r_w = −(r_t(τ) − r_{t−1}(τ))·τ   (ln P = −r·τ, constant maturity τ = ${v.quote.days}/365)
+            {`P_t = Σ CF_i·exp(−(r_t(τ_i) + s)·τ_i)   (the note's cash flows at fixed τ_i, s = ${(v.quote.model.spread * 1e4).toFixed(1)} bp)
+r_w = ln(P_t / P_{t−1})   weekly, constant maturity
 σ̃ = σ_w·√T2L     p̃ = 1 − (1 − PD)^(T2L/52)     ℓ = ln(1 − LGD)
 X ~ (1 − p̃)·N(0, σ̃²) + p̃·δ(ℓ)     H = 1 − exp(−ES_α(X)),  α = 1%`}
           </pre>
@@ -513,59 +544,104 @@ function Chart({ points }: { points: { date: string; price: number }[] }) {
 }
 function Market({ v }: { v: any }) {
   if (!v) return null;
+  const q = v.quote;
+  const mk = q.market;
   return (
-    <Panel title="Market data" className="wide" meta={<span>Quote {v.quote.quoteDate} · {v.quote.source}</span>}>
+    <Panel title="Market data" className="wide" meta={<span>Quote {q.quoteDate} · {q.source}</span>}>
       <div className="cols">
         <div>
           <h3>
-            {inst.shortName} <span className="mono">{inst.isin}</span>, price per 100
+            {inst.shortName} <span className="mono">{inst.isin}</span>, model clean price per 100 since pricing
           </h3>
           <Chart points={v.pricePath} />
           <KV
             rows={[
-              ["Days to maturity", `${v.quote.days}`],
-              ["AAA spot rate r(t), continuous", pct(v.quote.curveRate, 3)],
-              ["Issue spread s (vs AAA at auction)", `${(v.quote.spread.spread * 1e4).toFixed(1)} bp`],
-              ["Money-market yield (act/360)", pct(v.quote.moneyMarketYield, 3)],
-              ["Price", `${per100(v.quote.price)} = exp(−(r + s) × ${v.quote.days}/365)`],
-              [`Auction ${inst.auction.date}`, `${inst.auction.averagePrice.toFixed(5)} avg · ${inst.auction.averageYield.toFixed(3)}% · EUR ${amt(inst.auction.volumeEurMn, 0)} mn`],
+              ["Valuation method", q.method === "market" ? <Status tone="ok">Market price</Status> : <Status tone="warn">Theoretical, markdown applied</Status>],
+              ["Clean price", mk ? `${q.clean.toFixed(3)} · last ${mk.venue}, ${mk.at.slice(0, 16).replace("T", " ")} UTC` : q.clean.toFixed(3)],
+              ["Bid / ask", mk?.bid && mk?.ask ? `${mk.bid.toFixed(3)} / ${mk.ask.toFixed(3)}` : "—"],
+              ["Accrued interest", `${q.accrued.toFixed(4)} (since ${inst.issueDate}, ${inst.coupon.dayCount})`],
+              ["Dirty price (valuation basis)", <b>{q.dirty.toFixed(4)}</b>, "strong"],
+              ["Yield to maturity (ICMA)", pct(q.ytm, 3)],
+              ["Modified duration", `${q.modified.toFixed(2)} years`],
+              ["Spread to ECB AAA curve", `${(q.model.spread * 1e4).toFixed(1)} bp (continuous)`],
+              ["Primary pricing", `${inst.pricingDate} · EUR ${amt(inst.volumeEurMn / 1000, 0)} bn, book EUR ${amt(inst.orderBookEurMn / 1000, 1)} bn`],
             ]}
           />
+          {q.method !== "market" && <Note tone="info">{v.markdown.note}</Note>}
         </div>
         <div>
-          <h3>ECB euro area AAA government curve</h3>
+          {mk && (
+            <table className="table compact">
+              <caption>Exchange prices (clean, per 100)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Venue</th>
+                  <th scope="col" className="r">
+                    Last
+                  </th>
+                  <th scope="col" className="r">
+                    Bid
+                  </th>
+                  <th scope="col" className="r">
+                    Ask
+                  </th>
+                  <th scope="col">Time (UTC)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mk.venues.map((x: any) => (
+                  <tr key={x.venue} className={x.venue === mk.venue ? "hit" : ""}>
+                    <td>{x.venue}</td>
+                    <td className="r mono">{x.last.toFixed(3)}</td>
+                    <td className="r mono">{x.bid ? x.bid.toFixed(3) : "—"}</td>
+                    <td className="r mono">{x.ask ? x.ask.toFixed(3) : "—"}</td>
+                    <td className="mono nowrap">{x.at.slice(5, 16).replace("T", " ")}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
           <table className="table compact">
+            <caption>Remaining cash flows per 100 and ECB AAA spot rate</caption>
             <thead>
               <tr>
-                <th scope="col">Tenor</th>
+                <th scope="col">Date</th>
                 <th scope="col" className="r">
-                  Spot rate (cont.)
+                  Cash flow
+                </th>
+                <th scope="col" className="r">
+                  AAA spot (cont.)
                 </th>
               </tr>
             </thead>
             <tbody>
-              {v.quote.curve.map((p: any) => (
-                <tr key={p.t}>
-                  <td>{p.t < 1 ? `${Math.round(p.t * 12)}M` : `${p.t}Y`}</td>
-                  <td className="r mono">{p.r.toFixed(3)}</td>
+              {q.cashFlows.map((f: any) => (
+                <tr key={f.date}>
+                  <td className="mono">{f.date}</td>
+                  <td className="r mono">{f.amount.toFixed(4)}</td>
+                  <td className="r mono">{rateAt(q.curve, f.t).toFixed(3)}%</td>
                 </tr>
               ))}
             </tbody>
           </table>
           <p className="fine">
-            Sources:{" "}
+            Sources: prices{" "}
+            <a href={v.sources.quote.url} target="_blank" rel="noreferrer">
+              {v.sources.quote.title}
+            </a>
+            ; curve{" "}
             <a href={v.sources.curve.url} target="_blank" rel="noreferrer">
               {v.sources.curve.title}
-            </a>
-; instrument{" "}
-            <a href={v.sources.auction.url} target="_blank" rel="noreferrer">
-              {v.sources.auction.title}
+            </a>{" "}
+            ({q.curveDate}); issue{" "}
+            <a href={v.sources.issuer.url} target="_blank" rel="noreferrer">
+              {v.sources.issuer.title}
             </a>
             ; FX{" "}
             <a href={v.sources.fx.url} target="_blank" rel="noreferrer">
               {v.sources.fx.title}
             </a>
-            {v.fx?.usdPerEur ? ` (EUR/USD ${v.fx.usdPerEur} on ${v.fx.date})` : ""}.
+            {v.fx?.usdPerEur ? ` (EUR/USD ${v.fx.usdPerEur} on ${v.fx.date})` : ""}. The first coupon (8 Apr 2027) is short and paid pro rata.
           </p>
         </div>
       </div>
@@ -577,28 +653,43 @@ function Market({ v }: { v: any }) {
 function Stress({ s, v }: { s: Snapshot; v: any }) {
   const [bp, setBp] = useState(0);
   if (!v) return null;
+  const q = v.quote;
   const example = s.locked === 0n || s.debt === 0n;
   const face = example ? 10000 : num(s.locked);
+  const factor = (1 - v.markdown.theoretical) * (1 - v.appliedHaircut);
   // Example: a fully drawn line (97% of collateral value after haircut).
-  const credit = example ? Math.round(10000 * v.quote.price * (1 - v.appliedHaircut) * 0.97) : num(s.debt);
-  const t = v.quote.t;
-  const r0 = v.quote.rate;
-  const price = Math.exp(-(r0 + bp / 10000) * t);
-  const cvah = face * price * (1 - v.appliedHaircut);
+  const credit = example ? Math.round(10000 * (q.dirty / 100) * factor * 0.97) : num(s.debt);
+  // Reprice the note's cash flows with every spot rate shifted by `shift` bp (dirty, per 1.00).
+  const dirtyAt = (shift: number) =>
+    q.cashFlows.reduce((a: number, f: any) => a + f.amount * Math.exp(-(rateAt(q.curve, f.t) / 100 + q.model.spread + shift / 1e4) * f.t), 0) / 100;
+  const scale = q.dirty / 100 / dirtyAt(0); // anchor the model to today's valuation price
+  const price = dirtyAt(bp) * scale;
+  const cvah = face * price * factor;
   const cov = cvah / credit;
-  const pStar = (credit * (1 - LEEWAY)) / (face * (1 - v.appliedHaircut));
-  const dStar = (-Math.log(pStar) / t - r0) * 10000;
+  const trigger = (credit * (1 - LEEWAY)) / (face * factor);
+  let dStar = Infinity;
+  if (dirtyAt(0) * scale <= trigger) dStar = 0;
+  else if (dirtyAt(3000) * scale < trigger) {
+    let lo = 0,
+      hi = 3000;
+    for (let i = 0; i < 50; i++) {
+      const mid = (lo + hi) / 2;
+      if (dirtyAt(mid) * scale > trigger) lo = mid;
+      else hi = mid;
+    }
+    dStar = (lo + hi) / 2;
+  }
   return (
-    <Panel title="Rate shock" meta={example ? "Example: 10,000 face, line 97% drawn" : "Current position"}>
+    <Panel title="Rate shock" meta={example ? "Example: EUR 10,000 nominal, line 97% drawn" : "Current position"}>
       <label className="slider">
         <span>
-          Parallel shift in bill yields <b className="mono">{bp >= 0 ? `+${bp}` : bp} bp</b>
+          Parallel shift in the AAA curve <b className="mono">{bp >= 0 ? `+${bp}` : bp} bp</b>
         </span>
         <input type="range" min={-200} max={1000} step={25} value={bp} onChange={(e) => setBp(Number(e.target.value))} />
       </label>
       <KV
         rows={[
-          ["Price per 100", per100(price)],
+          ["Dirty price per 100", (price * 100).toFixed(3)],
           ["Collateral value after haircut", eur(cvah)],
           ["Credit outstanding", eur(credit)],
           ["Coverage", pct(cov, 1)],
@@ -609,9 +700,9 @@ function Stress({ s, v }: { s: Snapshot; v: any }) {
         {dStar <= 0
           ? "The position is below the margin-call trigger."
           : dStar > 1000
-            ? `No plausible rate move triggers a margin call at this drawing level (it would take +${amt(dStar, 0)} bp).`
-            : `Margin call if bill yields rise by more than ${amt(dStar, 0)} bp.`}{" "}
-        Largest weekly price loss observed for this maturity since {v.model.from.slice(0, 4)}: {pct(-v.model.worstWeek, 2)}.
+            ? `No plausible rate move triggers a margin call at this drawing level (it would take more than +1,000 bp).`
+            : `Margin call if yields rise by more than ${amt(dStar, 0)} bp (duration ${q.modified.toFixed(2)}).`}{" "}
+        Largest weekly price loss for these cash flows since {v.model.from.slice(0, 4)}: {pct(-v.model.worstWeek, 2)}.
       </p>
     </Panel>
   );
@@ -671,43 +762,154 @@ function Positions({ s, controller }: { s: Snapshot; controller: string }) {
           </tr>
         </tfoot>
       </table>
-      <p className="fine">Borrow rate {pct(s.borrowApr)} APR (Blend reserve curve). {BILL} price is per EUR 1.00 face, shown per 100.</p>
+      <p className="fine">
+        Borrow rate {pct(s.borrowApr)} APR (Blend reserve curve). {BILL} quantity is EUR nominal; price is per 100 nominal including accrued interest.
+      </p>
     </Panel>
   );
 }
-function Ledger({ items }: { items: Entry[] }) {
+function LedgerTable({ items }: { items: Entry[] }) {
+  if (items.length === 0) return <p className="muted">Transaction ledger: no entries yet.</p>;
   return (
-    <Panel title="Transaction ledger" className="wide" meta={`${items.length} entries`}>
-      {items.length === 0 ? (
-        <p className="muted">No entries.</p>
-      ) : (
-        <div className="scroll">
-          <table className="table">
-            <thead>
-              <tr>
-                <th scope="col">Time (UTC)</th>
-                <th scope="col">Event</th>
-                <th scope="col">Signer</th>
-                <th scope="col">Details</th>
-                <th scope="col">Tx</th>
+    <div className="scroll">
+      <table className="table compact ledger">
+        <caption>Transaction ledger · {items.length} entries</caption>
+        <thead>
+          <tr>
+            <th scope="col">Time (UTC)</th>
+            <th scope="col">Event</th>
+            <th scope="col">Signer</th>
+            <th scope="col">Details</th>
+            <th scope="col">Tx</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((a, i) => (
+            <tr key={i}>
+              <td className="mono nowrap">{new Date(a.at).toISOString().slice(11, 19)}</td>
+              <td>{a.label}</td>
+              <td>{a.signer ?? "—"}</td>
+              <td className="muted">{a.detail ?? ""}</td>
+              <td>
+                <Tx hash={a.hash} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+// ---------- settlement & infrastructure ----------
+const INFRA: [string, React.ReactNode, React.ReactNode][] = [
+  [
+    "Issuance and register",
+    <>
+      Issued on {inst.infrastructure.register}; the CSD is {inst.infrastructure.csd}. Investors can also hold it in ordinary CBF securities accounts, with no DLT access needed.
+    </>,
+    <>
+      {BILL} Stellar asset issued by the demo registrar account: holders must be authorised (allowlist), clawback enabled.
+    </>,
+  ],
+  ["Issuing and paying agent", <>{inst.infrastructure.agent}: primary settlement, annual coupon on 8 April, redemption at maturity.</>, <>Not simulated. Coupons accrue in the price only.</>],
+  [
+    "Trading",
+    <>
+      Primary: syndicate ({inst.infrastructure.leads}). Secondary: OTC and exchanges; listed in {inst.listing.replace(" Stock Exchange", "")}, quoted on gettex, Tradegate and others.
+    </>,
+    <>The server quotes the oracle price: last exchange price + accrued interest.</>,
+  ],
+  [
+    "Settlement (DvP)",
+    <>
+      Delivery versus payment in central bank money: the securities leg on D7, the cash leg in T2 via the Eurosystem&apos;s Pontes, linked so that both settle or neither. Market
+      standard cycle T+2 (T+1 in the EU from 11 Oct 2027).
+    </>,
+    <>DvP in one Stellar transaction: two payment operations, all or nothing, final when the ledger closes (about 5 s).</>,
+  ],
+  [
+    "Cash leg",
+    <>Central bank money on T2 accounts of banks. A corporate treasury settles through its bank.</>,
+    <>{CASH}: a demo tokenised euro standing in for the cash leg.</>,
+  ],
+  [
+    "Custody and safekeeping",
+    <>Custodian bank account at CBF. Corporate actions are processed through the paying agent and the custody chain.</>,
+    <>The Treasurer&apos;s own Stellar account; keys held in this browser.</>,
+  ],
+  [
+    "Collateral mobilisation",
+    <>
+      Pledge to the national central bank through ECMS. Daily valuation at the previous business day&apos;s price incl. accrued interest, haircut, margin call beyond 0.5%
+      leeway.
+    </>,
+    <>
+      <code>supply</code> into the Blend pool through the treasury controller; the oracle publishes the dirty price; collateral factor = 1 − haircut.
+    </>,
+  ],
+  [
+    "Credit",
+    <>Eurosystem credit operations are for banks only. A corporate borrows through a bank loan or (tri-party) repo, at the lender&apos;s haircuts.</>,
+    <>Blend V2 pool, variable rate. The pool applies the ECMS haircut as its collateral policy.</>,
+  ],
+  [
+    "Supplier payment",
+    <>SEPA credit transfer or instant payment from the company&apos;s bank account, after internal four-eyes approval.</>,
+    <>The contract borrows and pays {CASH} in one transaction, only after the CFO has co-signed the exact instruction.</>,
+  ],
+];
+function Infrastructure() {
+  return (
+    <Panel title="Settlement and infrastructure" className="wide" meta="Who does what, in production and in this sandbox">
+      <div className="scroll">
+        <table className="table infra">
+          <thead>
+            <tr>
+              <th scope="col">Function</th>
+              <th scope="col">Production · ESM digitally native note</th>
+              <th scope="col">This sandbox · Stellar testnet</th>
+            </tr>
+          </thead>
+          <tbody>
+            {INFRA.map(([f, a, b]) => (
+              <tr key={f}>
+                <th scope="row">{f}</th>
+                <td>{a}</td>
+                <td>{b}</td>
               </tr>
-            </thead>
-            <tbody>
-              {items.map((a, i) => (
-                <tr key={i}>
-                  <td className="mono nowrap">{new Date(a.at).toISOString().slice(11, 19)}</td>
-                  <td>{a.label}</td>
-                  <td>{a.signer ?? "—"}</td>
-                  <td className="muted">{a.detail ?? ""}</td>
-                  <td>
-                    <Tx hash={a.hash} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3>Which euro cash leg is realistic?</h3>
+      <table className="table compact">
+        <tbody>
+          <tr>
+            <th scope="row">Central bank money (T2, via Pontes since 21 Sep 2026)</th>
+            <td>The standard for wholesale DvP between banks, and how this note settled at issue. Not available to non-banks.</td>
+          </tr>
+          <tr>
+            <th scope="row">Bank-issued tokens (tokenised deposits, MiCA e-money tokens such as SG-FORGE EURCV, available on Stellar)</th>
+            <td>Commercial bank money on public networks. The closest fit for on-chain corporate payments.</td>
+          </tr>
+          <tr>
+            <th scope="row">Circle EURC (MiCA e-money token)</th>
+            <td>The most liquid euro token on public chains, issued by an e-money institution rather than a bank. Used mostly in digital-asset markets.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p className="fine">
+        {CASH} stands in for the cash leg and is none of these. Sources:{" "}
+        <a href={inst.sources.press.url} target="_blank" rel="noreferrer">
+          {inst.sources.press.title}
+        </a>
+        ;{" "}
+        <a href="https://www.ecb.europa.eu/paym/target/pontes/html/index.en.html" target="_blank" rel="noreferrer">
+          ECB, Pontes
+        </a>
+        .
+      </p>
     </Panel>
   );
 }
@@ -752,8 +954,8 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
   const pAmt = p ? Number(p.amount) / 1e7 : 0;
 
   const steps = [
-    { id: "buy", n: 1, title: "Acquire collateral", status: done.buy ? `${units(walletT + s.locked)} face held` : "Pending" },
-    { id: "lock", n: 2, title: "Pledge", status: s.locked > 0n ? `${units(s.locked)} face pledged` : done.lock ? "Released" : "Pending" },
+    { id: "buy", n: 1, title: "Acquire collateral", status: done.buy ? `${units(walletT + s.locked)} nominal held` : "Pending" },
+    { id: "lock", n: 2, title: "Pledge", status: s.locked > 0n ? `${units(s.locked)} nominal pledged` : done.lock ? "Released" : "Pending" },
     { id: "pay", n: 3, title: "Supplier payment", status: saved.paidOnce ? "Settled" : p?.status === "approved" ? "Approved" : p?.status === "requested" ? "Awaiting CFO" : "Pending" },
     { id: "repay", n: 4, title: "Repay and release", status: done.repay ? "Closed" : s.debt > 0n ? "Credit outstanding" : "Pending" },
   ];
@@ -762,7 +964,8 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
     buy: (
       <>
         <p className="task-lede">
-          Purchase {inst.shortName} <span className="mono">{inst.isin}</span> at {per100(s.price.bill)} per 100. Settlement is delivery-versus-payment in one transaction.
+          Purchase {inst.shortName} <span className="mono">{inst.isin}</span> at {per100(s.price.bill)} per 100 including accrued interest. Settlement is{" "}
+          <b>delivery versus payment (DvP)</b>: the securities and cash legs settle together in one transaction, or neither does.
         </p>
         <Field
           label={`Consideration (${CASH})`}
@@ -776,20 +979,46 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
             ["Max", String(Math.floor(cash * 100) / 100)],
           ]}
         />
-        <KV
-          rows={[
-            ["Nominal (face) received", `${amt(buyN / (s.price.bill || 1))}`],
-            ["Cash balance after", eur(cash - buyN)],
-          ]}
-        />
+        <table className="table compact dvp" aria-label="Settlement instruction">
+          <caption>Settlement instruction · DvP, trade-by-trade (BIS model 1) · intended settlement T+0</caption>
+          <thead>
+            <tr>
+              <th scope="col">Leg</th>
+              <th scope="col">From</th>
+              <th scope="col">To</th>
+              <th scope="col" className="r">
+                Amount
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Delivery (securities)</td>
+              <td>Selling dealer</td>
+              <td>Treasurer</td>
+              <td className="r mono">
+                {amt(buyN / (s.price.bill || 1))} {BILL}
+              </td>
+            </tr>
+            <tr>
+              <td>Payment (cash)</td>
+              <td>Treasurer</td>
+              <td>Selling dealer</td>
+              <td className="r mono">
+                {amt(buyN)} {CASH}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <KV rows={[["Cash balance after", eur(cash - buyN)]]} />
         <div className="actions">
           <Btn
             busy={busy === "buy"}
             disabled={!!busy || !(buyN > 0) || buyN > cash}
             onClick={() =>
-              act("buy", "Collateral purchased (DvP)", "Treasurer + Issuer", async () => {
+              act("buy", "Collateral purchased (DvP)", "Treasurer + Dealer", async () => {
                 const r = await V.trade(m, w, api, "buy", buyAmt);
-                return { hash: r.hash, detail: `${eur(Number(r.quote.cash) / 1e7)} for ${amt(Number(r.quote.units) / 1e7)} face @ ${per100(Number(r.quote.price) / 1e7)}` };
+                return { hash: r.hash, detail: `${eur(Number(r.quote.cash) / 1e7)} for ${amt(Number(r.quote.units) / 1e7)} nominal @ ${per100(Number(r.quote.price) / 1e7)}` };
               })
             }
           >
@@ -798,18 +1027,19 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
           {buyN > cash && <span className="hint">Exceeds cash balance of {eur(cash)}.</span>}
         </div>
         {err("buy")}
-        <OnChain>
-          One classic Stellar transaction with two payment operations: {CASH} from the Treasurer to the issuer, {BILL} from the issuer to the Treasurer. The issuer pre-signs; the
-          Treasurer co-signs after checking both legs. {BILL} is permissioned: only allowlisted holders can receive it.
+        <OnChain items={saved.activity}>
+          DvP as one classic Stellar transaction with two payment operations: {CASH} from the Treasurer to the dealer, {BILL} from the dealer to the Treasurer (in this
+          sandbox the dealer is the demo registrar account). The dealer pre-signs; the Treasurer checks both legs against the quote, then co-signs. Stellar applies the
+          transaction atomically, so there is no principal risk. {BILL} is permissioned: only allowlisted holders can receive it.
         </OnChain>
       </>
     ),
     lock: (
       <>
         <p className="task-lede">
-          Supply the bill to the Blend pool through your treasury controller. The pool values it at the oracle price × (1 − {pct(1 - s.cFactor)} haircut).
+          Supply the note to the Blend pool through your treasury controller. The pool values it at the oracle price × (1 − {pct(1 - s.cFactor)} haircut).
         </p>
-        <Field label="Nominal to pledge" value={lockAmt} onChange={setLockAmt} unit="face" presets={walletT > 0n ? [["All", String(Math.floor(num(walletT) * 100) / 100)]] : []} />
+        <Field label="Nominal to pledge" value={lockAmt} onChange={setLockAmt} unit="nominal" presets={walletT > 0n ? [["All", String(Math.floor(num(walletT) * 100) / 100)]] : []} />
         <KV
           rows={[
             ["Market value", eur(lockN * s.price.bill)],
@@ -827,7 +1057,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
                 const amount = wanted >= walletT - 100_000n ? walletT : wanted;
                 const r = await V.lock(m, w, c, amount);
                 setLockAmt("");
-                return { hash: r.hash, detail: `${units(amount)} face` };
+                return { hash: r.hash, detail: `${units(amount)} nominal` };
               })
             }
           >
@@ -836,7 +1066,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
           {walletT === 0n && <span className="hint">No {BILL} in wallet. Complete step 1 first.</span>}
         </div>
         {err("lock")}
-        <OnChain>
+        <OnChain items={saved.activity}>
           <code>controller.supply(amount)</code> moves {BILL} from the Treasurer to the controller and supplies it as collateral to the Blend V2 pool (
           <code>submit</code>, request type 2). Requires an active credit-line approval by the CFO.
         </OnChain>
@@ -974,7 +1204,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         {paid && p && (
           <Note tone="ok">
             <b>Settled.</b> {m.supplier.name} received {eur(pAmt)}. The Treasurer&apos;s cash balance did not change; the payment was funded by the credit line at{" "}
-            {pct(s.borrowApr)} APR, with the bills still pledged.
+            {pct(s.borrowApr)} APR, with the note still pledged.
             <div className="actions">
               {s.debt > 0n && (
                 <button type="button" className="btn secondary small" onClick={() => setOpen("repay")}>
@@ -990,7 +1220,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         {err("pay")}
         {err("approve")}
         {err("execute")}
-        <OnChain>
+        <OnChain items={saved.activity}>
           The CFO signs <code>approve_payment</code> over the exact beneficiary, asset, amount, invoice hash, version, expiry and nonce. The Treasurer then signs <code>pay</code>: the
           controller borrows from Blend (<code>submit</code>, request type 4) and transfers to the beneficiary in the same transaction. Any changed field is rejected; each invoice
           settles once.
@@ -1004,7 +1234,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
             rows={[
               ["Credit outstanding (incl. interest)", <b>{eur(num(s.debt))}</b>, "strong"],
               ["Cash available", eur(cash)],
-              ["Collateral pledged", `${units(s.locked)} face`],
+              ["Collateral pledged", `${units(s.locked)} nominal`],
             ]}
           />
         ) : (
@@ -1032,7 +1262,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
             onClick={() =>
               act("unlock", "Collateral released", "Treasurer", async () => {
                 const r = await V.unlock(m, w, c, s.locked + 10_000_000n);
-                return { hash: r.hash, detail: `${units(s.locked)} face` };
+                return { hash: r.hash, detail: `${units(s.locked)} nominal` };
               })
             }
           >
@@ -1044,13 +1274,13 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
               busy={busy === "sell"}
               disabled={!!busy}
               onClick={() =>
-                act("sell", "Collateral sold (DvP)", "Treasurer + Issuer", async () => {
+                act("sell", "Collateral sold (DvP)", "Treasurer + Dealer", async () => {
                   const r = await V.trade(m, w, api, "sell", (Math.floor(num(walletT) * 1e7) / 1e7).toFixed(7));
-                  return { hash: r.hash, detail: `${amt(num(walletT))} face for ${eur(Number(r.quote.cash) / 1e7)}` };
+                  return { hash: r.hash, detail: `${amt(num(walletT))} nominal for ${eur(Number(r.quote.cash) / 1e7)}` };
                 })
               }
             >
-              Sell {amt(num(walletT))} face
+              Sell {amt(num(walletT))} nominal
             </Btn>
           )}
         </div>
@@ -1059,7 +1289,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         {err("repay")}
         {err("unlock")}
         {err("sell")}
-        <OnChain>
+        <OnChain items={saved.activity}>
           <code>repay</code> transfers {CASH} to the pool and closes the liability (any excess is refunded). <code>withdraw</code> returns the collateral; Blend permits it only while
           remaining credit stays covered.
         </OnChain>
@@ -1190,7 +1420,14 @@ export default function App() {
     <div className="app">
       <TopBar wallets={saved.wallets} v={val} onReset={reset} />
       {banner}
-      {!onboarded && <Landing onStart={start} steps={setupSteps} error={setupError} started={started} v={val} />}
+      {!onboarded && (
+        <>
+          <Landing onStart={start} steps={setupSteps} error={setupError} started={started} v={val} />
+          <div className="landing-more">
+            <Infrastructure />
+          </div>
+        </>
+      )}
       {onboarded && !snap && (
         <main className="loading">
           <Spinner /> Loading positions from Stellar
@@ -1208,13 +1445,14 @@ export default function App() {
             <Stress s={snap} v={val} />
           </div>
           <Market v={val} />
-          <Ledger items={saved.activity} />
+          <Infrastructure />
         </main>
       )}
       <footer className="foot">
         <p>
-          Sandbox on Stellar testnet. {BILL} mirrors German Bubill {inst.isin} (Eurosystem-eligible, haircut category I) and is valued from ECB data, but it is a demo token
-          with no value or claim. {CASH} here is not Circle EURC. Haircuts follow the Eurosystem schedule and calibration method.
+          Sandbox on Stellar testnet. {BILL} mirrors the ESM note {inst.isin} (Eurosystem-eligible, haircut category II) and is valued from exchange and ECB data, but it is a
+          demo token with no value or claim. {CASH} is a demo euro token, not central bank money or any issued stablecoin. Haircuts follow the Eurosystem schedule and
+          calibration method.
         </p>
         <p>
           <a href="https://github.com/HiCarC/Stellar-2026-InstantRepo" target="_blank" rel="noreferrer">

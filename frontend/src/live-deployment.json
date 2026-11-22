@@ -4,7 +4,7 @@
   "networkPassphrase": "Test SDF Network ; September 2015",
   "rpcUrl": "https://soroban-testnet.stellar.org",
   "horizonUrl": "https://horizon-testnet.stellar.org",
-  "createdAt": "2026-11-22T19:29:23.334Z",
+  "createdAt": "2026-11-22T23:25:38.498Z",
   "currency": "EUR",
   "guardian": "GCL4DRWFNCDYLIZNLMCBC7KTPHDZM7NUIXCEZEKL7S4FFFKQ43OUCY36",
   "supplier": {
@@ -17,44 +17,85 @@
   },
   "oraclePublisher": "GCZCBEMENEMYNT2MPVI3L5VIL6G3QVRQXMIRRYXUBRDVKJKHB2XR5U7O",
   "contracts": {
-    "collateral": "CDVE5TY7JTHES3AEO5QIFVNO2TZTT7S5HT34MJLEVPETHPMW3UPMCP4O",
-    "cash": "CAHE3DF7MD5TQ556P2LXLGT7OUEKKJ47MJQ2ZVJ4FHBGUVIZRMPCH24N",
+    "collateral": "CDRICK3J6KOOTTBN2Z35LFW4YLEHUBP4AKFF7OPF4DMRWYSQ3PWJVXSJ",
+    "cash": "CCSXSHSDQPNYJOGAKP5SPBNYF5JQTPK6TQVMIVAERICIY4IHLIZLWJJ7",
     "alt": "CBOPYKDD5UXPNH6LDVEJABMKVHNA6INJLQGS6RI2DVRGOQWVYTK37NTH",
-    "oracle": "CD3DLJLNZINSEJFAWNDGUATO75QR7H6JPWNEH3HWGWXLJD5H7HHDQSGQ",
-    "pool": "CB5S25P7FTQNJ3U4AZANERYR3Z3CY25N2D3BDLB2QYVRFTG4RZHIQIP2"
+    "oracle": "CAN2Q7DCFVWH75WIDAXX7WMDWMYEZCYI6OZCDQILMYB3MW242WSPQ2PL",
+    "pool": "CAIARM4IWPVMT4WAQDMANXNTM5SPEIY7TGHPQ2WXHV4GLWXZTYVFSOEW"
   },
   "instrument": {
-    "isin": "DE000BU0E477",
-    "name": "German Federal Treasury discount paper (Bubill) 12M",
-    "shortName": "Bubill 16.11.2027",
-    "issuer": "Federal Republic of Germany (Deutsche Finanzagentur)",
-    "issueDate": "2026-11-16",
-    "maturityDate": "2027-11-16",
-    "auction": {
-      "date": "2026-11-16",
-      "settlementDate": "2026-11-18",
-      "averagePrice": 96.99073,
-      "averageYield": 3.077,
-      "lowestAcceptedPrice": 96.96891,
-      "volumeEurMn": 3500
+    "isin": "EU000A2SCA15",
+    "wkn": "A2SCA1",
+    "name": "ESM 3.375% notes due 8 April 2030 (digitally native note)",
+    "shortName": "ESM 3.375% 04/2030",
+    "issuer": "European Stability Mechanism (ESM)",
+    "issuerType": "International organisation (supranational), Luxembourg",
+    "pricingDate": "2026-10-26",
+    "issueDate": "2026-11-02",
+    "maturityDate": "2030-04-08",
+    "coupon": {
+      "rate": 3.375,
+      "frequency": 1,
+      "dayCount": "ACT/ACT (ICMA)",
+      "firstCouponDate": "2027-04-08"
     },
-    "coupon": "zero",
+    "couponType": "fixed",
+    "volumeEurMn": 1000,
+    "orderBookEurMn": 2200,
     "currency": "EUR",
-    "csd": "Clearstream Banking Frankfurt",
-    "haircutCategory": 1,
-    "source": "https://www.deutsche-finanzagentur.de/en/federal-securities/issuances/issuance-results"
+    "haircutCategory": 2,
+    "euroAreaPublic": false,
+    "ratings": [
+      {
+        "agency": "S&P Global",
+        "rating": "AAA"
+      },
+      {
+        "agency": "Moody's",
+        "rating": "Aaa"
+      }
+    ],
+    "listing": "Luxembourg Stock Exchange",
+    "infrastructure": {
+      "register": "Clearstream D7 (DLT issuance platform)",
+      "csd": "Clearstream Banking AG, Frankfurt (CBF, CSD code CLDE01)",
+      "settlement": "Eurosystem Pontes: DvP in central bank money, cash leg final in T2",
+      "agent": "Deutsche Bundesbank (issuing and paying agent)",
+      "leads": "DZ BANK, HSBC, Santander, Societe Generale"
+    },
+    "reference": {
+      "date": "2026-11-20",
+      "clean": 100.034,
+      "venue": "gettex",
+      "curveDate": "2026-11-19",
+      "spread": 0.0016133959642437266
+    },
+    "sources": {
+      "issuer": {
+        "title": "ESM, bond transactions",
+        "url": "https://www.esm.europa.eu/investors/esm-and-efsf/transactions"
+      },
+      "press": {
+        "title": "ESM press release: first DLT-based bond settled on Pontes",
+        "url": "https://www.esm.europa.eu/press-releases/esm-first-european-supranational-issuer-settle-dlt-based-bond-issuance-eurosystems"
+      },
+      "quote": {
+        "title": "onvista, exchange prices for EU000A2SCA15",
+        "url": "https://www.onvista.de/anleihen/EU000A2SCA15"
+      }
+    }
   },
   "assets": {
     "collateral": {
-      "code": "BUBILL",
+      "code": "ESM2030",
       "issuer": "GBYX4P2IG7GLLXX3X3I3JG66LBN2R6RMGFZWSKSTBEOB2XI3STGEQ7MQ",
-      "name": "Bubill 16.11.2027 · DE000BU0E477",
-      "unit": "EUR 1.00 face value"
+      "name": "ESM 3.375% 04/2030 · EU000A2SCA15",
+      "unit": "EUR 1.00 nominal"
     },
     "cash": {
-      "code": "EURC",
+      "code": "TEUR",
       "issuer": "GAHZOAMT6OI6FZS4BCDVLRKWJT7PXZY6AKR2LEMYJ2PVAR4UIOPUOPGV",
-      "name": "Euro stablecoin (testnet demo)"
+      "name": "Tokenised euro, cash leg (testnet demo)"
     },
     "alt": {
       "code": "USDC",
@@ -63,19 +104,20 @@
     }
   },
   "risk": {
-    "haircut": 0.005,
-    "collateralFactor": 0.995,
+    "haircut": 0.025,
+    "collateralFactor": 0.975,
     "liabilityFactor": 1,
     "schedule": "ECB/2015/35",
-    "bucket": "[0,1)",
-    "category": "I",
-    "at": "2026-11-22T19:28:13.547Z"
+    "bucket": "[3,5)",
+    "category": "II",
+    "coupon": "fixed",
+    "at": "2026-11-22T23:24:34.510Z"
   },
   "starterCash": 10000,
   "oraclePricing": {
     "base": "EUR",
-    "collateral": "ECB euro area AAA government yield curve + issue spread, at the bill's residual maturity",
-    "cash": "EURC = 1.00 EUR",
+    "collateral": "Exchange price + accrued interest (dirty), per 1.00 nominal; fallback: ECB AAA curve + spread, less the Table 4 markdown",
+    "cash": "TEUR = 1.00 EUR",
     "alt": "USDC = 1 / ECB EUR/USD reference rate"
   },
   "wasm": {
@@ -83,5 +125,5 @@
     "controller": "1bb53380b74784e358140b8eea5064350a3abf4a24251bc943672d0f86bc2068",
     "oracle": "0d087ea94ba84136cb2ae3705e8436d63f4a24b0a09dfedcbaa219f8869279a2"
   },
-  "synthetic": "Testnet demo tokens with no value. BUBILL mirrors German Bubill DE000BU0E477 and is valued from ECB data, but confers no claim. EURC/USDC here are not Circle tokens."
+  "synthetic": "Testnet demo tokens with no value. ESM2030 mirrors ESM note EU000A2SCA15 and is valued from market and ECB data, but confers no claim. TEUR and USDC are demo tokens."
 }

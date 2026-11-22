@@ -30,7 +30,7 @@ assert.equal(s.wallet.cash, 10000n * U);
 assert.ok(s.wallet.kyc);
 
 const buy = await v.trade(m, w, api, "buy", "8000");
-log(`bought ${Number(buy.quote.units) / 1e7} BUBILL @ ${Number(buy.quote.price) / 1e7}: ${buy.hash}`);
+log(`bought ${Number(buy.quote.units) / 1e7} ESM2030 @ ${Number(buy.quote.price) / 1e7}: ${buy.hash}`);
 s = await v.snapshot(m, w, controller);
 assert.equal(s.wallet.cash, 2000n * U);
 
@@ -38,7 +38,7 @@ const lock = await v.lock(m, w, controller, s.wallet.bill);
 log(`locked: ${lock.hash}`);
 s = await v.snapshot(m, w, controller);
 log(`borrowing power EUR ${s.limit.toFixed(2)}, available EUR ${s.available.toFixed(2)}`);
-assert.ok(s.limit > 7500, "ECMS haircut 0.5% => ~99.5% credit");
+assert.ok(s.limit > 7500, "ECMS haircut 2.5% => ~97.5% credit");
 
 const supplierBefore = s.supplierCash;
 const p = await v.newPayment(m, w, controller, 1500n * U);
@@ -64,5 +64,5 @@ assert.equal(s.locked, 0n);
 const sell = await v.trade(m, w, api, "sell", (Number(s.wallet.bill) / 1e7).toFixed(7));
 log(`sold: ${sell.hash}`);
 s = await v.snapshot(m, w, controller);
-log(`final cash EUR ${Number(s.wallet.cash) / 1e7}, BUBILL ${Number(s.wallet.bill) / 1e7}`);
+log(`final cash EUR ${Number(s.wallet.cash) / 1e7}, ESM2030 ${Number(s.wallet.bill) / 1e7}`);
 log("E2E PASSED");

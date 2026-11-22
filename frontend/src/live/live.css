@@ -371,7 +371,7 @@ small {
 }
 .kv > div {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(7.5em, 1fr) minmax(0, max-content);
   gap: 16px;
   padding: 6px 0;
   border-bottom: 1px solid var(--line);
@@ -385,6 +385,7 @@ small {
 }
 .kv dd {
   text-align: right;
+  overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
 .kv > .strong {
@@ -829,6 +830,34 @@ small {
   max-width: 1000px;
 }
 
+/* settlement & infrastructure */
+.landing-more {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+}
+.table.infra th[scope="row"] {
+  width: 180px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.table.infra td {
+  width: 41%;
+}
+.panel-body > h3 {
+  margin-top: 20px;
+}
+.table.dvp {
+  margin-bottom: 8px;
+}
+.onchain > div > p {
+  margin: 0 0 4px;
+}
+.onchain .table {
+  font-size: 12px;
+}
+
 @media (max-width: 1000px) {
   .landing,
   .grid,
@@ -847,6 +876,12 @@ small {
   }
   .landing {
     padding: 24px 16px;
+  }
+  .landing-more {
+    padding: 0 16px 24px;
+  }
+  .table.infra th[scope="row"] {
+    width: auto;
   }
   .intro h1 {
     font-size: 24px;
