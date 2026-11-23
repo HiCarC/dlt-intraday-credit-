@@ -1162,6 +1162,7 @@ export default function App() {
   if (snap) {
     const done = doneOf(snap, saved);
     rows = [...eventRows(saved.activity), ...planRows({ done, debt: snap.debt > 0n, locked: snap.locked > 0n })];
+    if (!rows.length) rows = planRows(null); // nothing recorded yet (or an older session): show the four steps
     const paidB = saved.activity.filter((e) => e.id === "execute").reduce((a, e) => a + (e.value ?? 0), 0);
     head = {
       bankA: `cash ${money(num(snap.wallet?.cash ?? 0n))} · bond ${money(num(snap.wallet?.bill ?? 0n))}`,
