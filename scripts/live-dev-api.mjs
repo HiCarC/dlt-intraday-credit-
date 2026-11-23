@@ -9,7 +9,7 @@ if (existsSync(keyFile)) {
   process.env.LIVE_ORACLE_SECRET ??= k.oraclePublisher;
 }
 const routes = {};
-for (const name of ["fund", "activate", "trade", "prices", "valuation"]) routes[name] = await import(`../api/${name}.mjs`);
+for (const name of ["fund", "activate", "trade", "prices", "valuation", "inflow"]) routes[name] = await import(`../api/${name}.mjs`);
 const port = Number(process.env.LIVE_API_PORT ?? 8789);
 createServer(async (req, res) => {
   const name = new URL(req.url, "http://x").pathname.replace(/^\/api\//, "");

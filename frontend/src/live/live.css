@@ -858,6 +858,12 @@ small {
   font-size: 12px;
 }
 
+@media (max-width: 1500px) {
+  .product,
+  .sep {
+    display: none;
+  }
+}
 @media (max-width: 1000px) {
   .landing,
   .grid,

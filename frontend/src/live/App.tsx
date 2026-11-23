@@ -73,11 +73,11 @@ function load(): Saved {
 }
 
 const SETUP = [
-  { id: "fund", label: "Create participant accounts", detail: "Treasurer and CFO keys generated in this browser; funded with testnet XLM" },
-  { id: "trust", label: "Open asset accounts", detail: `Trustlines for ${BILL} and ${CASH}` },
-  { id: "deploy", label: "Deploy treasury controller", detail: "Dedicated contract instance bound to the Blend pool" },
-  { id: "kyc", label: "Registrar allowlisting and funding", detail: `Holder authorised for ${BILL}; EUR 10,000.00 in ${CASH} credited` },
-  { id: "route", label: "Credit line approval", detail: "CFO admits the route for 30 days" },
+  { id: "fund", label: "Create participant accounts", detail: "Keys for Bank A's liquidity desk and Head of Treasury, generated in this browser; funded with testnet XLM" },
+  { id: "trust", label: "Open securities and cash accounts", detail: `Holdings for ${BILL} (securities) and ${CASH} (central bank money)` },
+  { id: "deploy", label: "Deploy collateral controller", detail: "Bank A's own contract instance, bound to the central bank credit pool" },
+  { id: "kyc", label: "Admission and opening balance", detail: `Registrar admits Bank A as holder of ${BILL}; T2 balance of EUR 10,000,000.00` },
+  { id: "route", label: "Intraday credit line activated", detail: "Head of Treasury enables use of the central bank credit line for 30 days" },
 ] as const;
 type StepState = "idle" | "active" | "done" | "error";
 
@@ -189,7 +189,7 @@ function TopBar({ wallets, v, onReset }: { wallets: Wallets | null; v: any; onRe
         </span>
         <b>InstantRepo</b>
         <span className="sep" aria-hidden="true" />
-        <span className="product">Collateralised payments · Eurosystem-eligible digital bonds</span>
+        <span className="product">Intraday liquidity · Eurosystem collateral · digital bonds</span>
       </div>
       <div className="top-meta">
         <span className="env">
@@ -202,10 +202,10 @@ function TopBar({ wallets, v, onReset }: { wallets: Wallets | null; v: any; onRe
         {a && (
           <>
             <a className="who" href={acctUrl(a.t)} target="_blank" rel="noreferrer" title={a.t}>
-              Treasurer <span className="mono hide-sm">{short(a.t)}</span>
+              Liquidity desk <span className="mono hide-sm">{short(a.t)}</span>
             </a>
             <a className="who" href={acctUrl(a.c)} target="_blank" rel="noreferrer" title={a.c}>
-              CFO <span className="mono hide-sm">{short(a.c)}</span>
+              Head of Treasury <span className="mono hide-sm">{short(a.c)}</span>
             </a>
             <button type="button" className="btn ghost small inverse" onClick={onReset}>
               Reset
@@ -224,11 +224,12 @@ function Landing({ onStart, steps, error, started, v }: { onStart: () => void; s
     <main className="landing">
       <section className="intro">
         <p className="kicker">Sandbox · Stellar Testnet</p>
-        <h1>Pay suppliers against a Eurosystem-eligible digital bond, without selling it.</h1>
+        <h1>Fund a large payment with central bank credit against a tokenised bond, without selling it.</h1>
         <p className="lede">
-          A business buys the ESM&apos;s digitally native 3.375% 2030 note delivery-versus-payment, pledges it to a Blend lending pool, and pays suppliers from the credit
-          line. The note is on the ECB list of eligible collateral. It is valued daily at its exchange price plus accrued interest, with the Eurosystem (ECMS) haircut applied.
-          Each supplier payment needs two signatures: the Treasurer and the CFO.
+          Bank A must settle a EUR 5 million payment in T2 this morning, but its incoming payments only arrive in the afternoon. It holds the ESM&apos;s digitally native
+          3.375% 2030 note, a Eurosystem-eligible bond issued on DLT, bought delivery versus payment. It pledges the note to its national central bank through ECMS and
+          receives intraday credit in central bank money: market value × (1 − ECMS haircut). It settles the payment and repays when the inflows arrive. Every payment needs
+          two signatures (four-eyes): the liquidity desk and the Head of Treasury.
         </p>
         {!started && (
           <div className="cta">
@@ -242,16 +243,16 @@ function Landing({ onStart, steps, error, started, v }: { onStart: () => void; s
         <Panel title="Process">
           <ol className="process-list">
             <li>
-              <span><b>Acquire collateral (DvP).</b> Buy the note against euro cash. Delivery and payment settle in one atomic transaction: both legs or neither.</span>
+              <span><b>Buy collateral (DvP).</b> Add the note to the liquidity buffer against central bank money. Delivery and payment settle together, or not at all.</span>
             </li>
             <li>
-              <span><b>Pledge.</b> Supply the note to the pool; credit line = market value (incl. accrued interest) × (1 − haircut).</span>
+              <span><b>Pledge to the central bank.</b> The note enters the ECMS collateral pool; intraday credit line = market value (incl. accrued interest) × (1 − haircut).</span>
             </li>
             <li>
-              <span><b>Pay.</b> Treasurer instructs, CFO approves, the contract borrows and pays the supplier atomically.</span>
+              <span><b>Settle the payment.</b> The liquidity desk enters it, the Head of Treasury authorises it, and the contract draws intraday credit and pays Bank B atomically.</span>
             </li>
             <li>
-              <span><b>Repay and release.</b> Repay principal and interest; withdraw the collateral.</span>
+              <span><b>End of day.</b> Incoming payments arrive; repay the intraday credit and release the collateral.</span>
             </li>
           </ol>
         </Panel>
@@ -319,9 +320,12 @@ function Landing({ onStart, steps, error, started, v }: { onStart: () => void; s
               ["Price", v?.quote?.clean !== undefined ? `${v.quote.clean.toFixed(3)} clean + ${v.quote.accrued.toFixed(3)} accrued (${v.quote.source}, ${v.quote.quoteDate})` : "—"],
               ["Haircut", h !== undefined ? `${pct(h)} · ECMS category II, CQS 1, [3,5) years, fixed coupon` : "—"],
               ["ECB eligible list", v?.eligibility?.listed ? `Listed ${v.eligibility.listDate} · haircut ${pct(v.eligibility.haircut)}` : v ? "—" : "…"],
-              ["Cash leg", `${CASH}, demo tokenised euro`],
-              ["Credit", `${CASH} borrowed from a Blend V2 pool`],
-              ["Controls", "Dual signature per payment, registrar allowlist"],
+              ["Cash leg", "Central bank money (T2); simulated on testnet"],
+              [
+                "Credit",
+                `Intraday credit from the national central bank, free of charge${v?.rates?.marginalLending ? `; unpaid at end of day → marginal lending facility ${v.rates.marginalLending.rate.toFixed(2)}%` : ""}`,
+              ],
+              ["Controls", "Four-eyes release per payment, registrar allowlist"],
             ]}
           />
         </Panel>
@@ -342,7 +346,7 @@ function Statement({ s, v }: { s: Snapshot; v: any }) {
   const call = credit > 0 && cvah < credit * (1 - LEEWAY);
   const matches = v && Math.abs(v.appliedHaircut - h) < 1e-9;
   return (
-    <Panel title="Collateral statement" meta={<span className="mono">{utcNow()}</span>}>
+    <Panel title="ECMS collateral pool statement" meta={<span className="mono">{utcNow()}</span>}>
       <KV
         rows={[
           ["Instrument", <span>{inst.shortName} · <span className="mono">{inst.isin}</span></span>],
@@ -355,8 +359,8 @@ function Statement({ s, v }: { s: Snapshot; v: any }) {
           ],
           ["Haircut (H)", <span>{pct(h)} {v && (matches ? <Status tone="ok">ECMS</Status> : <Status tone="warn">Check</Status>)}</span>],
           ["Collateral value after haircut", <b>{eur(cvah)}</b>, "strong"],
-          ["Credit outstanding", eur(credit)],
-          ["Available to draw", <b>{eur(Math.max(0, cvah - credit / s.lFactor))}</b>, "strong"],
+          ["Intraday credit used", eur(credit)],
+          ["Unused credit line", <b>{eur(Math.max(0, cvah - credit / s.lFactor))}</b>, "strong"],
           ["Coverage ratio", coverage === null ? "—" : coverage > 99 ? "> 9,900%" : pct(coverage, 1)],
           [
             "Margin call",
@@ -655,10 +659,10 @@ function Stress({ s, v }: { s: Snapshot; v: any }) {
   if (!v) return null;
   const q = v.quote;
   const example = s.locked === 0n || s.debt === 0n;
-  const face = example ? 10000 : num(s.locked);
+  const face = example ? 10_000_000 : num(s.locked);
   const factor = (1 - v.markdown.theoretical) * (1 - v.appliedHaircut);
   // Example: a fully drawn line (97% of collateral value after haircut).
-  const credit = example ? Math.round(10000 * (q.dirty / 100) * factor * 0.97) : num(s.debt);
+  const credit = example ? Math.round(10_000_000 * (q.dirty / 100) * factor * 0.97) : num(s.debt);
   // Reprice the note's cash flows with every spot rate shifted by `shift` bp (dirty, per 1.00).
   const dirtyAt = (shift: number) =>
     q.cashFlows.reduce((a: number, f: any) => a + f.amount * Math.exp(-(rateAt(q.curve, f.t) / 100 + q.model.spread + shift / 1e4) * f.t), 0) / 100;
@@ -680,7 +684,7 @@ function Stress({ s, v }: { s: Snapshot; v: any }) {
     dStar = (lo + hi) / 2;
   }
   return (
-    <Panel title="Rate shock" meta={example ? "Example: EUR 10,000 nominal, line 97% drawn" : "Current position"}>
+    <Panel title="Rate shock" meta={example ? "Example: EUR 10 million nominal, line 97% drawn" : "Current position"}>
       <label className="slider">
         <span>
           Parallel shift in the AAA curve <b className="mono">{bp >= 0 ? `+${bp}` : bp} bp</b>
@@ -691,7 +695,7 @@ function Stress({ s, v }: { s: Snapshot; v: any }) {
         rows={[
           ["Dirty price per 100", (price * 100).toFixed(3)],
           ["Collateral value after haircut", eur(cvah)],
-          ["Credit outstanding", eur(credit)],
+          ["Intraday credit used", eur(credit)],
           ["Coverage", pct(cov, 1)],
           ["Margin call", cvah < credit * (1 - LEEWAY) ? <Status tone="bad">Yes</Status> : <Status tone="ok">No</Status>],
         ]}
@@ -711,10 +715,10 @@ function Stress({ s, v }: { s: Snapshot; v: any }) {
 // ---------- positions & ledger ----------
 function Positions({ s, controller }: { s: Snapshot; controller: string }) {
   const rows: [string, string, string, string, number][] = [
-    ["Treasurer wallet", CASH, units(s.wallet?.cash ?? 0n), "1.0000", num(s.wallet?.cash ?? 0n)],
-    ["Treasurer wallet", `${BILL} ${inst.isin}`, units(s.wallet?.bill ?? 0n), per100(s.price.bill), num(s.wallet?.bill ?? 0n) * s.price.bill],
-    ["Pledged (Blend pool)", `${BILL} ${inst.isin}`, units(s.locked), per100(s.price.bill), s.lockedValue],
-    ["Borrowed (Blend pool)", CASH, units(s.debt), "1.0000", -num(s.debt)],
+    ["Cash account (T2)", "Central bank money", units(s.wallet?.cash ?? 0n), "1.0000", num(s.wallet?.cash ?? 0n)],
+    ["Securities account", `${BILL} ${inst.isin}`, units(s.wallet?.bill ?? 0n), per100(s.price.bill), num(s.wallet?.bill ?? 0n) * s.price.bill],
+    ["Pledged to central bank", `${BILL} ${inst.isin}`, units(s.locked), per100(s.price.bill), s.lockedValue],
+    ["Intraday credit (central bank)", "Central bank money", units(s.debt), "1.0000", -num(s.debt)],
   ];
   const total = rows.reduce((a, r) => a + r[4], 0);
   return (
@@ -763,7 +767,7 @@ function Positions({ s, controller }: { s: Snapshot; controller: string }) {
         </tfoot>
       </table>
       <p className="fine">
-        Borrow rate {pct(s.borrowApr)} APR (Blend reserve curve). {BILL} quantity is EUR nominal; price is per 100 nominal including accrued interest.
+        Credit rate {pct(s.borrowApr)} p.a.: Eurosystem intraday credit is free; {pct(s.borrowApr)} is the Blend pool&apos;s minimum rate. {BILL} quantity is EUR nominal; price is per 100 nominal including accrued interest.
       </p>
     </Panel>
   );
@@ -802,64 +806,75 @@ function LedgerTable({ items }: { items: Entry[] }) {
 }
 
 // ---------- settlement & infrastructure ----------
-const INFRA: [string, React.ReactNode, React.ReactNode][] = [
-  [
-    "Issuance and register",
-    <>
-      Issued on {inst.infrastructure.register}; the CSD is {inst.infrastructure.csd}. Investors can also hold it in ordinary CBF securities accounts, with no DLT access needed.
-    </>,
-    <>
-      {BILL} Stellar asset issued by the demo registrar account: holders must be authorised (allowlist), clawback enabled.
-    </>,
-  ],
-  ["Issuing and paying agent", <>{inst.infrastructure.agent}: primary settlement, annual coupon on 8 April, redemption at maturity.</>, <>Not simulated. Coupons accrue in the price only.</>],
-  [
-    "Trading",
-    <>
-      Primary: syndicate ({inst.infrastructure.leads}). Secondary: OTC and exchanges; listed in {inst.listing.replace(" Stock Exchange", "")}, quoted on gettex, Tradegate and others.
-    </>,
-    <>The server quotes the oracle price: last exchange price + accrued interest.</>,
-  ],
-  [
-    "Settlement (DvP)",
-    <>
-      Delivery versus payment in central bank money: the securities leg on D7, the cash leg in T2 via the Eurosystem&apos;s Pontes, linked so that both settle or neither. Market
-      standard cycle T+2 (T+1 in the EU from 11 Oct 2027).
-    </>,
-    <>DvP in one Stellar transaction: two payment operations, all or nothing, final when the ledger closes (about 5 s).</>,
-  ],
-  [
-    "Cash leg",
-    <>Central bank money on T2 accounts of banks. A corporate treasury settles through its bank.</>,
-    <>{CASH}: a demo tokenised euro standing in for the cash leg.</>,
-  ],
-  [
-    "Custody and safekeeping",
-    <>Custodian bank account at CBF. Corporate actions are processed through the paying agent and the custody chain.</>,
-    <>The Treasurer&apos;s own Stellar account; keys held in this browser.</>,
-  ],
-  [
-    "Collateral mobilisation",
-    <>
-      Pledge to the national central bank through ECMS. Daily valuation at the previous business day&apos;s price incl. accrued interest, haircut, margin call beyond 0.5%
-      leeway.
-    </>,
-    <>
-      <code>supply</code> into the Blend pool through the treasury controller; the oracle publishes the dirty price; collateral factor = 1 − haircut.
-    </>,
-  ],
-  [
-    "Credit",
-    <>Eurosystem credit operations are for banks only. A corporate borrows through a bank loan or (tri-party) repo, at the lender&apos;s haircuts.</>,
-    <>Blend V2 pool, variable rate. The pool applies the ECMS haircut as its collateral policy.</>,
-  ],
-  [
-    "Supplier payment",
-    <>SEPA credit transfer or instant payment from the company&apos;s bank account, after internal four-eyes approval.</>,
-    <>The contract borrows and pays {CASH} in one transaction, only after the CFO has co-signed the exact instruction.</>,
-  ],
-];
-function Infrastructure() {
+function Infrastructure({ v }: { v: any }) {
+  const mlf = v?.rates?.marginalLending;
+  const rows: [string, React.ReactNode, React.ReactNode][] = [
+    [
+      "Issuance and register",
+      <>
+        Issued on {inst.infrastructure.register}. CSD: {inst.infrastructure.csd}. Investors can also hold the note in ordinary CBF securities accounts, with no DLT access
+        needed.
+      </>,
+      <>{BILL} Stellar asset issued by the demo registrar account: holders must be admitted (authorisation required), clawback enabled.</>,
+    ],
+    [
+      "Issuing and paying agent",
+      <>{inst.infrastructure.agent}: primary settlement, annual coupon on 8 April, redemption at maturity.</>,
+      <>Not simulated. Coupons accrue in the price only.</>,
+    ],
+    [
+      "Buying the note",
+      <>
+        Bank A buys from a dealer (primary syndicate: {inst.infrastructure.leads}; secondary: OTC and exchanges, listed in Luxembourg) for its liquidity buffer.
+      </>,
+      <>The dealer quotes the last exchange price + accrued interest.</>,
+    ],
+    [
+      "Settlement (DvP)",
+      <>
+        Delivery versus payment in central bank money, through the CSD (CBF on T2S) or, for DLT settlement, through the Eurosystem&apos;s Pontes, with the cash leg final in T2.
+        Both legs settle or neither. Market cycle T+2 (T+1 in the EU from 11 Oct 2027).
+      </>,
+      <>One Stellar transaction with both legs, all or nothing, final when the ledger closes (about 5 s).</>,
+    ],
+    [
+      "Cash leg",
+      <>
+        Central bank money: Bank A&apos;s main cash account in T2. On DLT platforms, Pontes cash tokens are funded from T2 and defunded at the end of the day.
+      </>,
+      <>
+        A euro token (code {CASH}) issued by a simulated national central bank. It stands in for Bank A&apos;s T2 balance.
+      </>,
+    ],
+    [
+      "Pledging to the central bank",
+      <>
+        Bank A moves the note to its collateral pool with its national central bank in ECMS. ECMS values it daily (previous business day&apos;s price incl. accrued interest),
+        applies the haircut, and sets the credit line in T2. Margin call beyond 0.5% leeway.
+      </>,
+      <>
+        <code>supply</code> into the pool through Bank A&apos;s controller. The oracle publishes the dirty price; collateral factor = 1 − haircut.
+      </>,
+    ],
+    [
+      "Intraday credit",
+      <>
+        Free of charge, up to the collateral value after haircut. Not repaid at the end of the day: automatic overnight recourse to the marginal lending facility
+        {mlf ? ` (${mlf.rate.toFixed(2)}% since ${mlf.since})` : ""}.
+      </>,
+      <>Blend V2 pool funded by the simulated central bank. Blend&apos;s minimum rate (0.01%) applies; overnight conversion is not simulated.</>,
+    ],
+    [
+      "The payment",
+      <>T2 credit transfer to Bank B, final on settlement. Released in Bank A&apos;s payment system after four-eyes authorisation.</>,
+      <>The contract draws credit and pays Bank B in one transaction, only after the Head of Treasury has authorised the exact payment.</>,
+    ],
+    [
+      "End of day",
+      <>Incoming payments from other banks repay the intraday credit. The collateral stays in the pool for tomorrow or is withdrawn.</>,
+      <>Incoming payments are a transfer from the simulated central bank; then repay and withdraw.</>,
+    ],
+  ];
   return (
     <Panel title="Settlement and infrastructure" className="wide" meta="Who does what, in production and in this sandbox">
       <div className="scroll">
@@ -867,12 +882,12 @@ function Infrastructure() {
           <thead>
             <tr>
               <th scope="col">Function</th>
-              <th scope="col">Production · ESM digitally native note</th>
+              <th scope="col">Production · Bank A, a Eurosystem counterparty</th>
               <th scope="col">This sandbox · Stellar testnet</th>
             </tr>
           </thead>
           <tbody>
-            {INFRA.map(([f, a, b]) => (
+            {rows.map(([f, a, b]) => (
               <tr key={f}>
                 <th scope="row">{f}</th>
                 <td>{a}</td>
@@ -882,25 +897,28 @@ function Infrastructure() {
           </tbody>
         </table>
       </div>
-      <h3>Which euro cash leg is realistic?</h3>
+      <h3>Why central bank money for the cash leg</h3>
       <table className="table compact">
         <tbody>
-          <tr>
-            <th scope="row">Central bank money (T2, via Pontes since 21 Sep 2026)</th>
-            <td>The standard for wholesale DvP between banks, and how this note settled at issue. Not available to non-banks.</td>
+          <tr className="hit">
+            <th scope="row">Central bank money (T2; Pontes for DLT assets since 21 Sep 2026)</th>
+            <td>
+              Used here. It is what a bank borrows from the Eurosystem, and the standard for wholesale DvP; this note settled in it at issue. Only banks with a T2 account
+              have access.
+            </td>
           </tr>
           <tr>
-            <th scope="row">Bank-issued tokens (tokenised deposits, MiCA e-money tokens such as SG-FORGE EURCV, available on Stellar)</th>
-            <td>Commercial bank money on public networks. The closest fit for on-chain corporate payments.</td>
+            <th scope="row">Bank-issued tokens (tokenised deposits; MiCA e-money tokens such as SG-FORGE EURCV, available on Stellar)</th>
+            <td>Commercial bank money on public networks: for a bank&apos;s clients paying on-chain, not for borrowing from the central bank.</td>
           </tr>
           <tr>
             <th scope="row">Circle EURC (MiCA e-money token)</th>
-            <td>The most liquid euro token on public chains, issued by an e-money institution rather than a bank. Used mostly in digital-asset markets.</td>
+            <td>Issued by an e-money institution; the most liquid euro token on public chains, used mostly in digital-asset markets.</td>
           </tr>
         </tbody>
       </table>
       <p className="fine">
-        {CASH} stands in for the cash leg and is none of these. Sources:{" "}
+        Only banks can borrow from the Eurosystem; a company would borrow from its bank. Sources:{" "}
         <a href={inst.sources.press.url} target="_blank" rel="noreferrer">
           {inst.sources.press.title}
         </a>
@@ -908,6 +926,14 @@ function Infrastructure() {
         <a href="https://www.ecb.europa.eu/paym/target/pontes/html/index.en.html" target="_blank" rel="noreferrer">
           ECB, Pontes
         </a>
+        {v?.sources?.rates && (
+          <>
+            ;{" "}
+            <a href={v.sources.rates.url} target="_blank" rel="noreferrer">
+              {v.sources.rates.title}
+            </a>
+          </>
+        )}
         .
       </p>
     </Panel>
@@ -918,7 +944,7 @@ function Infrastructure() {
 type Act = (id: string, label: string, signer: string, fn: () => Promise<{ hash?: string; detail?: string } | void>) => Promise<boolean>;
 const available = (s: Snapshot) => Math.max(0, s.limit - num(s.debt) / s.lFactor) * s.lFactor;
 
-function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved: Saved; setSaved: (f: (x: Saved) => Saved) => void; act: Act; busy: string | null; error: { id: string; msg: string } | null }) {
+function Workflow({ s, v, saved, setSaved, act, busy, error }: { s: Snapshot; v: any; saved: Saved; setSaved: (f: (x: Saved) => Saved) => void; act: Act; busy: string | null; error: { id: string; msg: string } | null }) {
   const w = saved.wallets!,
     c = saved.controller!;
   const cash = num(s.wallet?.cash ?? 0n);
@@ -937,9 +963,9 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
     if (prev.current !== current && current !== "repay") setOpen(current);
     prev.current = current;
   }, [current]);
-  const [buyAmt, setBuyAmt] = useState(() => String(Math.min(8000, Math.floor(cash))));
+  const [buyAmt, setBuyAmt] = useState(() => String(Math.min(8_000_000, Math.floor(cash))));
   const [lockAmt, setLockAmt] = useState("");
-  const [payAmt, setPayAmt] = useState("1500");
+  const [payAmt, setPayAmt] = useState("5000000");
   const [another, setAnother] = useState(false);
   useEffect(() => {
     if (!lockAmt && walletT > 0n) setLockAmt(String(Math.floor(num(walletT) * 100) / 100));
@@ -954,10 +980,10 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
   const pAmt = p ? Number(p.amount) / 1e7 : 0;
 
   const steps = [
-    { id: "buy", n: 1, title: "Acquire collateral", status: done.buy ? `${units(walletT + s.locked)} nominal held` : "Pending" },
-    { id: "lock", n: 2, title: "Pledge", status: s.locked > 0n ? `${units(s.locked)} nominal pledged` : done.lock ? "Released" : "Pending" },
-    { id: "pay", n: 3, title: "Supplier payment", status: saved.paidOnce ? "Settled" : p?.status === "approved" ? "Approved" : p?.status === "requested" ? "Awaiting CFO" : "Pending" },
-    { id: "repay", n: 4, title: "Repay and release", status: done.repay ? "Closed" : s.debt > 0n ? "Credit outstanding" : "Pending" },
+    { id: "buy", n: 1, title: "Buy collateral (DvP)", status: done.buy ? `${units(walletT + s.locked)} nominal held` : "Pending" },
+    { id: "lock", n: 2, title: "Pledge to central bank", status: s.locked > 0n ? `${units(s.locked)} nominal pledged` : done.lock ? "Released" : "Pending" },
+    { id: "pay", n: 3, title: "Outgoing payment", status: saved.paidOnce ? "Settled" : p?.status === "approved" ? "Authorised" : p?.status === "requested" ? "Awaiting authorisation" : "Pending" },
+    { id: "repay", n: 4, title: "End of day", status: done.repay ? "Closed" : s.debt > 0n ? "Intraday credit open" : "Pending" },
   ];
 
   const bodies: Record<string, React.ReactNode> = {
@@ -968,14 +994,14 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
           <b>delivery versus payment (DvP)</b>: the securities and cash legs settle together in one transaction, or neither does.
         </p>
         <Field
-          label={`Consideration (${CASH})`}
+          label="Consideration (EUR, central bank money)"
           value={buyAmt}
           onChange={setBuyAmt}
           unit={CASH}
           presets={[
-            ["2,000", "2000"],
-            ["5,000", "5000"],
-            ["8,000", "8000"],
+            ["2m", "2000000"],
+            ["5m", "5000000"],
+            ["8m", "8000000"],
             ["Max", String(Math.floor(cash * 100) / 100)],
           ]}
         />
@@ -995,17 +1021,17 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
             <tr>
               <td>Delivery (securities)</td>
               <td>Selling dealer</td>
-              <td>Treasurer</td>
+              <td>Bank A</td>
               <td className="r mono">
                 {amt(buyN / (s.price.bill || 1))} {BILL}
               </td>
             </tr>
             <tr>
               <td>Payment (cash)</td>
-              <td>Treasurer</td>
+              <td>Bank A</td>
               <td>Selling dealer</td>
               <td className="r mono">
-                {amt(buyN)} {CASH}
+                EUR {amt(buyN)}
               </td>
             </tr>
           </tbody>
@@ -1016,7 +1042,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
             busy={busy === "buy"}
             disabled={!!busy || !(buyN > 0) || buyN > cash}
             onClick={() =>
-              act("buy", "Collateral purchased (DvP)", "Treasurer + Dealer", async () => {
+              act("buy", "Collateral purchased (DvP)", "Liquidity desk + Dealer", async () => {
                 const r = await V.trade(m, w, api, "buy", buyAmt);
                 return { hash: r.hash, detail: `${eur(Number(r.quote.cash) / 1e7)} for ${amt(Number(r.quote.units) / 1e7)} nominal @ ${per100(Number(r.quote.price) / 1e7)}` };
               })
@@ -1028,8 +1054,8 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         </div>
         {err("buy")}
         <OnChain items={saved.activity}>
-          DvP as one classic Stellar transaction with two payment operations: {CASH} from the Treasurer to the dealer, {BILL} from the dealer to the Treasurer (in this
-          sandbox the dealer is the demo registrar account). The dealer pre-signs; the Treasurer checks both legs against the quote, then co-signs. Stellar applies the
+          DvP as one classic Stellar transaction with two payment operations: cash from Bank A to the dealer, {BILL} from the dealer to Bank A (in this sandbox the dealer is
+          the demo registrar account). The dealer pre-signs; Bank A checks both legs against the quote, then co-signs. Stellar applies the
           transaction atomically, so there is no principal risk. {BILL} is permissioned: only allowlisted holders can receive it.
         </OnChain>
       </>
@@ -1037,14 +1063,15 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
     lock: (
       <>
         <p className="task-lede">
-          Supply the note to the Blend pool through your treasury controller. The pool values it at the oracle price × (1 − {pct(1 - s.cFactor)} haircut).
+          Move the note into the collateral pool held with the national central bank. ECMS values it daily at the market price incl. accrued interest, applies the{" "}
+          {pct(1 - s.cFactor)} haircut, and sets Bank A&apos;s intraday credit line in T2.
         </p>
         <Field label="Nominal to pledge" value={lockAmt} onChange={setLockAmt} unit="nominal" presets={walletT > 0n ? [["All", String(Math.floor(num(walletT) * 100) / 100)]] : []} />
         <KV
           rows={[
             ["Market value", eur(lockN * s.price.bill)],
             [`Haircut ${pct(1 - s.cFactor)}`, `(${amt(lockN * s.price.bill * (1 - s.cFactor))})`],
-            ["Credit line added", <b>{eur(lockN * s.price.bill * s.cFactor)}</b>, "strong"],
+            ["Intraday credit line added", <b>{eur(lockN * s.price.bill * s.cFactor)}</b>, "strong"],
           ]}
         />
         <div className="actions">
@@ -1052,7 +1079,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
             busy={busy === "lock"}
             disabled={!!busy || !(lockN > 0) || lockN > num(walletT) + 0.01}
             onClick={() =>
-              act("lock", "Collateral pledged", "Treasurer", async () => {
+              act("lock", "Collateral pledged to central bank", "Liquidity desk", async () => {
                 const wanted = V.toUnits(lockAmt);
                 const amount = wanted >= walletT - 100_000n ? walletT : wanted;
                 const r = await V.lock(m, w, c, amount);
@@ -1061,14 +1088,14 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
               })
             }
           >
-            Pledge collateral
+            Pledge to central bank
           </Btn>
           {walletT === 0n && <span className="hint">No {BILL} in wallet. Complete step 1 first.</span>}
         </div>
         {err("lock")}
         <OnChain items={saved.activity}>
-          <code>controller.supply(amount)</code> moves {BILL} from the Treasurer to the controller and supplies it as collateral to the Blend V2 pool (
-          <code>submit</code>, request type 2). Requires an active credit-line approval by the CFO.
+          <code>controller.supply(amount)</code> moves {BILL} from Bank A to its controller, which supplies it as collateral to the Blend V2 pool that stands in for the central
+          bank&apos;s credit facility (<code>submit</code>, request type 2). Requires the credit line activated by the Head of Treasury.
         </OnChain>
       </>
     ),
@@ -1079,7 +1106,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
             <tr>
               <th scope="row">Beneficiary</th>
               <td>
-                {m.supplier.name}{" "}
+                {m.supplier.name}, payee&apos;s bank (T2 participant){" "}
                 <a className="mono" href={acctUrl(m.supplier.address)} target="_blank" rel="noreferrer">
                   {short(m.supplier.address)}
                 </a>
@@ -1095,20 +1122,20 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
             </tr>
             <tr>
               <th scope="row">Funding</th>
-              <td>Drawn on the credit line (Blend borrow), paid in the same transaction</td>
+              <td>Intraday credit in central bank money, drawn and paid in the same transaction</td>
             </tr>
           </tbody>
         </table>
         {drafting && (
           <>
             <Field
-              label={`Amount (${CASH})`}
+              label="Amount (EUR)"
               value={payAmt}
               onChange={setPayAmt}
               unit={CASH}
               presets={[
-                ["500", "500"],
-                ["1,500", "1500"],
+                ["1m", "1000000"],
+                ["5m", "5000000"],
                 ["Max", String(Math.floor(avail * 0.99))],
               ]}
             />
@@ -1116,7 +1143,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
               <Btn
                 disabled={!!busy || !(payN > 0) || payN > avail || s.locked === 0n}
                 onClick={() =>
-                  act("pay", "Payment instruction created", "Treasurer", async () => {
+                  act("pay", "Payment entered", "Liquidity desk", async () => {
                     const draft = await V.newPayment(m, w, c, V.toUnits(payAmt));
                     setSaved((x) => ({ ...x, payment: { ...draft, status: "requested" } }));
                     setAnother(false);
@@ -1132,32 +1159,32 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         )}
         <ol className="signoff">
           <li className={paid || (p && p.status !== "paid") ? "done" : "now"}>
-            <span>Treasurer</span> creates the instruction
+            <span>Liquidity desk</span> enters the payment
           </li>
           <li className={paid || p?.status === "approved" ? "done" : p?.status === "requested" ? "now" : ""}>
-            <span>CFO</span> approves on-chain
+            <span>Head of Treasury</span> authorises it on-chain (four-eyes)
           </li>
           <li className={paid ? "done" : p?.status === "approved" ? "now" : ""}>
-            <span>Treasurer</span> executes: borrow and pay atomically
+            <span>Liquidity desk</span> releases it: credit drawn and payment settled atomically
           </li>
         </ol>
         {p?.status === "requested" && (
           <>
             <table className="table compact checks" aria-label="Pre-approval checks">
-              <caption>CFO pre-approval checks</caption>
+              <caption>Authorisation checks</caption>
               <tbody>
                 <tr>
-                  <td>Amount within available collateral value after haircut</td>
+                  <td>Amount within the unused intraday credit line (collateral value after haircut)</td>
                   <td className="r">{pAmt <= avail ? <Status tone="ok">Pass</Status> : <Status tone="bad">Fail</Status>}</td>
                 </tr>
                 <tr>
-                  <td>Beneficiary is a verified supplier</td>
+                  <td>Beneficiary is a T2 participant on Bank A&apos;s approved list</td>
                   <td className="r">
                     <Status tone="ok">Pass</Status>
                   </td>
                 </tr>
                 <tr>
-                  <td>Single-use invoice and nonce; expiry within 24 h (enforced by contract)</td>
+                  <td>Single-use reference and nonce; expiry within 24 h (enforced by contract)</td>
                   <td className="r">
                     <Status tone="ok">Pass</Status>
                   </td>
@@ -1169,14 +1196,14 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
                 busy={busy === "approve"}
                 disabled={!!busy || pAmt > avail}
                 onClick={() =>
-                  act("approve", "Payment approved", "CFO", async () => {
+                  act("approve", "Payment authorised", "Head of Treasury", async () => {
                     const r = await V.approvePayment(m, w, c, p);
                     setSaved((x) => ({ ...x, payment: x.payment && { ...x.payment, status: "approved" } }));
                     return { hash: r.hash, detail: `${p.ref} · ${eur(pAmt)}` };
                   })
                 }
               >
-                Approve as CFO
+                Authorise as Head of Treasury
               </Btn>
               <Btn kind="ghost" disabled={!!busy} onClick={() => setSaved((x) => ({ ...x, payment: null }))}>
                 Withdraw instruction
@@ -1190,10 +1217,10 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
               busy={busy === "execute"}
               disabled={!!busy}
               onClick={() =>
-                act("execute", "Payment settled", "Treasurer", async () => {
+                act("execute", "Payment settled", "Liquidity desk", async () => {
                   const r = await V.executePayment(m, w, c, p);
                   setSaved((x) => ({ ...x, payment: x.payment && { ...x.payment, status: "paid" }, paidOnce: true }));
-                  return { hash: r.hash, detail: `${p.ref} · ${eur(pAmt)} to ${m.supplier.name}, funded by credit line` };
+                  return { hash: r.hash, detail: `${p.ref} · ${eur(pAmt)} to ${m.supplier.name}, funded by intraday credit` };
                 })
               }
             >
@@ -1203,16 +1230,17 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         )}
         {paid && p && (
           <Note tone="ok">
-            <b>Settled.</b> {m.supplier.name} received {eur(pAmt)}. The Treasurer&apos;s cash balance did not change; the payment was funded by the credit line at{" "}
-            {pct(s.borrowApr)} APR, with the note still pledged.
+            <b>Settled.</b> {m.supplier.name} received {eur(pAmt)} in central bank money. Bank A&apos;s own balance was not touched: the payment was funded by intraday
+            credit, with the note still pledged. Repay before the end of the day; otherwise the Eurosystem turns it into overnight borrowing at the marginal lending rate
+            {v?.rates?.marginalLending ? ` (${v.rates.marginalLending.rate.toFixed(2)}%)` : ""}.
             <div className="actions">
               {s.debt > 0n && (
                 <button type="button" className="btn secondary small" onClick={() => setOpen("repay")}>
-                  Continue to repayment
+                  Continue to end of day
                 </button>
               )}
               <button type="button" className="btn ghost small" onClick={() => setAnother(true)}>
-                New instruction
+                New payment
               </button>
             </div>
           </Note>
@@ -1221,9 +1249,9 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         {err("approve")}
         {err("execute")}
         <OnChain items={saved.activity}>
-          The CFO signs <code>approve_payment</code> over the exact beneficiary, asset, amount, invoice hash, version, expiry and nonce. The Treasurer then signs <code>pay</code>: the
-          controller borrows from Blend (<code>submit</code>, request type 4) and transfers to the beneficiary in the same transaction. Any changed field is rejected; each invoice
-          settles once.
+          The Head of Treasury signs <code>approve_payment</code> over the exact beneficiary, asset, amount, reference hash, version, expiry and nonce. The liquidity desk then
+          signs <code>pay</code>: the controller draws credit from the pool (<code>submit</code>, request type 4) and transfers it to the beneficiary in the same transaction.
+          Any changed field is rejected; each reference settles once.
         </OnChain>
       </>
     ),
@@ -1232,35 +1260,52 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         {s.debt > 0n || s.locked > 0n ? (
           <KV
             rows={[
-              ["Credit outstanding (incl. interest)", <b>{eur(num(s.debt))}</b>, "strong"],
-              ["Cash available", eur(cash)],
+              ["Intraday credit outstanding", <b>{eur(num(s.debt))}</b>, "strong"],
+              ["T2 balance", eur(cash)],
               ["Collateral pledged", `${units(s.locked)} nominal`],
             ]}
           />
         ) : (
           <Note tone="ok">
-            <b>Closed.</b> Credit repaid and collateral released. Start another cycle from step 1 or 3, or reset the sandbox from the top bar.
+            <b>Closed.</b> Intraday credit repaid and collateral released. Start another day from step 1 or 3, or reset the sandbox from the top bar.
           </Note>
         )}
         <div className="actions">
+          {s.debt > 0n && cash < num(s.debt) * 1.002 && (
+            <Btn
+              busy={busy === "inflow"}
+              disabled={!!busy}
+              onClick={() =>
+                act("inflow", "Incoming T2 payments received", "Other banks (simulated)", async () => {
+                  // The afternoon inflows: at least the payment made, and enough to repay with buffer.
+                  const due = Math.ceil(Math.max(pAmt, num(s.debt) * 1.002 - cash));
+                  const r = await api("inflow", { business: V.kp(w.business).publicKey(), amount: String(due) });
+                  return { hash: r.hash, detail: `${eur(due)} credited to the T2 account` };
+                })
+              }
+            >
+              Receive incoming payments
+            </Btn>
+          )}
           <Btn
             busy={busy === "repay"}
+            kind={s.debt > 0n && cash < num(s.debt) * 1.002 ? "secondary" : "primary"}
             disabled={!!busy || s.debt === 0n || cash < num(s.debt) * 1.002}
             onClick={() =>
-              act("repay", "Credit repaid", "Treasurer", async () => {
+              act("repay", "Intraday credit repaid", "Liquidity desk", async () => {
                 const r = await V.repayAll(m, w, c);
                 return { hash: r.hash, detail: eur(num(s.debt)) };
               })
             }
           >
-            Repay in full
+            Repay intraday credit
           </Btn>
           <Btn
             kind="secondary"
             busy={busy === "unlock"}
             disabled={!!busy || s.locked === 0n || s.debt > 0n}
             onClick={() =>
-              act("unlock", "Collateral released", "Treasurer", async () => {
+              act("unlock", "Collateral released from central bank pool", "Liquidity desk", async () => {
                 const r = await V.unlock(m, w, c, s.locked + 10_000_000n);
                 return { hash: r.hash, detail: `${units(s.locked)} nominal` };
               })
@@ -1274,7 +1319,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
               busy={busy === "sell"}
               disabled={!!busy}
               onClick={() =>
-                act("sell", "Collateral sold (DvP)", "Treasurer + Dealer", async () => {
+                act("sell", "Collateral sold (DvP)", "Liquidity desk + Dealer", async () => {
                   const r = await V.trade(m, w, api, "sell", (Math.floor(num(walletT) * 1e7) / 1e7).toFixed(7));
                   return { hash: r.hash, detail: `${amt(num(walletT))} nominal for ${eur(Number(r.quote.cash) / 1e7)}` };
                 })
@@ -1285,13 +1330,14 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
           )}
         </div>
         {s.debt > 0n && s.locked > 0n && <p className="hint">Collateral can be released after repayment.</p>}
-        {s.debt > 0n && cash < num(s.debt) * 1.002 && <p className="hint">Insufficient cash to repay.</p>}
+        {s.debt > 0n && cash < num(s.debt) * 1.002 && <p className="hint">The T2 balance does not cover the credit yet: receive the afternoon&apos;s incoming payments first.</p>}
+        {err("inflow")}
         {err("repay")}
         {err("unlock")}
         {err("sell")}
         <OnChain items={saved.activity}>
-          <code>repay</code> transfers {CASH} to the pool and closes the liability (any excess is refunded). <code>withdraw</code> returns the collateral; Blend permits it only while
-          remaining credit stays covered.
+          Incoming payments are simulated by a transfer from the simulated central bank account. <code>repay</code> returns the credit to the pool and closes the liability (any
+          excess is refunded). <code>withdraw</code> returns the collateral; Blend permits it only while remaining credit stays covered.
         </OnChain>
       </>
     ),
@@ -1379,7 +1425,7 @@ export default function App() {
     const wallets = V.newWallets();
     try {
       const controller = await V.onboard(m, wallets, api, (id, s, hash) => setSetupSteps((x) => ({ ...x, [id]: { s, hash: hash ?? x[id]?.hash } })));
-      setSaved(() => ({ ...empty, wallets, controller, activity: [{ label: "Account opened", signer: "System", detail: "EUR 10,000.00 credited · credit line approved", at: Date.now() }] }));
+      setSaved(() => ({ ...empty, wallets, controller, activity: [{ label: "Account opened", signer: "System", detail: "T2 balance EUR 10,000,000.00 · intraday credit line active", at: Date.now() }] }));
     } catch (e: any) {
       setSetupError(e.message ?? String(e));
     }
@@ -1424,7 +1470,7 @@ export default function App() {
         <>
           <Landing onStart={start} steps={setupSteps} error={setupError} started={started} v={val} />
           <div className="landing-more">
-            <Infrastructure />
+            <Infrastructure v={val} />
           </div>
         </>
       )}
@@ -1436,7 +1482,7 @@ export default function App() {
       {onboarded && snap && (
         <main className="console">
           <div className="grid">
-            <Workflow s={snap} saved={saved} setSaved={setSaved} act={act} busy={busy} error={error} />
+            <Workflow s={snap} v={val} saved={saved} setSaved={setSaved} act={act} busy={busy} error={error} />
             <Statement s={snap} v={val} />
           </div>
           <Haircut v={val} />
@@ -1445,14 +1491,14 @@ export default function App() {
             <Stress s={snap} v={val} />
           </div>
           <Market v={val} />
-          <Infrastructure />
+          <Infrastructure v={val} />
         </main>
       )}
       <footer className="foot">
         <p>
           Sandbox on Stellar testnet. {BILL} mirrors the ESM note {inst.isin} (Eurosystem-eligible, haircut category II) and is valued from exchange and ECB data, but it is a
-          demo token with no value or claim. {CASH} is a demo euro token, not central bank money or any issued stablecoin. Haircuts follow the Eurosystem schedule and
-          calibration method.
+          demo token with no value or claim. The central bank, its money ({CASH} token) and its credit facility are simulated on a Blend pool. Haircuts follow the Eurosystem
+          schedule and calibration method.
         </p>
         <p>
           <a href="https://github.com/HiCarC/Stellar-2026-InstantRepo" target="_blank" rel="noreferrer">

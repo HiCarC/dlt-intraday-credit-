@@ -14,7 +14,7 @@ const server = await import("../lib/live/server.mjs");
 const v = await import("../lib/live/visitor.mjs");
 const m = server.m;
 const api = async (name, body) => {
-  const fn = { fund: server.fund, activate: server.activate, trade: server.trade, prices: server.prices }[name];
+  const fn = { fund: server.fund, activate: server.activate, trade: server.trade, prices: server.prices, inflow: server.inflow }[name];
   return name === "fund" ? fn(body) : fn(process.env, body);
 };
 const U = v.U;
@@ -26,22 +26,22 @@ const w = v.newWallets();
 const controller = await v.onboard(m, w, api, (id, st, hash) => st !== "active" && log(`${id} ${st} ${hash ?? ""}`));
 log(`controller ${controller}`);
 let s = await v.snapshot(m, w, controller);
-assert.equal(s.wallet.cash, 10000n * U);
+assert.equal(s.wallet.cash, 10_000_000n * U);
 assert.ok(s.wallet.kyc);
 
-const buy = await v.trade(m, w, api, "buy", "8000");
+const buy = await v.trade(m, w, api, "buy", "8000000");
 log(`bought ${Number(buy.quote.units) / 1e7} ESM2030 @ ${Number(buy.quote.price) / 1e7}: ${buy.hash}`);
 s = await v.snapshot(m, w, controller);
-assert.equal(s.wallet.cash, 2000n * U);
+assert.equal(s.wallet.cash, 2_000_000n * U);
 
 const lock = await v.lock(m, w, controller, s.wallet.bill);
 log(`locked: ${lock.hash}`);
 s = await v.snapshot(m, w, controller);
 log(`borrowing power EUR ${s.limit.toFixed(2)}, available EUR ${s.available.toFixed(2)}`);
-assert.ok(s.limit > 7500, "ECMS haircut 2.5% => ~97.5% credit");
+assert.ok(s.limit > 7_500_000, "ECMS haircut 2.5% => ~97.5% credit");
 
 const supplierBefore = s.supplierCash;
-const p = await v.newPayment(m, w, controller, 1500n * U);
+const p = await v.newPayment(m, w, controller, 5_000_000n * U);
 try {
   await v.executePayment(m, w, controller, p);
   assert.fail("pay without approval must fail");
@@ -51,10 +51,11 @@ try {
 log(`approve: ${(await v.approvePayment(m, w, controller, p)).hash}`);
 log(`pay: ${(await v.executePayment(m, w, controller, p)).hash}`);
 s = await v.snapshot(m, w, controller);
-assert.equal(s.supplierCash - supplierBefore, 1500n * U);
-assert.equal(s.wallet.cash, 2000n * U, "business cash unchanged");
+assert.equal(s.supplierCash - supplierBefore, 5_000_000n * U);
+assert.equal(s.wallet.cash, 2_000_000n * U, "bank T2 balance unchanged: payment funded by intraday credit");
 log(`debt ${Number(s.debt) / 1e7}, health ${s.health?.toFixed(2)}, apr ${(s.borrowApr * 100).toFixed(2)}%`);
 
+log(`incoming T2 payments: ${(await api("inflow", { business: v.kp(w.business).publicKey(), amount: "5000000" })).hash}`);
 log(`repay: ${(await v.repayAll(m, w, controller)).hash}`);
 s = await v.snapshot(m, w, controller);
 assert.equal(s.debt, 0n);

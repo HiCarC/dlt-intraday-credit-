@@ -4,11 +4,12 @@
   "networkPassphrase": "Test SDF Network ; September 2015",
   "rpcUrl": "https://soroban-testnet.stellar.org",
   "horizonUrl": "https://horizon-testnet.stellar.org",
-  "createdAt": "2026-11-22T23:25:38.498Z",
+  "createdAt": "2026-11-22T23:58:43.250Z",
   "currency": "EUR",
   "guardian": "GCL4DRWFNCDYLIZNLMCBC7KTPHDZM7NUIXCEZEKL7S4FFFKQ43OUCY36",
   "supplier": {
-    "name": "Acme Logistics GmbH",
+    "name": "Bank B",
+    "role": "Payee's bank (T2 participant)",
     "address": "GCDWKYCTKBOMQWPNXPTSI7FU3TQGMYFPRYM7KH2FSCOEVADGZBYKVUN4"
   },
   "issuers": {
@@ -18,10 +19,10 @@
   "oraclePublisher": "GCZCBEMENEMYNT2MPVI3L5VIL6G3QVRQXMIRRYXUBRDVKJKHB2XR5U7O",
   "contracts": {
     "collateral": "CDRICK3J6KOOTTBN2Z35LFW4YLEHUBP4AKFF7OPF4DMRWYSQ3PWJVXSJ",
-    "cash": "CCSXSHSDQPNYJOGAKP5SPBNYF5JQTPK6TQVMIVAERICIY4IHLIZLWJJ7",
+    "cash": "CCOK26CDFFNGWTC33CSRXKLE3L3ELWQQ6JQPCAWHKGABNC6654PXOO7T",
     "alt": "CBOPYKDD5UXPNH6LDVEJABMKVHNA6INJLQGS6RI2DVRGOQWVYTK37NTH",
-    "oracle": "CAN2Q7DCFVWH75WIDAXX7WMDWMYEZCYI6OZCDQILMYB3MW242WSPQ2PL",
-    "pool": "CAIARM4IWPVMT4WAQDMANXNTM5SPEIY7TGHPQ2WXHV4GLWXZTYVFSOEW"
+    "oracle": "CDK5X56I2KN545Z6T7WUR4L2QNCXFIKBTYMVMFE57NU3XPQXVX4VOAV6",
+    "pool": "CCGO7S4EDFHHSNJMGUR7C22HNMESG7YMPLVS3EJE4R7N4OCVQCQ4LIV4"
   },
   "instrument": {
     "isin": "EU000A2SCA15",
@@ -93,9 +94,10 @@
       "unit": "EUR 1.00 nominal"
     },
     "cash": {
-      "code": "TEUR",
+      "code": "EUR",
       "issuer": "GAHZOAMT6OI6FZS4BCDVLRKWJT7PXZY6AKR2LEMYJ2PVAR4UIOPUOPGV",
-      "name": "Tokenised euro, cash leg (testnet demo)"
+      "name": "Euro central bank money (T2), simulated",
+      "issuerName": "National central bank (simulated)"
     },
     "alt": {
       "code": "USDC",
@@ -113,11 +115,15 @@
     "coupon": "fixed",
     "at": "2026-11-22T23:24:34.510Z"
   },
-  "starterCash": 10000,
+  "starterCash": 10000000,
+  "rates": {
+    "intraday": 0,
+    "source": "Eurosystem intraday credit is free of charge; unpaid at end of day = marginal lending facility"
+  },
   "oraclePricing": {
     "base": "EUR",
     "collateral": "Exchange price + accrued interest (dirty), per 1.00 nominal; fallback: ECB AAA curve + spread, less the Table 4 markdown",
-    "cash": "TEUR = 1.00 EUR",
+    "cash": "EUR central bank money = 1.00",
     "alt": "USDC = 1 / ECB EUR/USD reference rate"
   },
   "wasm": {
@@ -125,5 +131,5 @@
     "controller": "1bb53380b74784e358140b8eea5064350a3abf4a24251bc943672d0f86bc2068",
     "oracle": "0d087ea94ba84136cb2ae3705e8436d63f4a24b0a09dfedcbaa219f8869279a2"
   },
-  "synthetic": "Testnet demo tokens with no value. ESM2030 mirrors ESM note EU000A2SCA15 and is valued from market and ECB data, but confers no claim. TEUR and USDC are demo tokens."
+  "synthetic": "Testnet demo tokens with no value. ESM2030 mirrors ESM note EU000A2SCA15 and is valued from market and ECB data, but confers no claim. EUR simulates central bank money and USDC is a demo token; neither has value."
 }

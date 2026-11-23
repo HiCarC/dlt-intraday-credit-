@@ -3,11 +3,14 @@
 //   node scripts/live-setup.mjs env      print the Vercel environment variables
 //
 // Collateral: the ESM 3.375% 2030 digitally native note (Eurosystem-eligible, haircut category II),
-// mirrored by the permissioned ESM2030 token (KYC allowlist). Cash leg: TEUR, a demo tokenised euro;
-// second debt reserve USDC (the controller requires two). Oracle base currency: EUR. Creates the
-// demo oracle/backstop fixture, an official Blend V2 pool (vendored release WASM) whose collateral
-// factor is 1 - ECMS haircut, lending liquidity and a demo supplier, and uploads the treasury
-// controller WASM so every visitor can deploy their own controller from the browser.
+// mirrored by the permissioned ESM2030 token (KYC allowlist). Use case: a bank pledges the note to
+// its national central bank (ECMS) for intraday credit in central bank money, to settle a large
+// outgoing payment before its inflows arrive. Cash leg: EUR, simulating central bank money (T2 /
+// Pontes cash token), issued by the simulated NCB. Second debt reserve USDC (the controller requires
+// two). Oracle base currency: EUR. Creates the oracle/backstop fixture, an official Blend V2 pool
+// (vendored release WASM) standing in for the NCB credit facility (collateral factor = 1 - ECMS
+// haircut, zero interest like Eurosystem intraday credit), the NCB's lending liquidity and a payee
+// bank, and uploads the treasury controller WASM so every visitor can deploy their own controller.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { S, U, SPECS, rpc, invoke, classic, call, addr, read, tokenBalance } from "../lib/live/core.mjs";
@@ -79,17 +82,17 @@ const pub = Object.fromEntries(Object.entries(keys).map(([r, k]) => [r, k.public
 
 if (process.argv[2] === "env") {
   console.log(`LIVE_RWA_ISSUER_SECRET=${keys.rwaIssuer.secret()}`);
-  console.log(`LIVE_USD_ISSUER_SECRET=${keys.usdIssuer.secret()}   # issues TEUR and USDC`);
+  console.log(`LIVE_USD_ISSUER_SECRET=${keys.usdIssuer.secret()}   # simulated NCB: issues EUR central bank money (and USDC)`);
   console.log(`LIVE_ORACLE_SECRET=${keys.oraclePublisher.secret()}`);
   process.exit(0);
 }
 
 const prev = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : null;
 const state = prev?._setup ?? {};
-const contracts = { ...(state.contractsEsm ?? {}) };
+const contracts = { ...(state.contractsCbm ?? {}) };
 let m = null;
 const save = () => {
-  state.contractsEsm = contracts;
+  state.contractsCbm = contracts;
   m = buildManifest();
   writeFileSync(MANIFEST, JSON.stringify(m, null, 2) + "\n");
 };
@@ -102,7 +105,7 @@ const step = async (name, fn) => {
 };
 
 const BOND = new S.Asset("ESM2030", pub.rwaIssuer);
-const TEUR = new S.Asset("TEUR", pub.usdIssuer);
+const CBM = new S.Asset("EUR", pub.usdIssuer);
 const USDC = new S.Asset("USDC", pub.usdIssuer);
 const sha = (b) => createHash("sha256").update(b).digest();
 const WASM = {
@@ -124,22 +127,23 @@ function buildManifest() {
     createdAt: new Date().toISOString(),
     currency: "EUR",
     guardian: pub.guardian,
-    supplier: { name: "Acme Logistics GmbH", address: pub.supplier },
+    supplier: { name: "Bank B", role: "Payee's bank (T2 participant)", address: pub.supplier },
     issuers: { rwa: pub.rwaIssuer, cash: pub.usdIssuer },
     oraclePublisher: pub.oraclePublisher,
     contracts,
     instrument: { ...INSTRUMENT, reference: state["reference:esm"] ?? null },
     assets: {
       collateral: { code: "ESM2030", issuer: pub.rwaIssuer, name: `${INSTRUMENT.shortName} · ${INSTRUMENT.isin}`, unit: "EUR 1.00 nominal" },
-      cash: { code: "TEUR", issuer: pub.usdIssuer, name: "Tokenised euro, cash leg (testnet demo)" },
+      cash: { code: "EUR", issuer: pub.usdIssuer, name: "Euro central bank money (T2), simulated", issuerName: "National central bank (simulated)" },
       alt: { code: "USDC", issuer: pub.usdIssuer, name: "USD stablecoin (testnet demo)" },
     },
     risk,
-    starterCash: 10000,
+    starterCash: 10000000,
+    rates: { intraday: 0, source: "Eurosystem intraday credit is free of charge; unpaid at end of day = marginal lending facility" },
     oraclePricing: {
       base: "EUR",
       collateral: "Exchange price + accrued interest (dirty), per 1.00 nominal; fallback: ECB AAA curve + spread, less the Table 4 markdown",
-      cash: "TEUR = 1.00 EUR",
+      cash: "EUR central bank money = 1.00",
       alt: "USDC = 1 / ECB EUR/USD reference rate",
     },
     wasm: {
@@ -148,7 +152,7 @@ function buildManifest() {
       oracle: sha(WASM.oracle).toString("hex"),
     },
     synthetic:
-      "Testnet demo tokens with no value. ESM2030 mirrors ESM note EU000A2SCA15 and is valued from market and ECB data, but confers no claim. TEUR and USDC are demo tokens.",
+      "Testnet demo tokens with no value. ESM2030 mirrors ESM note EU000A2SCA15 and is valued from market and ECB data, but confers no claim. EUR simulates central bank money and USDC is a demo token; neither has value.",
     _setup: state,
   };
 }
@@ -186,15 +190,15 @@ const trusted = async (who, asset) => {
   const a = await (await fetch(`${base.horizonUrl}/accounts/${pub[who]}`)).json();
   return a.balances.some((b) => b.asset_code === asset.code && b.asset_issuer === asset.issuer);
 };
-await step("trustlines:esm", async () => {
+await step("trustlines:cbm", async () => {
   for (const who of ["lender", "supplier"]) {
     const ops = [];
-    for (const a of [TEUR, USDC]) if (!(await trusted(who, a))) ops.push(S.Operation.changeTrust({ asset: a }));
+    for (const a of [CBM, USDC]) if (!(await trusted(who, a))) ops.push(S.Operation.changeTrust({ asset: a }));
     if (ops.length) await classic(base, keys[who], ops);
   }
 });
-await step("sacs:esm", async () => {
-  for (const [k, a] of [["collateral", BOND], ["cash", TEUR], ["alt", USDC]]) {
+await step("sacs:cbm", async () => {
+  for (const [k, a] of [["collateral", BOND], ["cash", CBM], ["alt", USDC]]) {
     contracts[k] = a.contractId(base.networkPassphrase);
     try {
       await invoke(base, keys.admin, S.Operation.createStellarAssetContract({ asset: a }));
@@ -216,17 +220,17 @@ await step("risk:esm", async () => {
   const h = ecmsHaircut();
   return { haircut: h.haircut, collateralFactor: 1 - h.haircut, liabilityFactor: 1.0, schedule: h.source.id, bucket: h.bucket, category: "II", coupon: "fixed", at: new Date().toISOString() };
 });
-await step("oracle:esm", async () => {
+await step("oracle:cbm", async () => {
   contracts.oracle = await deploy("oracle", { admin: pub.oraclePublisher });
 });
-await step("prices:esm", async () => {
+await step("prices:cbm", async () => {
   const r = await refreshPrices(buildManifest(), keys.oraclePublisher, { force: true });
   console.log(`  prices: ${r.status} ESM2030 ${r.collateral?.price} (${r.collateral?.method}) USDC ${r.alt?.price}`);
 });
-await step("pool:esm", async () => {
+await step("pool:cbm", async () => {
   contracts.pool = await deploy("pool", {
     admin: pub.admin,
-    name: "InstantRepo ESM",
+    name: "InstantRepo NCB credit",
     oracle: contracts.oracle,
     bstop_rate: 0,
     max_positions: 4,
@@ -235,7 +239,7 @@ await step("pool:esm", async () => {
     blnd_id: contracts.cash,
   });
 });
-const reserve = (c_factor, l_factor, r_base) => ({
+const reserve = (c_factor, l_factor, r_base, r_one = 400000, r_two = 2000000, r_three = 10000000) => ({
   index: 0,
   decimals: 7,
   c_factor,
@@ -243,30 +247,31 @@ const reserve = (c_factor, l_factor, r_base) => ({
   util: 8000000,
   max_util: 9500000,
   r_base,
-  r_one: 400000,
-  r_two: 2000000,
-  r_three: 10000000,
+  r_one,
+  r_two,
+  r_three,
   reactivity: 10,
   supply_cap: 1_000_000_000n * U,
   enabled: true,
 });
-await step("reserves:esm", async () => {
+await step("reserves:cbm", async () => {
   for (const [k, metadata] of [
     // Blend collateral factor = 1 - ECMS valuation haircut (category II, CQS 1-2, [3,5), fixed coupon)
     ["collateral", reserve(Math.round(state["risk:esm"].collateralFactor * 1e7), 9000000, 250000)],
-    ["cash", reserve(9000000, 10000000, 250000)],
+    // Eurosystem intraday credit is free of charge; Blend requires r_base >= 0.01%, so the curve sits at that floor.
+    ["cash", reserve(9000000, 10000000, 1000, 1000, 1000, 1000)],
     ["alt", reserve(9000000, 10000000, 250000)],
   ]) {
     await invoke(base, keys.admin, call(contracts.pool, "pool", "queue_set_reserve", { asset: contracts[k], metadata }));
     await invoke(base, keys.admin, call(contracts.pool, "pool", "set_reserve", { asset: contracts[k] }));
   }
 });
-await step("activatePool:esm", () => invoke(base, keys.admin, call(contracts.pool, "pool", "set_status", { pool_status: 0 })));
-await step("authorizePool:esm", () =>
+await step("activatePool:cbm", () => invoke(base, keys.admin, call(contracts.pool, "pool", "set_status", { pool_status: 0 })));
+await step("authorizePool:cbm", () =>
   invoke(base, keys.rwaIssuer, call(contracts.collateral, null, "set_authorized", [addr(contracts.pool), S.nativeToScVal(true, { type: "bool" })])),
 );
-await step("liquidity:esm", async () => {
-  await classic(base, keys.usdIssuer, [S.Operation.payment({ destination: pub.lender, asset: TEUR, amount: "5000000" })]);
+await step("liquidity:cbm", async () => {
+  await classic(base, keys.usdIssuer, [S.Operation.payment({ destination: pub.lender, asset: CBM, amount: "1000000000" })]);
   await invoke(
     base,
     keys.lender,
@@ -274,7 +279,7 @@ await step("liquidity:esm", async () => {
       from: pub.lender,
       spender: pub.lender,
       to: pub.lender,
-      requests: [{ request_type: 0, address: contracts.cash, amount: 5_000_000n * U }],
+      requests: [{ request_type: 0, address: contracts.cash, amount: 1_000_000_000n * U }],
     }),
   );
 });
@@ -283,7 +288,7 @@ await step("treasuryWasm", async () => {
 });
 const cfg = await read(base, contracts.pool, "pool", "get_config");
 const cash = await tokenBalance(base, contracts.cash, contracts.pool);
-console.log(`Pool oracle ${cfg.oracle === contracts.oracle ? "OK" : "MISMATCH"}, lending cash ${Number(cash / U).toLocaleString()} TEUR`);
+console.log(`Pool oracle ${cfg.oracle === contracts.oracle ? "OK" : "MISMATCH"}, lending cash ${Number(cash / U).toLocaleString()} EUR`);
 save();
 writeFileSync("frontend/src/live-deployment.json", JSON.stringify({ ...m, _setup: undefined }, null, 2) + "\n");
 console.log(`Manifest written to ${MANIFEST} and frontend/src/live-deployment.json`);
