@@ -1,6 +1,6 @@
 # Live demo (Vercel)
 
-**Live:** https://instantrepo-three.vercel.app
+**Live:** https://dlt-intraday-credit.vercel.app
 
 A sandbox where anyone can run the full mechanism on Stellar testnet in about two minutes, with no wallet extension and no sign-up.
 

@@ -1,6 +1,6 @@
-# InstantRepo: Blend Treasury Credit on Stellar testnet
+# DLT Intraday Credit: central bank credit against a tokenised bond, on Stellar testnet
 
-> **Try it live:** https://instantrepo-three.vercel.app. No wallet needed; about 2 minutes.
+> **Try it live:** https://dlt-intraday-credit.vercel.app. No wallet needed; about 2 minutes.
 > Bank A pledges a real Eurosystem-eligible tokenised bond (ESM 3.375% 2030 digitally native note EU000A2SCA15, issued on Clearstream D7, ECB-listed, ECMS haircut 2.5%), bought delivery-versus-payment, to its central bank for intraday credit in central bank money → settles a EUR 5 m payment with four-eyes release → repays when the afternoon inflows arrive.
 > Real smart contracts on Stellar testnet. See [docs/live-demo.md](docs/live-demo.md) for how it works and how to run or redeploy it.
 

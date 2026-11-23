@@ -180,9 +180,9 @@ function TopBar({ wallets, onReset }: { wallets: Wallets | null; onReset?: () =>
     <header className="topbar">
       <div className="brand">
         <span className="mark" aria-hidden="true">
-          IR
+          DIC
         </span>
-        <b>InstantRepo</b>
+        <b>DLT Intraday Credit</b>
         <span className="sep" aria-hidden="true" />
         <span className="product">Central bank liquidity against a tokenised bond</span>
       </div>
@@ -214,7 +214,7 @@ function Landing({ onStart, steps, error, started }: { onStart: () => void; step
           Bank A needs to make a {money(5e6)} payment this morning, but its incoming payments arrive this afternoon. It pledges a tokenised bond to the central bank,
           gets intraday credit, pays, and repays at the end of the day. Four steps, each a real transaction.
         </p>
-        <p className="facts">Simulation of the European Stability Mechanism&apos;s (ESM) 3.375% 2030 bond, issued on DLT and settled delivery versus payment (DvP), an eligible Eurosystem collateral asset with its real ECB haircut calculation.</p>
+        <p className="facts">Simulation of an atomic DvP settlement of the European Stability Mechanism&apos;s (ESM) DLT-issued 3.375% 2030 bond, an eligible Eurosystem collateral asset, with its real ECB haircut calculation.</p>
         {!started ? (
           <div className="cta">
             <button type="button" className="btn primary" onClick={onStart}>
