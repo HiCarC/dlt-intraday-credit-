@@ -4,6 +4,8 @@
 > Bank A pledges a real Eurosystem-eligible tokenised bond (ESM 3.375% 2030 digitally native note EU000A2SCA15, issued on Clearstream D7, ECB-listed, ECMS haircut 2.5%), bought delivery-versus-payment, to its central bank for intraday credit in central bank money → settles a EUR 5 m payment with four-eyes release → repays when the afternoon inflows arrive.
 > Real smart contracts on Stellar testnet. See [docs/live-demo.md](docs/live-demo.md) for how it works and how to run or redeploy it.
 
+<img width="958" height="544" alt="image" src="https://github.com/user-attachments/assets/07249d6a-210a-40f2-b59c-81bba4ff420f" />
+
 A business supplies synthetic collateral to an official Blend V2 pool. A separate approver authorizes an exact, expiring supplier payment; the business executes the matching borrow and supplier transfer atomically. Blend owns lending, interest, health, custody positions and standard auctions.
 
 **This is a testnet prototype.** SIMRWA, SIMUSDC and SIMUSDT0 have no security backing and are not real USDC/USDT0. The interactive deployment relays RedStone mainnet reference prices; backstop responses and liquidity remain fixtures. No institutional identity verification, regulatory acceptance, real capital route or production readiness is claimed.
