@@ -94,6 +94,9 @@ export function Flow({
   txUrl: (h: string) => string;
 }) {
   const H = HEAD + Math.max(1, rows.length) * ROW + 16;
+  // Highlight the participants of the latest transaction (or of the next planned step).
+  const focus = [...rows].reverse().find((r) => !r.planned) ?? rows.find((r) => r.planned);
+  const active = new Set<Lane>(focus?.legs.flatMap((l) => [l.from, l.to]) ?? []);
   return (
     <figure className="flow" aria-label="Sequence of the use case">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Who sends what to whom, step by step">
@@ -105,7 +108,7 @@ export function Flow({
           ))}
         </defs>
         {LANES.map((l) => (
-          <g key={l.id} className={`lane ${l.id}`}>
+          <g key={l.id} className={`lane ${l.id} ${active.has(l.id) ? "active" : ""}`}>
             <line className="life" x1={X[l.id]} x2={X[l.id]} y1={HEAD - 8} y2={H - 8} />
             <rect x={X[l.id] - 78} y={6} width={156} height={HEAD - 18} rx={4} />
             <text className="name" x={X[l.id]} y={28} textAnchor="middle">

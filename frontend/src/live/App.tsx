@@ -804,6 +804,26 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
   const avail = available(s);
   const pAmt = p ? Number(p.amount) / 1e7 : 0;
   const price = s.price.bill || 1;
+  // Latest on-chain transaction of each action, shown as a small "(tx … ↗)" after the step text.
+  const TxRef = ({ ids }: { ids: [string, string?][] }) => {
+    const refs = ids.map(([id, label]) => ({ label, e: saved.activity.find((x) => x.id === id && x.hash) })).filter((r) => r.e);
+    if (!refs.length) return null;
+    return (
+      <span className="txref">
+        {" ("}
+        {refs.map((r, i) => (
+          <span key={r.e!.hash}>
+            {i > 0 && " · "}
+            {r.label ? `${r.label} ` : ""}tx{" "}
+            <a href={txUrl(r.e!.hash!)} target="_blank" rel="noreferrer">
+              {r.e!.hash!.slice(0, 6)} ↗
+            </a>
+          </span>
+        ))}
+        {")"}
+      </span>
+    );
+  };
   const short4 = cash < num(s.debt) * 1.002;
   const next = s.debt > 0n ? (short4 ? "inflow" : "repay") : s.locked > 0n ? "unlock" : null;
 
@@ -819,6 +839,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
       <>
         <p className="task-lede">
           Buy the ESM&apos;s tokenised bond from a dealer. <b>Delivery versus payment:</b> bond and cash change hands in one transaction, or not at all.
+          {done.buy && <TxRef ids={[["buy"]]} />}
         </p>
         <Field label="Amount" value={buyAmt} onChange={setBuyAmt} unit="EUR" presets={[["2m", "2000000"], ["5m", "5000000"], ["8m", "8000000"]]} />
         <p className="calc">
@@ -846,6 +867,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
       <>
         <p className="task-lede">
           Pledge the bond to the central bank. Your credit line is its market value minus the <b>{pct(1 - s.cFactor, 1)} ECB haircut</b>.
+          {done.lock && <TxRef ids={[["lock"]]} />}
         </p>
         <p className="calc">
           Credit line <b>{money(num(walletT) * price * s.cFactor)}</b>
@@ -872,6 +894,14 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
       <>
         <p className="task-lede">
           Pay Bank B. Your own balance is {money(cash)}, so the payment is funded by <b>intraday credit</b>. It needs two signatures.
+          {saved.paidOnce && (
+            <TxRef
+              ids={[
+                ["approve", "authorised"],
+                ["execute", "paid"],
+              ]}
+            />
+          )}
         </p>
         {drafting && (
           <>
@@ -975,10 +1005,27 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
               </>
             )}
             {next === "unlock" && <>Credit repaid. Take the bond back from the central bank.</>}
+            {next === "repay" && <TxRef ids={[["inflow", "incoming"]]} />}
+            {next === "unlock" && (
+              <TxRef
+                ids={[
+                  ["inflow", "incoming"],
+                  ["repay", "repaid"],
+                ]}
+              />
+            )}
           </p>
         ) : (
           <Note tone="ok">
             <b>Day closed.</b> Credit repaid, bond back in your account. Run it again from step 1 or 3.
+            <TxRef
+              ids={[
+                ["inflow", "incoming"],
+                ["repay", "repaid"],
+                ["unlock", "released"],
+                ["sell", "sold"],
+              ]}
+            />
           </Note>
         )}
         <div className="actions">

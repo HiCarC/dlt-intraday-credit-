@@ -1079,8 +1079,9 @@ small {
 .flow .lane rect {
   fill: var(--sunken);
   stroke: var(--line);
+  transition: fill 0.4s ease, stroke 0.4s ease;
 }
-.flow .lane.bankA rect {
+.flow .lane.active rect {
   fill: var(--accent-soft);
   stroke: var(--accent);
 }
@@ -1287,4 +1288,16 @@ small {
   .step-body {
     padding-left: 14px;
   }
+}
+
+/* small transaction references in the step texts */
+.txref {
+  font: 400 11px var(--mono);
+  color: var(--ink-3);
+}
+.txref > span {
+  white-space: nowrap;
+}
+.txref a {
+  color: var(--link);
 }
