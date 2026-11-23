@@ -131,7 +131,7 @@ export function Flow({
               {r.hash && (
                 <a href={txUrl(r.hash)} target="_blank" rel="noreferrer">
                   <text className="tx" x={W - 8} y={y0 + 14} textAnchor="end">
-                    tx {r.hash.slice(0, 6)} ↗
+                    tx {r.hash.slice(0, 6)}
                   </text>
                 </a>
               )}

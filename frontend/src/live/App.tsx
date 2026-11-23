@@ -6,7 +6,6 @@ import { fixed, short } from "../display";
 import { Flow, PLAN, money, type FlowRow } from "./Flow";
 import "./live.css";
 
-// ---------- formatting ----------
 const EXPLORER = "https://stellar.expert/explorer/testnet";
 const txUrl = (h: string) => `${EXPLORER}/tx/${h}`;
 const acctUrl = (a: string) => `${EXPLORER}/${a.startsWith("C") ? "contract" : "account"}/${a}`;
@@ -82,10 +81,19 @@ const SETUP = [
 ] as const;
 type StepState = "idle" | "active" | "done" | "error";
 
-// ---------- primitives ----------
 const Spinner = () => <span className="spin" aria-hidden="true" />;
+const Check = () => (
+  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+    <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+const Ext = () => (
+  <svg className="ext" viewBox="0 0 16 16" width="11" height="11" aria-hidden="true">
+    <path d="M9 3h4v4M13 3L7 9M12 9v4H3V4h4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
 function Tx({ hash, children }: { hash?: string; children?: React.ReactNode }) {
-  if (!hash) return <span className="muted">—</span>;
+  if (!hash) return <span className="muted">n/a</span>;
   return (
     <a className="mono" href={txUrl(hash)} target="_blank" rel="noreferrer" title={hash}>
       {children ?? hash.slice(0, 8)}
@@ -166,7 +174,6 @@ const Status = ({ tone, children }: { tone: "ok" | "warn" | "bad" | "info"; chil
 function Note({ tone = "info", children }: { tone?: "ok" | "warn" | "bad" | "info"; children: React.ReactNode }) {
   return <div className={`note ${tone}`}>{children}</div>;
 }
-// ---------- top bar ----------
 function TopBar({ wallets, onReset }: { wallets: Wallets | null; onReset?: () => void }) {
   const bankA = wallets ? V.kp(wallets.business).publicKey() : null;
   return (
@@ -186,7 +193,7 @@ function TopBar({ wallets, onReset }: { wallets: Wallets | null; onReset?: () =>
         {bankA && (
           <>
             <a className="who" href={acctUrl(bankA)} target="_blank" rel="noreferrer" title={bankA}>
-              Bank A on-chain ↗
+              Bank A on the explorer <Ext />
             </a>
             <button type="button" className="btn ghost small inverse" onClick={onReset}>
               Reset
@@ -198,22 +205,16 @@ function TopBar({ wallets, onReset }: { wallets: Wallets | null; onReset?: () =>
   );
 }
 
-// ---------- landing ----------
 function Landing({ onStart, steps, error, started }: { onStart: () => void; steps: Record<string, { s: StepState; hash?: string }>; error: string; started: boolean }) {
   return (
     <main className="landing">
       <section className="intro">
-        <p className="kicker">Live on Stellar testnet</p>
         <h1>A bank borrows from its central bank against a tokenised bond, then pays.</h1>
         <p className="lede">
           Bank A needs to make a {money(5e6)} payment this morning, but its incoming payments arrive this afternoon. It pledges a tokenised bond to the central bank,
           gets intraday credit, pays, and repays at the end of the day. Four steps, each a real transaction.
         </p>
-        <p className="facts">
-          <span>ESM 3.375% 2030 · issued on DLT</span>
-          <span>Accepted by the ECB · 2.5% haircut</span>
-          <span>Settled DvP</span>
-        </p>
+        <p className="facts">ESM 3.375% 2030, issued on DLT. Eligible ECB collateral, 2.5% haircut. Settled delivery versus payment.</p>
         {!started ? (
           <div className="cta">
             <button type="button" className="btn primary" onClick={onStart}>
@@ -251,7 +252,6 @@ function Landing({ onStart, steps, error, started }: { onStart: () => void; step
 }
 
 
-// ---------- collateral statement ----------
 function Statement({ s, v }: { s: Snapshot; v: any }) {
   const h = 1 - s.cFactor;
   const face = num(s.locked);
@@ -271,13 +271,13 @@ function Statement({ s, v }: { s: Snapshot; v: any }) {
           ["Collateral value before haircut", eur(cv)],
           [
             "Valuation markdown",
-            v ? (v.markdown.theoretical > 0 ? `${pct(v.markdown.theoretical, 1)} (theoretical price), included in the oracle price` : `${pct(0)} (market price)`) : "—",
+            v ? (v.markdown.theoretical > 0 ? `${pct(v.markdown.theoretical, 1)} (theoretical price), included in the oracle price` : `${pct(0)} (market price)`) : "n/a",
           ],
           ["Haircut (H)", <span>{pct(h)} {v && (matches ? <Status tone="ok">ECMS</Status> : <Status tone="warn">Check</Status>)}</span>],
           ["Collateral value after haircut", <b>{eur(cvah)}</b>, "strong"],
           ["Intraday credit used", eur(credit)],
           ["Unused credit line", <b>{eur(Math.max(0, cvah - credit / s.lFactor))}</b>, "strong"],
-          ["Coverage ratio", coverage === null ? "—" : coverage > 99 ? "> 9,900%" : pct(coverage, 1)],
+          ["Coverage ratio", coverage === null ? "n/a" : coverage > 99 ? "> 9,900%" : pct(coverage, 1)],
           [
             "Margin call",
             credit === 0 ? <span className="muted">No credit outstanding</span> : call ? <Status tone="bad">Shortfall {eur(credit - cvah)}</Status> : <Status tone="ok">None</Status>,
@@ -292,7 +292,6 @@ function Statement({ s, v }: { s: Snapshot; v: any }) {
   );
 }
 
-// ---------- haircut determination ----------
 const ROMAN = ["", "I", "II", "III", "IV", "V"];
 function Haircut({ v }: { v: any }) {
   if (!v) return null;
@@ -432,7 +431,6 @@ X ~ (1 − p̃)·N(0, σ̃²) + p̃·δ(ℓ)     H = 1 − exp(−ES_α(X)),  α
   );
 }
 
-// ---------- market data ----------
 function Chart({ points }: { points: { date: string; price: number }[] }) {
   if (points.length < 2) return null;
   const W = 560,
@@ -478,7 +476,7 @@ function Market({ v }: { v: any }) {
             rows={[
               ["Valuation method", q.method === "market" ? <Status tone="ok">Market price</Status> : <Status tone="warn">Theoretical, markdown applied</Status>],
               ["Clean price", mk ? `${q.clean.toFixed(3)} · last ${mk.venue}, ${mk.at.slice(0, 16).replace("T", " ")} UTC` : q.clean.toFixed(3)],
-              ["Bid / ask", mk?.bid && mk?.ask ? `${mk.bid.toFixed(3)} / ${mk.ask.toFixed(3)}` : "—"],
+              ["Bid / ask", mk?.bid && mk?.ask ? `${mk.bid.toFixed(3)} / ${mk.ask.toFixed(3)}` : "n/a"],
               ["Accrued interest", `${q.accrued.toFixed(4)} (since ${inst.issueDate}, ${inst.coupon.dayCount})`],
               ["Dirty price (valuation basis)", <b>{q.dirty.toFixed(4)}</b>, "strong"],
               ["Yield to maturity (ICMA)", pct(q.ytm, 3)],
@@ -513,8 +511,8 @@ function Market({ v }: { v: any }) {
                   <tr key={x.venue} className={x.venue === mk.venue ? "hit" : ""}>
                     <td>{x.venue}</td>
                     <td className="r mono">{x.last.toFixed(3)}</td>
-                    <td className="r mono">{x.bid ? x.bid.toFixed(3) : "—"}</td>
-                    <td className="r mono">{x.ask ? x.ask.toFixed(3) : "—"}</td>
+                    <td className="r mono">{x.bid ? x.bid.toFixed(3) : "n/a"}</td>
+                    <td className="r mono">{x.ask ? x.ask.toFixed(3) : "n/a"}</td>
                     <td className="mono nowrap">{x.at.slice(5, 16).replace("T", " ")}</td>
                   </tr>
                 ))}
@@ -569,7 +567,6 @@ function Market({ v }: { v: any }) {
   );
 }
 
-// ---------- settlement & infrastructure ----------
 function Infrastructure({ v }: { v: any }) {
   const mlf = v?.rates?.marginalLending;
   const rows: [string, React.ReactNode, React.ReactNode][] = [
@@ -704,7 +701,6 @@ function Infrastructure({ v }: { v: any }) {
   );
 }
 
-// ---------- diagram rows ----------
 type Done = { buy: boolean; lock: boolean; pay: boolean; repay: boolean };
 const EVENTS: Record<string, (e: Entry) => FlowRow> = {
   buy: (e) => ({
@@ -765,7 +761,6 @@ function eventRows(activity: Entry[]): FlowRow[] {
     .map((e) => ({ ...EVENTS[e.id!](e), key: `${e.id}-${e.at}`, hash: e.hash, fresh: now - e.at < 15000 }));
 }
 
-// ---------- workflow ----------
 type Result = { hash?: string; detail?: string; value?: number; units?: number } | void;
 type Act = (id: string, label: string, signer: string, fn: () => Promise<Result>) => Promise<boolean>;
 const available = (s: Snapshot) => Math.max(0, s.limit - num(s.debt) / s.lFactor) * s.lFactor;
@@ -804,7 +799,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
   const avail = available(s);
   const pAmt = p ? Number(p.amount) / 1e7 : 0;
   const price = s.price.bill || 1;
-  // Latest on-chain transaction of each action, shown as a small "(tx … ↗)" after the step text.
+  // Latest on-chain transaction of each action, shown as a small "(tx …)" link after the step text.
   const TxRef = ({ ids }: { ids: [string, string?][] }) => {
     const refs = ids.map(([id, label]) => ({ label, e: saved.activity.find((x) => x.id === id && x.hash) })).filter((r) => r.e);
     if (!refs.length) return null;
@@ -816,7 +811,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
             {i > 0 && " · "}
             {r.label ? `${r.label} ` : ""}tx{" "}
             <a href={txUrl(r.e!.hash!)} target="_blank" rel="noreferrer">
-              {r.e!.hash!.slice(0, 6)} ↗
+              {r.e!.hash!.slice(0, 6)}
             </a>
           </span>
         ))}
@@ -1104,7 +1099,7 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
         return (
           <div key={st.id} className={`step ${isOpen ? "open" : ""} ${isDone ? "done" : ""} ${current === st.id ? "current" : ""}`}>
             <button type="button" className="step-head" onClick={() => setOpen(st.id)} aria-expanded={isOpen}>
-              <span className="n">{isDone ? "✓" : st.n}</span>
+              <span className="n">{isDone ? <Check /> : st.n}</span>
               <b>{st.title}</b>
               <small>{st.status}</small>
             </button>
@@ -1116,7 +1111,6 @@ function Workflow({ s, saved, setSaved, act, busy, error }: { s: Snapshot; saved
   );
 }
 
-// ---------- app ----------
 export default function App() {
   const [saved, setSavedRaw] = useState<Saved>(load);
   const setSaved = useCallback((f: (x: Saved) => Saved) => {
@@ -1249,10 +1243,7 @@ export default function App() {
       <footer className="foot">
         <p>
           Testnet sandbox. The bond token mirrors ESM note {inst.isin} at real market prices and ECB haircuts; the central bank, its money and its credit facility are
-          simulated. No real value.{" "}
-          <a href="https://github.com/HiCarC/Stellar-2026-InstantRepo" target="_blank" rel="noreferrer">
-            Source
-          </a>
+          simulated. No real value.
         </p>
       </footer>
     </div>

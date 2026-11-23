@@ -283,9 +283,7 @@ small {
 /* status & notes */
 .status {
   display: inline-block;
-  font: 500 11px/1 var(--sans);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 500 12px/1 var(--sans);
   padding: 4px 6px;
   border-radius: 2px;
 }
@@ -347,11 +345,9 @@ small {
   border-bottom: 1px solid var(--line);
 }
 .panel-head h2 {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-2);
+  color: var(--ink);
 }
 .panel-meta {
   font-size: 12px;
@@ -417,10 +413,8 @@ small {
   vertical-align: top;
 }
 .table thead th {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--ink-3);
   border-bottom-color: var(--line-strong);
   white-space: nowrap;
@@ -468,12 +462,6 @@ small {
 .intro {
   display: grid;
   gap: 16px;
-}
-.kicker {
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-3);
 }
 .intro h1 {
   font-size: 30px;
@@ -733,10 +721,9 @@ small {
   color: var(--accent);
 }
 .signoff li.done::before {
-  content: "✓";
-  background: var(--ok);
+  content: "";
+  background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat;
   border-color: var(--ok);
-  color: #fff;
 }
 .checks caption {
   padding-top: 0;
@@ -928,21 +915,21 @@ small {
   }
 }
 .landing {
+  flex: 1;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: center;
 }
 .facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-3);
+  max-width: 560px;
 }
-.facts span {
-  padding: 4px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 12px;
-  color: var(--ink-2);
+.ext {
+  vertical-align: -1px;
+  margin-left: 2px;
+}
+.flow a .tx {
+  text-decoration: underline;
 }
 .setup {
   list-style: none;
@@ -1002,6 +989,7 @@ small {
   gap: 8px;
 }
 .step {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1051,6 +1039,8 @@ small {
   color: #fff;
 }
 .step-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: grid;
   gap: 12px;
   padding: 0 14px 16px 50px;
