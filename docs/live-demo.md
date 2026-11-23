@@ -25,7 +25,7 @@ This is how banks fund payment timing gaps every day. The bond is a real tokenis
 | 3. Outgoing payment | **Submit for approval** → **Authorise as Head of Treasury** → **Execute payment** | The liquidity desk enters a EUR 5 m payment to Bank B. The Head of Treasury signs `approve_payment` over the exact terms. The desk releases it with `pay`, which draws intraday credit and pays Bank B atomically. Bank A's own balance is untouched. |
 | 4. End of day | **Receive incoming payments** → **Repay intraday credit** → **Release collateral** | The simulated incoming payments arrive. Then `repay` closes the credit, and `withdraw` releases the note (optionally sold DvP). |
 
-The **Contract calls and transaction ledger** section under each step is open by default. It explains the calls behind that step and lists every transaction of the session, with links to the explorer.
+The page shows two things side by side. On the left are the four steps, each one sentence and one button. On the right is a **sequence diagram** with lanes for the dealer, Bank A, the central bank and Bank B. Each settled transaction adds a row with animated arrows (bond, central bank money, credit line) and a link to the transaction on the explorer; steps still to do appear as faint planned rows. Valuation, the ECMS haircut calculation and the settlement chain are in a collapsed "For specialists" section.
 
 ## The collateral: ESM 3.375% 2030 digitally native note
 
