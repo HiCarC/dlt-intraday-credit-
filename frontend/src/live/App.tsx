@@ -214,7 +214,10 @@ function Landing({ onStart, steps, error, started }: { onStart: () => void; step
           Bank A needs to make a {money(5e6)} payment this morning, but its incoming payments arrive this afternoon. It pledges a tokenised bond to the central bank,
           gets intraday credit, pays, and repays at the end of the day. Four steps, each a real transaction.
         </p>
-        <p className="facts">ESM 3.375% 2030, issued on DLT. Eligible ECB collateral, 2.5% haircut. Settled delivery versus payment.</p>
+        <p className="facts">
+          Simulation with the European Stability Mechanism&apos;s (ESM) 3.375% 2030 bond, issued on DLT and settled delivery versus payment (DvP): an asset the
+          Eurosystem accepts as collateral, with its haircut calculated as the ECB does.
+        </p>
         {!started ? (
           <div className="cta">
             <button type="button" className="btn primary" onClick={onStart}>
