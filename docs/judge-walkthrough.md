@@ -1,6 +1,6 @@
 # Judge walkthrough and three-minute narration
 
-The tokens, prices, backstop responses and lending capital are synthetic, on Stellar testnet. The Blend V2 pool runs the official release binary, unpatched. Contract authorization, custody, settlement and the issuer's token controls all execute on chain. The frontend and API run on localhost.
+The tokens, prices, backstop responses and lending capital are synthetic, on Stellar testnet. The Blend V2 pool runs the official release binary, unpatched. Contract authorization, custody, settlement and the issuer's token controls all execute on chain. This walkthrough uses the classic console, whose frontend and API run on localhost. A separate hosted sandbox is at https://dlt-intraday-credit.vercel.app (see [live-demo.md](live-demo.md)).
 
 ## 0:00–0:25 — Customer and problem
 
@@ -69,11 +69,11 @@ pnpm dev                 # UI at http://127.0.0.1:5174
 
 Read `evidence/blend-product-release.json` first. It links every evidence file with its SHA-256, records the official pool binary's provenance, and lists the gates that are still incomplete. Fresh deployments replace the manifests, so don't redeploy while recording or while a wallet transaction is pending.
 
-## Private repository access
+## Repository access
 
-Repository: https://github.com/HiCarC/hackmeridian-idea-2 — branch `main`.
+Repository: https://github.com/HiCarC/dlt-intraday-credit- — branch `main`.
 
-The repository is private. The owner must grant reviewer access through the submission process and test it from the reviewer's account. Don't put access tokens, signing keys or credentials in submission text. No hosted application is claimed; running it locally is the review path.
+The repository is public. Don't put access tokens, signing keys or credentials in submission text. The classic console in this walkthrough isn't hosted; running it locally is the review path.
 
 ## Recording checklist
 

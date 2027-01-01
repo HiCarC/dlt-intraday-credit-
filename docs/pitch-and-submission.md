@@ -67,11 +67,11 @@ Don't invent interview results or partnerships.
 
 - **Demo video:** `evidence/blend-product-demo.webm`, served at `/evidence/demo.webm`. It was recorded with the automated wallet adapter, not native Freighter, and must be labelled that way.
 - **Pitch deck:** this narrative is ready; the slides are still pending.
-- **Source:** the `main` branch. The repository is private, so reviewer access still has to be granted and tested.
-- **Live hosted URL:** none. This submission is a localhost demo connected to Stellar testnet.
+- **Source:** the `main` branch of the public repository, https://github.com/HiCarC/dlt-intraday-credit-.
+- **Live hosted URL:** https://dlt-intraday-credit.vercel.app, a hosted sandbox on Stellar testnet that needs no wallet (see [live-demo.md](live-demo.md)). The classic Freighter console described in this draft runs locally.
 - **Evidence:** start with `evidence/blend-product-release.json`. It links each evidence file with its SHA-256 and lists the incomplete gates.
-- **Still to do before submitting:** grant and test reviewer access to the private repository and demo video.
-- **Future work beyond the current localhost submission:** the two-account native Freighter run, public hosting and unattended cloud upkeep. These remain unverified and are not completion gates for the current localhost demonstration.
+- **Still to do before submitting:** check that reviewers can open the repository and play the demo video.
+- **Future work:** the two-account native Freighter run, and public hosting and unattended upkeep of the classic console. These remain unverified and are not completion gates for the current demonstration.
 - **Team, track registration, customer feedback and milestones:** supply verified facts before submitting.
 
 > **Blend Treasury Credit is a Stellar testnet prototype. It uses synthetic tokens, fixture prices and fixture lending capital on an unmodified official Blend V2 pool. It does not integrate any real issuer, stablecoin or pool, and it does not claim issuer approval, real liquidity, production readiness or regulatory compliance.**
